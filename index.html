@@ -38,17 +38,29 @@ main{max-width:1240px;margin:auto;padding:12px 16px 60px;display:grid;grid-templ
 #sheet{position:absolute;left:0;top:0;width:760px;transform-origin:0 0;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:40px 44px 220px;}
 #sheet h2{font:700 34px/1.1 Sora,sans-serif;margin:0 0 8px;color:var(--ink)}
 #sTask{font-size:19px;color:#5d6f76;margin:0 0 24px;padding-left:12px;border-left:4px solid var(--pink)}#sTask:empty{display:none}
-.ln{font-size:30px;line-height:64px;min-height:64px;position:relative;padding-left:4px}
+.ln{font-size:30px;line-height:62px;min-height:62px;position:relative;padding:0 6px 0 34px;text-indent:-26px;border-radius:10px;transition:background .2s}
+#lines{counter-reset:v}
+.ln:not(.blank){counter-increment:v}
+.ln:not(.blank)::before{content:counter(v);position:absolute;left:-30px;top:0;width:26px;text-align:right;text-indent:0;font-size:14px;color:#9fb0b6;font-weight:700}
+.ln.now{background:#fff1ef}
+.ln.now::before{color:var(--pink)}
+.grp{display:inline-block;white-space:nowrap;text-indent:0}
 .ln.blank{min-height:40px}
 .w{border-radius:6px;padding:2px 0;cursor:pointer}
-.g{display:inline-block;width:20px;text-align:center;cursor:pointer;color:var(--pink);font-weight:700;font-size:44px;line-height:20px;vertical-align:-4px;border-radius:6px;position:relative}
-.g::after{content:"";position:absolute;left:8px;top:2px;width:4px;height:16px;border-radius:2px;background:#c9d6da;opacity:0}
-.mark .g:not(.m)::after{opacity:.0}
-.mark .ln:hover .g:not(.m)::after,.mark .g:not(.m):hover::after{opacity:1}
+.g{display:inline-block;width:8px;height:40px;vertical-align:-8px;cursor:pointer;position:relative}
+.g::before{content:"";position:absolute;left:50%;top:-2px;width:7px;height:19px;border-radius:4px;background:var(--pink);transform:translateX(-50%) rotate(14deg);opacity:0}
+.mark .g:not(.m):hover::before{opacity:.3}
 .mark .w:hover{background:#ffe5e2}
-.g.m{width:34px;transform:translateY(-6px)}
-.g.m::before{content:"'"}
-.cnt{position:absolute;right:-34px;top:0;font-size:15px;color:var(--muted);font-weight:700}
+.g.m{width:22px}
+.g.m::before{opacity:1}
+.cnt{position:absolute;right:-40px;top:17px;min-width:26px;height:26px;line-height:26px;text-indent:0;text-align:center;border-radius:13px;background:#ffe5e2;color:#c6362c;font-size:14px;font-weight:700}
+#counter{position:fixed;right:16px;bottom:16px;z-index:8;background:#14232a;color:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:12px;font-size:14px}
+#counter[hidden]{display:none}
+#counter .n{font:700 34px/1 Sora,sans-serif;color:var(--pink)}
+#counter .of{opacity:.75}
+#counter .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:6px;width:110px;overflow:hidden}
+#counter .bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+#counter button{min-height:44px;width:44px;padding:0;justify-content:center;font-size:20px;background:rgba(255,255,255,.12)}
 svg#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .draw svg#ink,.erase svg#ink{pointer-events:auto;touch-action:none;cursor:crosshair}
 .erase svg#ink{cursor:cell}
@@ -137,6 +149,7 @@ aside p{margin:0 0 12px;font-size:15px}
   <div id="xOut"></div>
   <button class="ghost" id="xClose">Cerrar</button>
 </div></div>
+<div id="counter" hidden><div><div><span class="n" id="cN">0</span> <span class="of">de <b id="cT">0</b></span></div><div class="of" id="cL">respiraciones hasta aquí</div><div class="bar"><i id="cB"></i></div></div><button id="cUp" aria-label="Respiración anterior">▲</button><button id="cDn" aria-label="Siguiente respiración">▼</button></div>
 <div id="toast"></div>
 <script>
 {
@@ -218,22 +231,26 @@ function render(){
   const s=songs[cur];
   $('empty').hidden=!!s;$('stage').hidden=!s;
   ['mMark','mDraw','mErase','undo','redo','bExport','bEdit'].forEach(b=>$(b).disabled=!s);
-  if(!s){$('total').textContent='0';return}
+  if(!s){$('total').textContent='0';$('counter').hidden=true;return}
   $('sTitle').textContent=s.title||'Sin título';$('sTask').textContent=s.task||'';
   const lines=parse(s.text),box=$('lines');box.replaceChildren();let total=0;
   lines.forEach((ln,l)=>{
     const d=document.createElement('div');d.className='ln';
     if(!ln.words.length){d.classList.add('blank');box.append(d);return}
-    for(let i=0;i<=ln.words.length;i++){
-      const g=document.createElement('span');g.className='g'+(ln.marks.has(i)?' m':'');g.dataset.l=l;g.dataset.i=i;d.append(g);
-      if(i<ln.words.length){const w=document.createElement('span');w.className='w';w.textContent=ln.words[i];w.dataset.l=l;w.dataset.i=i+1;d.append(w)}
-    }
+    const gap=i=>{const g=document.createElement('span');g.className='g'+(ln.marks.has(i)?' m':'');g.dataset.l=l;g.dataset.i=i;return g};
+    ln.words.forEach((word,i)=>{
+      const grp=document.createElement('span');grp.className='grp';
+      if(i===0)grp.append(gap(0));
+      const w=document.createElement('span');w.className='w';w.textContent=word;w.dataset.l=l;w.dataset.i=i+1;
+      grp.append(w,gap(i+1));d.append(grp,' ');
+    });
+    d.dataset.m=ln.marks.size;
     total+=ln.marks.size;
     if(ln.marks.size){const c=document.createElement('span');c.className='cnt';c.textContent=ln.marks.size;d.append(c)}
     box.append(d);
   });
   $('total').textContent=total;
-  drawInk();fit();btns();
+  drawInk();fit();btns();track();
 }
 function pathOf(st){
   const p=st.p.split(' ').map(x=>x.split(',').map(Number));
@@ -298,12 +315,34 @@ function eraseAt([x,y]){
   if(s.strokes.length!==n){erased=true;drawInk()}
 }
 
+/* ---------- contador flotante ---------- */
+let raf=0;
+function track(){
+  const s=songs[cur],c=$('counter');
+  if(!s||$('edit').classList.contains('open')){c.hidden=true;return}
+  const rows=[...$('lines').querySelectorAll('.ln:not(.blank)')],T=rows.reduce((a,r)=>a+(+r.dataset.m||0),0);
+  c.hidden=!T;if(!T)return;
+  const y=innerHeight*.45;let n=0,now=null;
+  for(const r of rows){if(r.getBoundingClientRect().top<=y){now=r;n+=+r.dataset.m||0}else break}
+  rows.forEach(r=>r.classList.toggle('now',r===now));
+  $('cN').textContent=n;$('cT').textContent=T;$('cB').style.width=(100*n/T)+'%';
+}
+addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(track)},{passive:true});
+addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(track)});
+function jump(dir){
+  const y=innerHeight*.45,rows=[...$('lines').querySelectorAll('.ln')].filter(r=>+r.dataset.m);
+  const tops=rows.map(r=>r.getBoundingClientRect().top);
+  let i=dir>0?tops.findIndex(t=>t>y+5):tops.map(t=>t<y-5).lastIndexOf(true);
+  if(i<0)return;scrollBy({top:tops[i]-y+4,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+$('cUp').onclick=()=>jump(-1);$('cDn').onclick=()=>jump(1);
+
 /* ---------- songs ---------- */
 function openEdit(isNew){
   const s=isNew?null:songs[cur];$('fTitle').value=s?s.title:'';$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+((s&&s.title)||''));$('fTask').value=s?(s.task||''):"Marca con ' dónde respiras al cantar";$('fText').value=s?s.text:'';$('fDel').hidden=!s;
-  $('edit').classList.add('open');$('main').style.display='none';$('edit').dataset.new=isNew?'1':'';$('fText').focus();
+  $('edit').classList.add('open');$('main').style.display='none';$('counter').hidden=true;$('edit').dataset.new=isNew?'1':'';$('fText').focus();
 }
-function closeEdit(){$('edit').classList.remove('open');$('main').style.display='';fit()}
+function closeEdit(){$('edit').classList.remove('open');$('main').style.display='';fit();track()}
 $('newSong').onclick=()=>openEdit(true);$('eStart').onclick=()=>openEdit(true);$('bEdit').onclick=()=>openEdit(false);
 $('fCancel').onclick=closeEdit;$('fTitle').addEventListener('input',()=>$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+$('fTitle').value));
 $('fDone').onclick=()=>{
@@ -344,8 +383,8 @@ function renderCanvas(){
   {const k=$('sTask');if(k.textContent){const q=pos(k);x.fillStyle='#5d6f76';x.font='19px "Atkinson Hyperlegible", sans-serif';x.fillText(k.textContent,q.x+12,q.y+q.h/2);x.fillStyle='#ff5a4e';x.fillRect(q.x,q.y,4,q.h)}}
   x.font='30px "Atkinson Hyperlegible", sans-serif';
   sh.querySelectorAll('.w').forEach(el=>{const p=pos(el);x.fillStyle='#14232a';x.fillText(el.textContent,p.x,p.y+p.h/2)});
-  x.font='700 44px "Atkinson Hyperlegible", sans-serif';x.fillStyle='#ff5a4e';
-  sh.querySelectorAll('.g.m').forEach(el=>{const p=pos(el);x.fillText("'",p.x+p.w/2-5,p.y+p.h/2+12)});
+  x.fillStyle='#ff5a4e';
+  sh.querySelectorAll('.g.m').forEach(el=>{const p=pos(el);x.save();x.translate(p.x+p.w/2,p.y-2+9.5);x.rotate(14*Math.PI/180);x.beginPath();x.roundRect?x.roundRect(-3.5,-9.5,7,19,3.5):x.rect(-3.5,-9.5,7,19);x.fill();x.restore()});
   x.lineCap='round';x.lineJoin='round';
   songs[cur].strokes.forEach(st=>{x.strokeStyle=st.c;x.lineWidth=st.w;x.stroke(new Path2D(pathOf(st)))});
   return c;

@@ -83,6 +83,19 @@ aside p{margin:0 0 12px;font-size:15px}
 #empty h2{font:700 30px/1.1 Sora,sans-serif;margin:0 0 10px}
 .pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 #edit .row button{min-height:52px;font-size:18px}
+body.editing #tools,body.editing #hint{display:none}
+.finder{background:rgba(255,255,255,.08);border-radius:16px;padding:6px 16px 14px;margin-top:10px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow input{flex:1 1 260px}
+.fbtn{min-height:48px;border-radius:12px;padding:0 16px;background:#fff;color:#14232a;display:inline-flex;align-items:center;font-weight:700;text-decoration:none;white-space:nowrap}
+.fbtn.yt{background:#ff3d3d;color:#fff}
+.fhelp{font-size:14px;opacity:.85;margin:8px 0 0}
+#edit button.big{min-height:56px;font-size:18px;background:#ffd23f;color:#14232a;font-weight:700}
+#ytBox{position:fixed;left:16px;bottom:240px;z-index:10;width:min(420px,60vw);background:#000;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#ytBox[hidden]{display:none}
+#ytBox .bar{display:flex;align-items:center;gap:8px;background:#14232a;padding:4px 6px 4px 12px;font-size:13px}
+#ytBox .bar span{flex:1}
+#ytBox iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .pop.open{display:flex}
 .pop>div{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
 .pop h3{font:700 22px Sora,sans-serif;margin:0 0 6px}
@@ -237,13 +250,23 @@ body.docked #counter{bottom:236px}
 </div></div>
 <div id="hint"></div>
 <section id="edit">
+  <div class="phead"><h3 style="font:700 28px Sora,sans-serif;margin:0">Canción</h3><button class="xbig" id="fX">✕ Cerrar</button></div>
+  <div class="finder">
+    <label for="fQ">1. Busca la canción</label>
+    <div class="frow"><input id="fQ" placeholder="Ej.: Ya me enteré Reik" autocomplete="off"><a class="fbtn" id="fLy" href="#" target="_blank" rel="noopener">🔎 Buscar letra</a><a class="fbtn yt" id="fYs" href="#" target="_blank" rel="noopener">▶ Buscar en YouTube</a></div>
+    <p class="fhelp">Se abre la búsqueda. Copia la letra (mantén presionado → Seleccionar todo → Copiar) y vuelve aquí. En YouTube toca <b>Compartir → Copiar enlace</b>.</p>
+    <label>2. Tráela a la app</label>
+    <div class="frow"><button id="fPaste" class="big">📋 Pegar la letra</button><button id="fPasteYt" class="big">📋 Pegar enlace de YouTube</button></div>
+  </div>
   <label for="fTitle">Título</label>
   <input id="fTitle" placeholder="Ej.: Ya me enteré – Reik">
+  <label for="fYt">Enlace de YouTube (para escuchar la melodía)</label>
+  <input id="fYt" placeholder="https://youtu.be/..." inputmode="url">
   <label for="fTask">Desafío o consigna del profesor</label>
   <input id="fTask" placeholder="Ej.: Marca con ' dónde respiras al cantar">
-  <label for="fText">Letra (pégala aquí, una línea por verso)</label>
-  <p style="margin:0 0 8px;font-size:15px">¿No la tienes? <a id="fFind" style="color:#ffd23f" href="https://www.google.com/search?q=letra" target="_blank" rel="noopener">Buscar la letra en internet</a>. Allí mantén presionado el texto, elige <b>Seleccionar todo</b> o arrastra, toca <b>Copiar</b>, vuelve aquí y mantén presionado el cuadro para <b>Pegar</b>.</p>
-  <textarea id="fText" placeholder="Pega aquí la letra de la canción…"></textarea>
+  <label for="fText">Letra (una línea por verso)</label>
+  <textarea id="fText" placeholder="Aquí aparece la letra cuando la pegas…"></textarea>
+  <a id="fFind" hidden href="#"></a>
   <div class="row"><button id="fDone" class="on">Listo, ir a marcar</button><button id="fCancel">Cancelar</button><button id="fDel">Eliminar esta canción</button></div>
 </section>
 <main id="main" class="nohelp">
@@ -312,6 +335,7 @@ body.docked #counter{bottom:236px}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
 </div></div>
+<div id="ytBox" hidden><div class="bar"><span>Melodía desde YouTube</span><button id="ytX" class="xbig" style="min-height:40px">✕</button></div><div id="ytFrame"></div></div>
 <div id="dock" hidden>
   <div class="drow">
     <label class="file" title="Cargar el audio de la canción">♪ Audio<input type="file" id="aFile" accept="audio/*" hidden></label>
@@ -332,6 +356,7 @@ body.docked #counter{bottom:236px}
     <button id="bAuto">⇣ Avanzar solo</button>
     <input type="range" id="aSpeed" min="5" max="80" value="25" aria-label="Velocidad de avance" style="flex:0 1 110px">
     <button id="bPiano">🎹 Tonos</button>
+    <button id="bYt" hidden>▶ Melodía (YouTube)</button>
     <span id="pName">Sin audio</span>
   </div>
   <div id="heard" aria-live="polite"></div>
@@ -399,7 +424,7 @@ async function push(id){
   saving[id]=(async()=>{
     try{
       if(!s){await col.doc(id).delete()}
-      else{await col.doc(id).set({title:s.title,task:s.task||'',kind:s.kind||'respiracion',v:s.v||0,text:s.text,strokes:s.strokes,updated:s.updated})}
+      else{await col.doc(id).set({title:s.title,task:s.task||'',yt:s.yt||'',kind:s.kind||'respiracion',v:s.v||0,text:s.text,strokes:s.strokes,updated:s.updated})}
       dirty.delete(id);saveLocal();status('Guardado en tu cuenta ✓ (lo verás en la tablet y el computador)')
     }catch(e){status(e&&e.code==='quota_exceeded'?'No se pudo guardar en la cuenta: demasiados dibujos. Sigue guardado en este dispositivo.':'Guardado solo en este dispositivo por ahora (se reintentará).')}
   })();
@@ -415,7 +440,7 @@ async function connect(){
     const snap=await col.get();done=true;clearTimeout(t);
     if(snap.metadata.fromCache){status('Guardado en este dispositivo');return}
     const remote={},mig=new Set();
-    snap.docs.forEach(d=>{if(d.exists){const v=d.data();remote[d.id]={id:d.id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:String(v.text||''),strokes:Array.isArray(v.strokes)?v.strokes.map(x=>({...x})):[],updated:+v.updated||0,v:+v.v||0};if(migrate(remote[d.id])){remote[d.id].updated=Date.now();mig.add(d.id)}}});
+    snap.docs.forEach(d=>{if(d.exists){const v=d.data();remote[d.id]={id:d.id,title:String(v.title||''),task:String(v.task||''),yt:ytId(v.yt),kind:String(v.kind||'respiracion'),text:String(v.text||''),strokes:Array.isArray(v.strokes)?v.strokes.map(x=>({...x})):[],updated:+v.updated||0,v:+v.v||0};if(migrate(remote[d.id])){remote[d.id].updated=Date.now();mig.add(d.id)}}});
     for(const id in remote){const l=songs[id];if(!l||!dirty.has(id)||remote[id].updated>l.updated)songs[id]=remote[id],dirty.delete(id)}
     mig.forEach(id=>{if(songs[id]===remote[id])dirty.add(id)});
     for(const id in songs){if(!remote[id]&&!dirty.has(id))delete songs[id]}
@@ -581,26 +606,35 @@ function jump(dir){
 $('cUp').onclick=()=>jump(-1);$('cDn').onclick=()=>jump(1);
 
 /* ---------- songs ---------- */
+const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(String(u||'').trim())?String(u).trim():'')};
+function setFinder(){const q=$('fQ').value.trim()||$('fTitle').value.trim();$('fLy').href='https://www.google.com/search?q='+encodeURIComponent('letra '+q);$('fYs').href='https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
+$('fQ').addEventListener('input',()=>{setFinder();if($('edit').dataset.new&&!$('fTitle').dataset.touched)$('fTitle').value=$('fQ').value});
+$('fTitle').addEventListener('input',()=>{$('fTitle').dataset.touched=1;setFinder()});
+async function clip(){try{return await navigator.clipboard.readText()}catch(e){toast('Mantén presionado el cuadro y elige "Pegar"');return null}}
+$('fPaste').onclick=async()=>{const t=await clip();if(t==null){$('fText').focus();return}if(!t.trim()){toast('No hay nada copiado todavía');return}
+  $('fText').value=t.replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();toast('Letra pegada ✓');$('fText').scrollIntoView({block:'center'})};
+$('fPasteYt').onclick=async()=>{const t=await clip();if(t==null){$('fYt').focus();return}const id=ytId(t);if(!id){toast('Lo copiado no es un enlace de YouTube');return}$('fYt').value='https://youtu.be/'+id;toast('Enlace de YouTube listo ✓')};
+$('fX').onclick=()=>back();
 function openEdit(isNew){openLayer(closeEditRaw);
   const s=isNew?null:songs[cur];$('fTitle').value=s?s.title:'';$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+((s&&s.title)||''));$('fTask').value=s?(s.task||''):"Marca con ' dónde respiras al cantar";$('fText').value=s?s.text:'';$('fDel').hidden=!s;
-  $('edit').classList.add('open');$('main').style.display='none';$('counter').hidden=true;$('edit').dataset.new=isNew?'1':'';$('fText').focus();
+  document.body.classList.add('editing');$('edit').classList.add('open');$('main').style.display='none';$('counter').hidden=true;$('edit').dataset.new=isNew?'1':'';$('fQ').value=isNew?'':(songs[cur]&&songs[cur].title)||'';$('fYt').value=!isNew&&songs[cur]&&songs[cur].yt?'https://youtu.be/'+songs[cur].yt:'';delete $('fTitle').dataset.touched;setFinder();(isNew?$('fQ'):$('fText')).focus();
 }
-function closeEditRaw(){$('edit').classList.remove('open');$('main').style.display='';fit();track()}
+function closeEditRaw(){document.body.classList.remove('editing');$('edit').classList.remove('open');$('main').style.display='';fit();track()}
 function closeEdit(){back()}
 $('newSong').onclick=()=>openEdit(true);$('eStart').onclick=()=>openEdit(true);$('bEdit').onclick=()=>openEdit(false);
 $('fCancel').onclick=closeEdit;$('fTitle').addEventListener('input',()=>$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+$('fTitle').value));
 $('fDone').onclick=()=>{
-  const title=$('fTitle').value.trim()||'Sin título',task=$('fTask').value.trim(),text=$('fText').value.replace(/\r/g,'');
-  if($('edit').dataset.new||!songs[cur]){if(!text.trim()){$('fText').focus();return}const id='s'+Date.now().toString(36);songs[id]={id,title,task,kind:'respiracion',v:2,text:serialize(parse(text)),strokes:[],updated:Date.now()};cur=id;hist=[];fut=[]}
-  else{const s=songs[cur];remember();s.title=title;s.task=task;s.text=serialize(parse(text))}
-  touch(cur);closeEdit();render();setMode('mark');
+  const title=$('fTitle').value.trim()||'Sin título',task=$('fTask').value.trim(),yt=ytId($('fYt').value),text=$('fText').value.replace(/\r/g,'');
+  if($('edit').dataset.new||!songs[cur]){if(!text.trim()){$('fText').focus();return}const id='s'+Date.now().toString(36);songs[id]={id,title,task,yt,kind:'respiracion',v:2,text:serialize(parse(text)),strokes:[],updated:Date.now()};cur=id;hist=[];fut=[]}
+  else{const s=songs[cur];remember();s.title=title;s.task=task;s.yt=yt;s.text=serialize(parse(text))}
+  touch(cur);closeEdit();render();setMode('mark');loadAudio();ytSync();
 };
 let delArm=0;
 $('fDel').onclick=()=>{
   if(Date.now()-delArm>4000){delArm=Date.now();$('fDel').textContent='¿Seguro? Toca otra vez para eliminar';setTimeout(()=>$('fDel').textContent='Eliminar esta canción',4000);return}
   const id=cur;delete songs[id];gone.add(id);dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
 };
-$('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render();loadAudio();if(voiceOn)buildFlat()};
+$('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render();loadAudio();ytSync();if(voiceOn)buildFlat()};
 $('undo').onclick=undo;$('redo').onclick=redo;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
 
@@ -669,7 +703,7 @@ $('fRes').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||typeof d.songs!=='object')throw 0;let n=0;
     for(const id in d.songs){const v=d.songs[id];if(!v||typeof v.text!=='string')continue;
-      const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now(),v:+v.v||0};migrate(r);
+      const r={id,title:String(v.title||''),task:String(v.task||''),yt:ytId(v.yt),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now(),v:+v.v||0};migrate(r);
       if(!songs[id]||r.updated>=(songs[id].updated||0)){songs[id]=r;gone.delete(id);dirty.add(id);n++;queue(id)}}
     if(d.clases&&Array.isArray(d.clases.list))confirmClasses(d.clases);
     saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');back()
@@ -917,9 +951,15 @@ $('bMore').onclick=()=>openPop('pMore');
 /* ---------- panel practicar ---------- */
 function setDock(on){
   $('dock').hidden=!on;document.body.classList.toggle('docked',on);$('bMusic').classList.toggle('on',on);$('bMusic').setAttribute('aria-pressed',on);
-  if(on){openLayer(()=>setDock(false));drawTrace()}else{if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
+  if(on){openLayer(()=>setDock(false));ytSync();drawTrace()}else{ytClose();if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
 }
 $('dClose').onclick=()=>back();
+function ytSync(){const s=songs[cur];$('bYt').hidden=!(s&&s.yt);if(!(s&&s.yt))ytClose()}
+function ytClose(){$('ytBox').hidden=true;$('ytFrame').replaceChildren();$('bYt').classList.remove('on')}
+$('bYt').onclick=()=>{const s=songs[cur];if(!s||!s.yt)return;if(!$('ytBox').hidden){ytClose();return}
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.yt)+'?playsinline=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.title='YouTube';f.referrerPolicy='strict-origin-when-cross-origin';
+  $('ytFrame').replaceChildren(f);$('ytBox').hidden=false;$('bYt').classList.add('on')};
+$('ytX').onclick=ytClose;
 
 /* ---------- afinador ---------- */
 let tOn=false,mic=null,anMic=null,anSong=null,srcEl=null,tRaf=0,refMidi=null,hist2=[],bufA=new Float32Array(2048),lastYou=[];

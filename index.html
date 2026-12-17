@@ -32,7 +32,9 @@ select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var
 .dot{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:3px solid transparent}
 .dot.on{border-color:#fff;outline:2px solid var(--pink)}
 #hint{max-width:1240px;margin:auto;padding:10px 16px 0;font-size:15px;opacity:.9}
-main{max-width:1240px;margin:auto;padding:12px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+main{max-width:1240px;margin:auto;padding:12px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+main.nohelp{grid-template-columns:minmax(0,1fr);max-width:1000px}
+main.nohelp aside{display:none}
 @media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
 #stage{position:relative;margin:0 auto}
 #sheet{position:absolute;left:0;top:0;width:760px;transform-origin:0 0;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:40px 44px 220px;}
@@ -108,6 +110,7 @@ aside p{margin:0 0 12px;font-size:15px}
   <span class="sep"></span>
   <button id="bEdit">Editar letra</button>
   <button id="bExport">Exportar / imprimir</button>
+  <button id="bHelp" aria-pressed="false">? Ayuda</button>
 </div></div>
 <div id="hint"></div>
 <section id="edit">
@@ -120,11 +123,11 @@ aside p{margin:0 0 12px;font-size:15px}
   <textarea id="fText" placeholder="Pega aquí la letra de la canción…"></textarea>
   <div class="row"><button id="fDone" class="on">Listo, ir a marcar</button><button id="fCancel">Cancelar</button><button id="fDel">Eliminar esta canción</button></div>
 </section>
-<main id="main">
+<main id="main" class="nohelp">
   <div id="wrap"><div id="stage"><div id="sheet"><h2 id="sTitle"></h2><p id="sTask"></p><div id="lines"></div><svg id="ink" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
     <div id="empty" hidden><h2>Pega la letra para empezar</h2><p>Toca <b>Editar letra</b>, pega la canción (una línea por verso) y luego marca con <b style="color:#ff5a4e">'</b> dónde respiras.</p><button id="eStart" style="background:#ff5a4e">Pegar la letra</button></div>
   </div>
-  <aside>
+  <aside id="help"><button id="hClose" style="float:right;background:#0f4c5c;color:#fff" aria-label="Ocultar ayuda">✕ Ocultar</button>
     <h3>Cómo usarla</h3>
     <ol>
       <li><b>' Marcar</b>: toca una palabra y aparece la respiración justo después. Toca la marca otra vez para quitarla. Para respirar antes de la primera palabra, toca el espacio al inicio del verso.</li>
@@ -146,6 +149,8 @@ aside p{margin:0 0 12px;font-size:15px}
   <button id="xHtml">Documento para abrir en Word (.html)</button>
   <button id="xCopy">Copiar la letra con los ' para pegar en Word</button>
   <button id="xTxt">Descargar texto (.txt)</button>
+  <button id="xBak">Guardar copia de seguridad (todas las canciones)</button>
+  <button id="xRes">Restaurar una copia de seguridad</button><input type="file" id="fRes" accept=".json,application/json" hidden>
   <div id="xOut"></div>
   <button class="ghost" id="xClose">Cerrar</button>
 </div></div>
@@ -160,8 +165,28 @@ let songs={}, cur=null, mode='mark', color=COLORS[0], hist=[], fut=[], penSeen=f
 let db=null, uid=null, col=null, dirty=new Set(), saving={}, timers={}, synced=false;
 
 /* ---------- storage ---------- */
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');songs=d.songs||{};cur=d.cur||null;dirty=new Set(d.dirty||[])}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({songs,cur,dirty:[...dirty]}))}catch(e){}}
+let gone=new Set();
+function readLS(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
+function loadLocal(){const d=readLS();songs=d.songs||{};cur=d.cur||null;dirty=new Set(d.dirty||[]);gone=new Set(d.gone||[])}
+// Mezcla con lo guardado (por si la app está abierta en otra ventana): gana siempre lo más reciente de cada canción.
+function saveLocal(){
+  try{
+    const d=readLS(),theirs=d.songs||{};(d.gone||[]).forEach(id=>gone.add(id));
+    for(const id in theirs){if(gone.has(id))continue;if(!songs[id]||(theirs[id].updated||0)>(songs[id].updated||0)){songs[id]=theirs[id];if(id===cur){hist=[];fut=[];setTimeout(render)}}}
+    for(const id of gone)delete songs[id];
+    (d.dirty||[]).forEach(id=>{if(songs[id])dirty.add(id)});
+    localStorage.setItem(LS,JSON.stringify({songs,cur,dirty:[...dirty],gone:[...gone]}));
+    const t=new Date();if(!col)status('Guardado ✓ '+t.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+  }catch(e){status('⚠ No se pudo guardar. Haz una copia de seguridad en Exportar.')}
+}
+function refreshFromLS(){
+  const d=readLS(),theirs=d.songs||{};let changed=false;
+  (d.gone||[]).forEach(id=>{if(songs[id]){delete songs[id];changed=true}gone.add(id)});
+  for(const id in theirs){if(gone.has(id))continue;if(!songs[id]||(theirs[id].updated||0)>(songs[id].updated||0)){songs[id]=theirs[id];changed=true;if(id===cur){hist=[];fut=[]}}}
+  if(changed){if(!songs[cur])cur=Object.keys(songs)[0]||null;render()}
+}
+addEventListener('storage',e=>{if(e.key===LS)refreshFromLS()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshFromLS();else saveLocal()});
 function status(t){$('status').textContent=t}
 function touch(id){const s=songs[id];if(!s)return;s.updated=Date.now();dirty.add(id);saveLocal();queue(id)}
 function queue(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),1200);if(col)status('Guardando…')}
@@ -322,7 +347,7 @@ function track(){
   if(!s||$('edit').classList.contains('open')){c.hidden=true;return}
   const rows=[...$('lines').querySelectorAll('.ln:not(.blank)')],T=rows.reduce((a,r)=>a+(+r.dataset.m||0),0);
   c.hidden=!T;if(!T)return;
-  const y=innerHeight*.45;let n=0,now=null;
+  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4,y=end?1e9:innerHeight*.6;let n=0,now=null;
   for(const r of rows){if(r.getBoundingClientRect().top<=y){now=r;n+=+r.dataset.m||0}else break}
   rows.forEach(r=>r.classList.toggle('now',r===now));
   $('cN').textContent=n;$('cT').textContent=T;$('cB').style.width=(100*n/T)+'%';
@@ -330,7 +355,7 @@ function track(){
 addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(track)},{passive:true});
 addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(track)});
 function jump(dir){
-  const y=innerHeight*.45,rows=[...$('lines').querySelectorAll('.ln')].filter(r=>+r.dataset.m);
+  const y=innerHeight*.6,rows=[...$('lines').querySelectorAll('.ln')].filter(r=>+r.dataset.m);
   const tops=rows.map(r=>r.getBoundingClientRect().top);
   let i=dir>0?tops.findIndex(t=>t>y+5):tops.map(t=>t<y-5).lastIndexOf(true);
   if(i<0)return;scrollBy({top:tops[i]-y+4,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
@@ -354,7 +379,7 @@ $('fDone').onclick=()=>{
 let delArm=0;
 $('fDel').onclick=()=>{
   if(Date.now()-delArm>4000){delArm=Date.now();$('fDel').textContent='¿Seguro? Toca otra vez para eliminar';setTimeout(()=>$('fDel').textContent='Eliminar esta canción',4000);return}
-  const id=cur;delete songs[id];dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
+  const id=cur;delete songs[id];gone.add(id);dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
 };
 $('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render()};
 $('undo').onclick=undo;$('redo').onclick=redo;
@@ -416,9 +441,24 @@ $('xCopy').onclick=async()=>{
   catch(e){const a=document.createElement('textarea');a.value=t;a.readOnly=true;$('xOut').replaceChildren(a);a.select();toast('Selecciona y copia el texto')}
 };
 
+function setHelp(on){$('main').classList.toggle('nohelp',!on);$('bHelp').classList.toggle('on',on);$('bHelp').setAttribute('aria-pressed',on);try{localStorage.setItem(LS+'.help',on?'1':'0')}catch(e){}fit();track()}
+$('bHelp').onclick=()=>setHelp($('main').classList.contains('nohelp'));$('hClose').onclick=()=>setHelp(false);
+$('xBak').onclick=()=>{const d=new Date(),f=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save('copia desafios canto '+f+'.json',JSON.stringify({app:'desafios-canto',v:1,songs},null,1))};
+$('xRes').onclick=()=>$('fRes').click();
+$('fRes').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||typeof d.songs!=='object')throw 0;let n=0;
+    for(const id in d.songs){const v=d.songs[id];if(!v||typeof v.text!=='string')continue;
+      const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now()};
+      if(!songs[id]||r.updated>=(songs[id].updated||0)){songs[id]=r;gone.delete(id);dirty.add(id);n++;queue(id)}}
+    saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');$('pExport').classList.remove('open')
+  }catch(err){toast('Ese archivo no es una copia de esta app')}
+};
+
 /* ---------- start ---------- */
 loadLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
 setMode('mark');render();status('Guardado en este dispositivo');
+try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();

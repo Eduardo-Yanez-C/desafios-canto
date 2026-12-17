@@ -131,6 +131,19 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
 #bHold.active{background:#ff5a4e}
 .warn{min-height:28px;font-weight:700;color:#ffd23f}
 .note{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15px}
+#player{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px 10px;max-width:1240px;margin:auto;border-top:1px solid rgba(255,255,255,.12)}
+#player.open{display:flex}
+#player input[type=range]{flex:1 1 160px;accent-color:#ff5a4e;min-height:44px}
+#player .tm{font-size:14px;opacity:.85;min-width:92px;text-align:center}
+#player label.file{min-height:44px;border-radius:12px;padding:0 14px;background:#ff5a4e;color:#fff;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
+#player label.file:focus-within{outline:3px solid #ffd23f}
+#pName{font-size:13px;opacity:.8;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#heard{width:100%;font-size:14px;color:#ffd23f;min-height:0}
+#heard:empty{display:none}
+.piano{position:relative;height:190px;display:flex;user-select:none;-webkit-user-select:none;touch-action:none;margin-top:10px;overflow-x:auto}
+.piano .k{flex:1 0 38px;border:1px solid #ccd;background:#fff;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;color:#5d6f76;cursor:pointer}
+.piano .k.b{position:absolute;width:26px;height:115px;background:#14232a;border-color:#14232a;z-index:2;flex:none;color:#fff;font-size:10px}
+.piano .k.hit{background:#ff5a4e!important;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -154,6 +167,21 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
   <button id="bEdit">Editar letra</button>
   <button id="bExport">Exportar / imprimir</button>
   <button id="bHelp" aria-pressed="false">? Ayuda</button>
+  <button id="bMusic" aria-pressed="false">♪ Música y voz</button>
+</div>
+<div id="player">
+  <label class="file">Cargar audio de la canción<input type="file" id="aFile" accept="audio/*" hidden></label>
+  <span id="pName">Sin audio</span>
+  <button id="aPlay" disabled>▶</button>
+  <input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Posición" disabled>
+  <span class="tm" id="aTime">0:00 / 0:00</span>
+  <select id="aRate" aria-label="Velocidad"><option value="0.75">Lento 0.75×</option><option value="1" selected>Normal 1×</option></select>
+  <button id="bPiano">🎹 Tonos</button>
+  <button id="bVoice">🎤 Seguir mi voz</button>
+  <button id="bAuto">⇣ Avanzar solo</button>
+  <input type="range" id="aSpeed" min="5" max="80" value="25" aria-label="Velocidad de avance" style="flex:0 1 120px">
+  <div id="heard" aria-live="polite"></div>
+  <audio id="aud" preload="auto"></audio>
 </div></div>
 <div id="hint"></div>
 <section id="edit">
@@ -222,6 +250,12 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
     </div>
   </div>
 </section>
+<div class="pop" id="pPiano"><div style="max-width:900px">
+  <h3>Tonos de referencia</h3>
+  <p>Toca una tecla para escuchar la nota y buscar el tono antes de cantar.</p>
+  <div class="piano" id="keys"></div>
+  <button class="ghost" id="pClose" style="margin-top:14px">Cerrar</button>
+</div></div>
 <div class="pop" id="pExport"><div>
   <h3>Exportar o imprimir</h3>
   <p>Para imprimir, descarga el PDF o la imagen y ábrelo desde tu tablet o computador.</p>
@@ -478,7 +512,7 @@ $('fDel').onclick=()=>{
   if(Date.now()-delArm>4000){delArm=Date.now();$('fDel').textContent='¿Seguro? Toca otra vez para eliminar';setTimeout(()=>$('fDel').textContent='Eliminar esta canción',4000);return}
   const id=cur;delete songs[id];gone.add(id);dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
 };
-$('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render()};
+$('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render();loadAudio();if(voiceOn)buildFlat()};
 $('undo').onclick=undo;$('redo').onclick=redo;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
 
@@ -560,7 +594,7 @@ function show(v){
   ['song','class','breath'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
   try{localStorage.setItem(LS+'.view',v)}catch(e){}
   if(v==='class')renderClasses();if(v==='song'){fit();track()}else $('counter').hidden=true;
-  if(v!=='breath')stopBreath();scrollTo(0,0);
+  if(v!=='breath')stopBreath();if(v!=='song'){setAuto(false);if(voiceOn)setVoice(false)}scrollTo(0,0);
 }
 $('nSong').onclick=()=>show('song');$('nClass').onclick=()=>show('class');$('nBreath').onclick=()=>show('breath');
 
@@ -660,6 +694,83 @@ const rel=()=>{if(!holding)return;holding=false;hb.classList.remove('active');hb
 hb.addEventListener('pointerup',rel);hb.addEventListener('pointercancel',rel);
 drawLevel(20);
 
+/* ---------- música: audio propio guardado en el dispositivo ---------- */
+const aud=$('aud');let objUrl=null;
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('canto',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+async function idbDo(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('audio',mode),st=t.objectStore('audio'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+const fmtT=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+async function loadAudio(){
+  aud.pause();if(objUrl){URL.revokeObjectURL(objUrl);objUrl=null}aud.removeAttribute('src');
+  $('aPlay').disabled=true;$('aSeek').disabled=true;$('pName').textContent='Sin audio';$('aPlay').textContent='▶';
+  if(!cur)return;
+  try{const v=await idbDo('readonly',st=>st.get(cur));if(v&&v.blob){objUrl=URL.createObjectURL(v.blob);aud.src=objUrl;$('pName').textContent=v.name||'Audio';$('aPlay').disabled=false;$('aSeek').disabled=false}}catch(e){}
+}
+$('aFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
+  try{await idbDo('readwrite',st=>st.put({blob:f,name:f.name},cur));toast('Audio guardado en este dispositivo ✓')}catch(err){toast('No se pudo guardar el audio, pero puedes escucharlo ahora')}
+  if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(f);aud.src=objUrl;$('pName').textContent=f.name;$('aPlay').disabled=false;$('aSeek').disabled=false;
+};
+$('aPlay').onclick=()=>{if(aud.paused){aud.playbackRate=+$('aRate').value;aud.play().catch(()=>toast('No se pudo reproducir'))}else aud.pause()};
+aud.onplay=()=>$('aPlay').textContent='❚❚';aud.onpause=()=>$('aPlay').textContent='▶';
+aud.onloadedmetadata=aud.ontimeupdate=()=>{$('aTime').textContent=fmtT(aud.currentTime)+' / '+fmtT(aud.duration);if(aud.duration)$('aSeek').value=Math.round(1000*aud.currentTime/aud.duration)};
+$('aSeek').oninput=()=>{if(aud.duration)aud.currentTime=aud.duration*$('aSeek').value/1000};
+$('aRate').onchange=()=>{aud.playbackRate=+$('aRate').value;aud.preservesPitch=true};
+$('bMusic').onclick=()=>{const o=!$('player').classList.contains('open');$('player').classList.toggle('open',o);$('bMusic').classList.toggle('on',o);$('bMusic').setAttribute('aria-pressed',o)};
+
+/* ---------- tonos de referencia (piano) ---------- */
+let actx=null;
+const NAMES=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+function tone(midi){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
+    const f=440*2**((midi-69)/12),t=actx.currentTime,o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();
+    o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.6);
+    o.connect(g);o2.connect(g);g.connect(actx.destination);o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+1.7);
+  }catch(e){}
+}
+(function(){
+  const k=$('keys');let wi=0;const whites=[];
+  for(let m=48;m<=72;m++){const n=m%12,black=[1,3,6,8,10].includes(n);const d=el('div',{className:'k'+(black?' b':''),textContent:NAMES[n].replace('#','♯')+(black?'':(Math.floor(m/12)-1))});d.dataset.m=m;
+    if(black){d.style.left='calc('+(wi*100/15)+'% - 13px)'}else wi++;k.append(d)}
+  k.addEventListener('pointerdown',e=>{const t=e.target.closest('.k');if(!t)return;e.preventDefault();tone(+t.dataset.m);t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),250)});
+})();
+$('bPiano').onclick=()=>$('pPiano').classList.add('open');$('pClose').onclick=()=>$('pPiano').classList.remove('open');
+
+/* ---------- avanzar solo ---------- */
+let autoOn=false,autoRaf=0,autoT=0,autoAcc=0;
+function autoStep(now){const dt=Math.min(.1,(now-autoT)/1000);autoT=now;autoAcc+=+$('aSpeed').value*dt;const px=Math.floor(autoAcc);if(px){scrollBy(0,px);autoAcc-=px}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){setAuto(false);return}autoRaf=requestAnimationFrame(autoStep)}
+function setAuto(on){autoOn=on;$('bAuto').classList.toggle('on',on);$('bAuto').textContent=on?'❚❚ Detener avance':'⇣ Avanzar solo';cancelAnimationFrame(autoRaf);if(on){if(voiceOn)setVoice(false);autoT=performance.now();autoRaf=requestAnimationFrame(autoStep)}}
+$('bAuto').onclick=()=>setAuto(!autoOn);
+
+/* ---------- seguir mi voz (reconocimiento de voz) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,voiceOn=false,flat=[],vpos=0;
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').trim();
+function buildFlat(){flat=[];const s=songs[cur];if(!s)return;parse(s.text).forEach((ln,l)=>ln.words.forEach(w=>{const n=norm(w);if(n)flat.push({w:n,l})}))}
+function goLine(l){const row=$('lines').children[l];if(!row)return;const r=row.getBoundingClientRect();scrollBy({top:r.top-innerHeight*.45,behavior:'smooth'})}
+function hear(text){
+  const tok=norm(text).split(/\s+/).filter(Boolean).slice(-4);if(!tok.length)return;
+  let best=-1,bs=0;
+  for(let k=Math.max(0,vpos-3);k<Math.min(flat.length,vpos+60);k++){
+    let sc=0;for(let j=0;j<tok.length&&k-j>=0;j++){if(flat[k-j].w===tok[tok.length-1-j])sc++;else if(j===0)break}
+    if(sc>bs||(sc===bs&&sc>0&&best<0)){bs=sc;best=k}
+  }
+  if(best>=0&&(bs>=2||(bs===1&&tok[tok.length-1].length>=5&&best-vpos<12))){vpos=best+1;goLine(flat[best].l)}
+}
+function setVoice(on){
+  if(on&&!SR){toast('Tu navegador no permite escuchar la voz. Usa Chrome, o “Avanzar solo”.');return}
+  voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🎤 Escuchando… (detener)':'🎤 Seguir mi voz';
+  if(on){if(autoOn)setAuto(false);buildFlat();
+    const y=innerHeight*.45;const rows=[...$('lines').children];let l0=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<=y)l0=i});vpos=Math.max(0,flat.findIndex(f=>f.l>=l0));
+    rec=new SR();rec.lang='es-CL';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';$('heard').textContent='Escuché: '+t.trim().split(/\s+/).slice(-8).join(' ');hear(t)};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('Necesito permiso para usar el micrófono');setVoice(false)}};
+    rec.onend=()=>{if(voiceOn)try{rec.start()}catch(e){}};
+    try{rec.start()}catch(e){setVoice(false)}
+  }else{try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent=''}
+}
+$('bVoice').onclick=()=>setVoice(!voiceOn);
+
 /* ---------- pantalla siempre encendida ---------- */
 let wl=null;
 async function keepAwake(){
@@ -671,7 +782,7 @@ addEventListener('pointerdown',keepAwake,{passive:true});
 /* ---------- start ---------- */
 loadLocal();saveLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
 loadClasses();setMode('mark');render();status('Guardado en este dispositivo');keepAwake();
-let v0='song';try{v0=localStorage.getItem(LS+'.view')||'song'}catch(e){}show(v0);
+let v0='song';try{v0=localStorage.getItem(LS+'.view')||'song'}catch(e){}show(v0);loadAudio();
 try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});

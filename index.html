@@ -82,6 +82,7 @@ aside p{margin:0 0 12px;font-size:15px}
 #empty{background:var(--paper);color:var(--ink);border-radius:8px;padding:34px;max-width:760px}
 #empty h2{font:700 30px/1.1 Sora,sans-serif;margin:0 0 10px}
 .pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#edit .row button{min-height:52px;font-size:18px}
 .pop.open{display:flex}
 .pop>div{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
 .pop h3{font:700 22px Sora,sans-serif;margin:0 0 6px}
@@ -94,7 +95,7 @@ aside p{margin:0 0 12px;font-size:15px}
 #nav{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:16px;flex-wrap:wrap}
 #nav button{background:transparent;font-weight:700}
 #nav button.on{background:var(--paper);color:var(--ink)}
-body:not(.v-song) #tools,body:not(.v-song) #hint,body:not(.v-song) #edit,body:not(.v-song) #main,body:not(.v-song) #counter,body:not(.v-song) #song,body:not(.v-song) #newSong{display:none!important}
+body:not(.v-song) #tools,body:not(.v-song) #hint,body:not(.v-song) #edit,body:not(.v-song) #main,body:not(.v-song) #counter,body:not(.v-song) #dock,body:not(.v-song) #song,body:not(.v-song) #newSong{display:none!important}
 .view{display:none;max-width:1100px;margin:auto;padding:14px 16px 120px}
 body.v-class #vClass,body.v-breath #vBreath{display:block}
 .vh{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:6px 0 18px}
@@ -131,14 +132,35 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
 #bHold.active{background:#ff5a4e}
 .warn{min-height:28px;font-weight:700;color:#ffd23f}
 .note{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15px}
-#player{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px 10px;max-width:1240px;margin:auto;border-top:1px solid rgba(255,255,255,.12)}
-#player.open{display:flex}
-#player input[type=range]{flex:1 1 160px;accent-color:#ff5a4e;min-height:44px}
-#player .tm{font-size:14px;opacity:.85;min-width:92px;text-align:center}
-#player label.file{min-height:44px;border-radius:12px;padding:0 14px;background:#ff5a4e;color:#fff;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap}
-#player label.file:focus-within{outline:3px solid #ffd23f}
+#tools .grow{flex:1}
+.seg{display:inline-flex;background:rgba(0,0,0,.22);border-radius:14px;padding:3px;gap:2px}
+.seg button{background:transparent}
+.seg button.on{background:var(--pink)}
+button.ic{width:44px;padding:0;justify-content:center;font-size:20px}
+button.accent{background:#ffd23f;color:#14232a;font-weight:700}
+button.accent.on{background:#fff;color:#14232a}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.phead h3{margin:0;flex:1}
+.pop .phead button.xbig,button.xbig{width:auto;margin:0;background:#14232a;color:#fff;font-weight:700;justify-content:center;flex:none}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#0b2a33;border-top:3px solid #ffd23f;box-shadow:0 -10px 30px rgba(0,0,0,.35);padding:8px 16px 10px}
+#dock .drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1240px;margin:0 auto 6px}
+#dock input[type=range]{flex:1 1 140px;accent-color:#ff5a4e;min-height:44px}
+#dock .tm{font-size:14px;opacity:.85;min-width:86px;text-align:center}
+#dock label.file{min-height:44px;border-radius:12px;padding:0 14px;background:#ff5a4e;color:#fff;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap;font-weight:700}
+#dock label.file:focus-within{outline:3px solid #ffd23f}
+#dock .tune{flex-wrap:nowrap}
+.tbox{background:rgba(255,255,255,.08);border-radius:14px;padding:6px 12px;min-width:112px;flex:none}
+.tbox small{display:block;font-size:12px;opacity:.75}
+.tbox b{font:700 30px/1.1 Sora,sans-serif;display:block}
+.tbox span{font-size:13px;display:block;min-height:18px}
+.tbox b.ok{color:#5de0a0}.tbox b.near{color:#ffd23f}.tbox b.off{color:#ff8a80}
+#trace{flex:1 1 auto;height:78px;min-width:0;background:rgba(0,0,0,.25);border-radius:12px}
+#dock button.on{background:var(--pink)}
+body.docked main{padding-bottom:300px}
+body.docked #counter{bottom:236px}
+@media(max-width:700px){#dock .tune{flex-wrap:wrap}#trace{flex-basis:100%}}
 #pName{font-size:13px;opacity:.8;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#heard{width:100%;font-size:14px;color:#ffd23f;min-height:0}
+#heard{max-width:1240px;margin:auto;font-size:14px;color:#ffd23f}
 #heard:empty{display:none}
 .piano{position:relative;height:190px;display:flex;user-select:none;-webkit-user-select:none;touch-action:none;margin-top:10px;overflow-x:auto}
 .piano .k{flex:1 0 38px;border:1px solid #ccd;background:#fff;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:12px;color:#5d6f76;cursor:pointer}
@@ -149,39 +171,20 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
 </head>
 <body class="v-song">
 <header>
-  <h1>Mis desafíos de canto <b>'</b></h1>
+  <h1>Canto <b>'</b></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button></nav>
   <select id="song" aria-label="Desafío"></select>
-  <button id="newSong">+ Nuevo desafío</button>
   <div id="status">Cargando…</div><span id="awake" hidden>☀ Pantalla siempre encendida</span>
 </header>
 <div id="tools"><div>
-  <button id="mMark" class="on" title="Toca la palabra antes de la cual respiras">' Marcar</button>
-  <button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button>
-  <button id="mErase" title="Pasa por encima de un trazo para borrarlo">⌫ Borrador</button>
+  <div class="seg" role="group" aria-label="Herramienta">
+    <button id="mMark" class="on" title="Toca la palabra antes de la cual respiras">' Marcar</button><button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button><button id="mErase" title="Borra trazos del lápiz">⌫ Borrar</button>
+  </div>
   <span id="colors"></span>
-  <span class="sep"></span>
-  <button id="undo" title="Deshacer">↶ Deshacer</button>
-  <button id="redo" title="Rehacer">↷</button>
-  <span class="sep"></span>
-  <button id="bEdit">Editar letra</button>
-  <button id="bExport">Exportar / imprimir</button>
-  <button id="bHelp" aria-pressed="false">? Ayuda</button>
-  <button id="bMusic" aria-pressed="false">♪ Música y voz</button>
-</div>
-<div id="player">
-  <label class="file">Cargar audio de la canción<input type="file" id="aFile" accept="audio/*" hidden></label>
-  <span id="pName">Sin audio</span>
-  <button id="aPlay" disabled>▶</button>
-  <input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Posición" disabled>
-  <span class="tm" id="aTime">0:00 / 0:00</span>
-  <select id="aRate" aria-label="Velocidad"><option value="0.75">Lento 0.75×</option><option value="1" selected>Normal 1×</option></select>
-  <button id="bPiano">🎹 Tonos</button>
-  <button id="bVoice">🎤 Seguir mi voz</button>
-  <button id="bAuto">⇣ Avanzar solo</button>
-  <input type="range" id="aSpeed" min="5" max="80" value="25" aria-label="Velocidad de avance" style="flex:0 1 120px">
-  <div id="heard" aria-live="polite"></div>
-  <audio id="aud" preload="auto"></audio>
+  <button id="undo" class="ic" aria-label="Deshacer" title="Deshacer">↶</button><button id="redo" class="ic" aria-label="Rehacer" title="Rehacer">↷</button>
+  <span class="grow"></span>
+  <button id="bMusic" class="accent" aria-pressed="false">🎤 Practicar</button>
+  <button id="bMore" aria-label="Más opciones">☰ Más</button>
 </div></div>
 <div id="hint"></div>
 <section id="edit">
@@ -250,14 +253,46 @@ body.v-class #vClass,body.v-breath #vBreath{display:block}
     </div>
   </div>
 </section>
+<div class="pop" id="pMore"><div style="max-width:420px">
+  <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <button id="bEdit">✏️ Editar la letra o el título</button>
+  <button id="newSong">＋ Nueva canción o desafío</button>
+  <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
+  <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
+</div></div>
+<div id="dock" hidden>
+  <div class="drow">
+    <label class="file" title="Cargar el audio de la canción">♪ Audio<input type="file" id="aFile" accept="audio/*" hidden></label>
+    <button id="aPlay" class="ic" disabled aria-label="Reproducir">▶</button>
+    <input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Posición" disabled>
+    <span class="tm" id="aTime">0:00 / 0:00</span>
+    <select id="aRate" aria-label="Velocidad"><option value="0.75">Lento</option><option value="1" selected>Normal</option></select>
+    <button id="dClose" class="xbig" aria-label="Cerrar práctica">✕ Cerrar</button>
+  </div>
+  <div class="drow tune">
+    <div class="tbox"><small>Tú cantas</small><b id="tYou">–</b><span id="tCents"></span></div>
+    <div class="tbox"><small id="tSongL">La canción</small><b id="tSong">–</b><span id="tMsg"></span></div>
+    <canvas id="trace" aria-label="Gráfico de tu nota y la de la canción"></canvas>
+  </div>
+  <div class="drow">
+    <button id="bTune">🎯 Afinador</button>
+    <button id="bVoice">🗣 Seguir mi voz</button>
+    <button id="bAuto">⇣ Avanzar solo</button>
+    <input type="range" id="aSpeed" min="5" max="80" value="25" aria-label="Velocidad de avance" style="flex:0 1 110px">
+    <button id="bPiano">🎹 Tonos</button>
+    <span id="pName">Sin audio</span>
+  </div>
+  <div id="heard" aria-live="polite"></div>
+  <audio id="aud" preload="auto"></audio>
+</div>
 <div class="pop" id="pPiano"><div style="max-width:900px">
-  <h3>Tonos de referencia</h3>
-  <p>Toca una tecla para escuchar la nota y buscar el tono antes de cantar.</p>
+  <div class="phead"><h3>Tonos de referencia</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p>Toca una tecla para escuchar la nota. El afinador la usa como meta cuando no hay audio sonando.</p>
   <div class="piano" id="keys"></div>
   <button class="ghost" id="pClose" style="margin-top:14px">Cerrar</button>
 </div></div>
 <div class="pop" id="pExport"><div>
-  <h3>Exportar o imprimir</h3>
+  <div class="phead"><h3>Exportar o imprimir</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <p>Para imprimir, descarga el PDF o la imagen y ábrelo desde tu tablet o computador.</p>
   <button id="xPdf">PDF para imprimir (con tus dibujos)</button>
   <button id="xPng">Imagen PNG (con tus dibujos)</button>
@@ -494,11 +529,12 @@ function jump(dir){
 $('cUp').onclick=()=>jump(-1);$('cDn').onclick=()=>jump(1);
 
 /* ---------- songs ---------- */
-function openEdit(isNew){
+function openEdit(isNew){openLayer(closeEditRaw);
   const s=isNew?null:songs[cur];$('fTitle').value=s?s.title:'';$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+((s&&s.title)||''));$('fTask').value=s?(s.task||''):"Marca con ' dónde respiras al cantar";$('fText').value=s?s.text:'';$('fDel').hidden=!s;
   $('edit').classList.add('open');$('main').style.display='none';$('counter').hidden=true;$('edit').dataset.new=isNew?'1':'';$('fText').focus();
 }
-function closeEdit(){$('edit').classList.remove('open');$('main').style.display='';fit();track()}
+function closeEditRaw(){$('edit').classList.remove('open');$('main').style.display='';fit();track()}
+function closeEdit(){back()}
 $('newSong').onclick=()=>openEdit(true);$('eStart').onclick=()=>openEdit(true);$('bEdit').onclick=()=>openEdit(false);
 $('fCancel').onclick=closeEdit;$('fTitle').addEventListener('input',()=>$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+$('fTitle').value));
 $('fDone').onclick=()=>{
@@ -519,8 +555,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()===
 /* ---------- export ---------- */
 function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500)}
 const fname=()=>(songs[cur].title||'cancion').replace(/[^\wáéíóúñü \-]/gi,'').trim().slice(0,60)||'cancion';
-$('bExport').onclick=()=>{$('xOut').replaceChildren();$('pExport').classList.add('open')};
-$('xClose').onclick=()=>$('pExport').classList.remove('open');
+$('bExport').onclick=()=>{$('xOut').replaceChildren();openPop('pExport')};
+$('xClose').onclick=()=>back();
 async function save(filename,data,preview){
   const dl=await use('downloads');
   if(dl){try{await dl.save({filename,data});toast('Archivo listo ✓');return}catch(e){if(e&&e.code==='declined')return}}
@@ -572,7 +608,7 @@ $('xCopy').onclick=async()=>{
   catch(e){const a=document.createElement('textarea');a.value=t;a.readOnly=true;$('xOut').replaceChildren(a);a.select();toast('Selecciona y copia el texto')}
 };
 
-function setHelp(on){$('main').classList.toggle('nohelp',!on);$('bHelp').classList.toggle('on',on);$('bHelp').setAttribute('aria-pressed',on);try{localStorage.setItem(LS+'.help',on?'1':'0')}catch(e){}fit();track()}
+function setHelp(on){$('main').classList.toggle('nohelp',!on);$('bHelp').textContent=on?'? Ocultar ayuda':'? Mostrar ayuda';$('bHelp').setAttribute('aria-pressed',on);try{localStorage.setItem(LS+'.help',on?'1':'0')}catch(e){}fit();track()}
 $('bHelp').onclick=()=>setHelp($('main').classList.contains('nohelp'));$('hClose').onclick=()=>setHelp(false);
 $('xBak').onclick=()=>{const d=new Date(),f=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save('copia desafios canto '+f+'.json',JSON.stringify({app:'desafios-canto',v:1,songs,clases:cls},null,1))};
 $('xRes').onclick=()=>$('fRes').click();
@@ -584,7 +620,7 @@ $('fRes').onchange=async e=>{
       const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now(),v:+v.v||0};migrate(r);
       if(!songs[id]||r.updated>=(songs[id].updated||0)){songs[id]=r;gone.delete(id);dirty.add(id);n++;queue(id)}}
     if(d.clases&&Array.isArray(d.clases.list))confirmClasses(d.clases);
-    saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');$('pExport').classList.remove('open')
+    saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');back()
   }catch(err){toast('Ese archivo no es una copia de esta app')}
 };
 
@@ -594,8 +630,9 @@ function show(v){
   ['song','class','breath'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
   try{localStorage.setItem(LS+'.view',v)}catch(e){}
   if(v==='class')renderClasses();if(v==='song'){fit();track()}else $('counter').hidden=true;
-  if(v!=='breath')stopBreath();if(v!=='song'){setAuto(false);if(voiceOn)setVoice(false)}scrollTo(0,0);
+  if(v!=='breath')stopBreath();if(v!=='song'){setAuto(false);if(voiceOn)setVoice(false);if(!$('dock').hidden)back()}scrollTo(0,0);
 }
+addEventListener('resize',()=>{if(!$('dock').hidden)drawTrace()});
 $('nSong').onclick=()=>show('song');$('nClass').onclick=()=>show('class');$('nBreath').onclick=()=>show('breath');
 
 /* ---------- mis clases ---------- */
@@ -715,7 +752,7 @@ aud.onplay=()=>$('aPlay').textContent='❚❚';aud.onpause=()=>$('aPlay').textCo
 aud.onloadedmetadata=aud.ontimeupdate=()=>{$('aTime').textContent=fmtT(aud.currentTime)+' / '+fmtT(aud.duration);if(aud.duration)$('aSeek').value=Math.round(1000*aud.currentTime/aud.duration)};
 $('aSeek').oninput=()=>{if(aud.duration)aud.currentTime=aud.duration*$('aSeek').value/1000};
 $('aRate').onchange=()=>{aud.playbackRate=+$('aRate').value;aud.preservesPitch=true};
-$('bMusic').onclick=()=>{const o=!$('player').classList.contains('open');$('player').classList.toggle('open',o);$('bMusic').classList.toggle('on',o);$('bMusic').setAttribute('aria-pressed',o)};
+$('bMusic').onclick=()=>{if($('dock').hidden)setDock(true);else back()};
 
 /* ---------- tonos de referencia (piano) ---------- */
 let actx=null;
@@ -732,9 +769,9 @@ function tone(midi){
   const k=$('keys');let wi=0;const whites=[];
   for(let m=48;m<=72;m++){const n=m%12,black=[1,3,6,8,10].includes(n);const d=el('div',{className:'k'+(black?' b':''),textContent:NAMES[n].replace('#','♯')+(black?'':(Math.floor(m/12)-1))});d.dataset.m=m;
     if(black){d.style.left='calc('+(wi*100/15)+'% - 13px)'}else wi++;k.append(d)}
-  k.addEventListener('pointerdown',e=>{const t=e.target.closest('.k');if(!t)return;e.preventDefault();tone(+t.dataset.m);t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),250)});
+  k.addEventListener('pointerdown',e=>{const t=e.target.closest('.k');if(!t)return;e.preventDefault();tone(+t.dataset.m);refMidi=+t.dataset.m;t.classList.add('hit');setTimeout(()=>t.classList.remove('hit'),250)});
 })();
-$('bPiano').onclick=()=>$('pPiano').classList.add('open');$('pClose').onclick=()=>$('pPiano').classList.remove('open');
+$('bPiano').onclick=()=>openPop('pPiano');$('pClose').onclick=()=>back();
 
 /* ---------- avanzar solo ---------- */
 let autoOn=false,autoRaf=0,autoT=0,autoAcc=0;
@@ -759,8 +796,8 @@ function hear(text){
 }
 function setVoice(on){
   if(on&&!SR){toast('Tu navegador no permite escuchar la voz. Usa Chrome, o “Avanzar solo”.');return}
-  voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🎤 Escuchando… (detener)':'🎤 Seguir mi voz';
-  if(on){if(autoOn)setAuto(false);buildFlat();
+  voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🗣 Escuchando… (detener)':'🗣 Seguir mi voz';
+  if(on){if(autoOn)setAuto(false);if(tOn){setTune(false);toast('Apagué el afinador: el micrófono se usa para seguir tu voz')}buildFlat();
     const y=innerHeight*.45;const rows=[...$('lines').children];let l0=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<=y)l0=i});vpos=Math.max(0,flat.findIndex(f=>f.l>=l0));
     rec=new SR();rec.lang='es-CL';rec.continuous=true;rec.interimResults=true;
     rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';$('heard').textContent='Escuché: '+t.trim().split(/\s+/).slice(-8).join(' ');hear(t)};
@@ -770,6 +807,74 @@ function setVoice(on){
   }else{try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent=''}
 }
 $('bVoice').onclick=()=>setVoice(!voiceOn);
+
+/* ---------- capas: botón Atrás de Android, Escape y tocar fuera ---------- */
+const layers=[];
+function openLayer(close){layers.push(close);try{history.pushState({canto:layers.length},'')}catch(e){}}
+function closeTop(){const c=layers.pop();if(c)c()}
+function back(){if(layers.length&&history.state&&history.state.canto){history.back()}else closeTop()}
+addEventListener('popstate',()=>{if(layers.length)closeTop()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&layers.length){e.preventDefault();back()}});
+function openPop(id){const p=$(id);if(p.classList.contains('open'))return;p.classList.add('open');openLayer(()=>p.classList.remove('open'))}
+document.querySelectorAll('.pop').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-close]'))back()})});
+$('bMore').onclick=()=>openPop('pMore');
+['bEdit','newSong','bExport','bHelp'].forEach(id=>$(id).addEventListener('click',()=>{if($('pMore').classList.contains('open')){layers.pop();$('pMore').classList.remove('open');try{history.replaceState(null,'')}catch(e){}}},true));
+
+/* ---------- panel practicar ---------- */
+function setDock(on){
+  $('dock').hidden=!on;document.body.classList.toggle('docked',on);$('bMusic').classList.toggle('on',on);$('bMusic').setAttribute('aria-pressed',on);
+  if(on){openLayer(()=>setDock(false));drawTrace()}else{if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
+}
+$('dClose').onclick=()=>back();
+
+/* ---------- afinador ---------- */
+let tOn=false,mic=null,anMic=null,anSong=null,srcEl=null,tRaf=0,refMidi=null,hist2=[],bufA=new Float32Array(2048),lastYou=[];
+function pitchOf(an){
+  an.getFloatTimeDomainData(bufA);const b=bufA,N=b.length,sr=actx.sampleRate;let rms=0;for(let i=0;i<N;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/N);if(rms<.012)return null;
+  let a=0,z=N-1;const th=.2;for(let i=0;i<N/2;i++)if(Math.abs(b[i])<th){a=i;break}for(let i=1;i<N/2;i++)if(Math.abs(b[N-i])<th){z=N-i;break}
+  const x=b.subarray(a,z),M=x.length,L=Math.min(M,Math.ceil(sr/65)),c=new Float32Array(L);for(let i=0;i<L;i++){let v=0;for(let j=0;j<M-i;j++)v+=x[j]*x[j+i];c[i]=v}
+  let d=0;while(d<L-1&&c[d]>c[d+1])d++;let mx=-1,T=-1;for(let i=d;i<L;i++)if(c[i]>mx){mx=c[i];T=i}if(T<=0)return null;
+  const x1=c[T-1]||0,x2=c[T],x3=c[T+1]||0,A=(x1+x3-2*x2)/2,B=(x3-x1)/2;if(A)T=T-B/(2*A);
+  const f=sr/T;return f>70&&f<1100?69+12*Math.log2(f/440):null;
+}
+const nm=m=>NAMES[((Math.round(m)%12)+12)%12]+(Math.floor(Math.round(m)/12)-1);
+function ensureSongAn(){if(srcEl)return;try{srcEl=actx.createMediaElementSource(aud);srcEl.connect(actx.destination);const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=420;bp.Q.value=.8;anSong=actx.createAnalyser();anSong.fftSize=2048;srcEl.connect(bp);bp.connect(anSong)}catch(e){}}
+async function setTune(on){
+  if(on){
+    if(voiceOn)setVoice(false);
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume();mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(e){toast('Necesito permiso para usar el micrófono');return}
+    anMic=actx.createAnalyser();anMic.fftSize=2048;actx.createMediaStreamSource(mic).connect(anMic);ensureSongAn();
+    tOn=true;$('bTune').classList.add('on');$('bTune').textContent='🎯 Afinador encendido';tLoop();keepAwake();
+  }else{tOn=false;cancelAnimationFrame(tRaf);if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;$('bTune').classList.remove('on');$('bTune').textContent='🎯 Afinador';['tYou','tSong'].forEach(i=>{$(i).textContent='–';$(i).className=''});$('tCents').textContent='';$('tMsg').textContent=''}
+}
+function tLoop(){
+  let you=pitchOf(anMic);
+  if(you!=null){lastYou.push(you);if(lastYou.length>5)lastYou.shift();you=[...lastYou].sort((a,b)=>a-b)[lastYou.length>>1]}else lastYou=[];
+  let song=null,label='La canción';
+  if(anSong&&!aud.paused){song=pitchOf(anSong);label='La canción (aprox.)'}else if(refMidi!=null){song=refMidi;label='Nota de referencia'}
+  $('tSongL').textContent=label;$('tSong').textContent=song!=null?nm(song):(aud.paused&&refMidi==null?'Pon el audio':'…');
+  const yb=$('tYou');
+  if(you!=null){
+    yb.textContent=nm(you);const ct=Math.round((you-Math.round(you))*100);$('tCents').textContent=(ct>0?'+':'')+ct+' cents';
+    if(song!=null){let d=you-song;d=((d+6)%12+12)%12-6;const a=Math.abs(d);
+      yb.className=a<.35?'ok':a<1.2?'near':'off';$('tMsg').textContent=a<.35?'¡Afinado! ✓':(d<0?'Sube ':'Baja ')+(a<1.2?'un poco':Math.round(a)+' semitonos')}
+    else{yb.className='';$('tMsg').textContent=''}
+  }else{yb.textContent='…';yb.className='';$('tCents').textContent='canta una nota'}
+  hist2.push([performance.now(),you,song]);while(hist2.length&&performance.now()-hist2[0][0]>6000)hist2.shift();
+  drawTrace();tRaf=requestAnimationFrame(tLoop);
+}
+function drawTrace(){
+  const cv=$('trace'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const k=devicePixelRatio||1;if(cv.width!==w*k){cv.width=w*k;cv.height=h*k}
+  const x=cv.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);
+  const vals=hist2.flatMap(r=>[r[1],r[2]]).filter(v=>v!=null);const mid=vals.length?vals.reduce((a,b)=>a+b)/vals.length:60,lo=Math.round(mid)-6,hi=lo+12;
+  const Y=m=>h-(m-lo)/(hi-lo)*h;x.font='10px sans-serif';
+  for(let m=lo;m<=hi;m++){const nat=![1,3,6,8,10].includes(((m%12)+12)%12);x.strokeStyle=nat?'rgba(255,255,255,.12)':'rgba(255,255,255,.04)';x.beginPath();x.moveTo(30,Y(m));x.lineTo(w,Y(m));x.stroke();if([0,4,7].includes(((m%12)+12)%12)&&m<hi){x.fillStyle='rgba(255,255,255,.45)';x.fillText(nm(m),2,Y(m)+3)}}
+  if(!hist2.length){x.fillStyle='rgba(255,255,255,.6)';x.font='13px sans-serif';x.fillText('Enciende el afinador y canta: aquí verás tu nota (rosado) y la de la canción (verde)',36,h/2+4);return}
+  const now=performance.now(),X=t=>30+(w-30)*(1-(now-t)/6000);
+  [[2,'#5de0a0'],[1,'#ff5a4e']].forEach(([i,c])=>{x.strokeStyle=c;x.lineWidth=3;x.beginPath();let pen=false;for(const r of hist2){if(r[i]==null){pen=false;continue}const px=X(r[0]),py=Y(r[i]);pen?x.lineTo(px,py):x.moveTo(px,py);pen=true}x.stroke()});
+}
+$('bTune').onclick=()=>setTune(!tOn);
 
 /* ---------- pantalla siempre encendida ---------- */
 let wl=null;

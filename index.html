@@ -91,12 +91,53 @@ aside p{margin:0 0 12px;font-size:15px}
 .pop textarea{width:100%;min-height:200px;font-size:16px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14232a;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
 #toast.show{opacity:1}
+#nav{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:5px;border-radius:16px;flex-wrap:wrap}
+#nav button{background:transparent;font-weight:700}
+#nav button.on{background:var(--paper);color:var(--ink)}
+body:not(.v-song) #tools,body:not(.v-song) #hint,body:not(.v-song) #edit,body:not(.v-song) #main,body:not(.v-song) #counter,body:not(.v-song) #song,body:not(.v-song) #newSong{display:none!important}
+.view{display:none;max-width:1100px;margin:auto;padding:14px 16px 120px}
+body.v-class #vClass,body.v-breath #vBreath{display:block}
+.vh{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:6px 0 18px}
+.vh h2{font:700 34px/1.05 Sora,sans-serif;margin:0 auto 0 0}
+.vh p{margin:4px 0 0;opacity:.85;width:100%}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:20px 22px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.card .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.card input.t{font:700 24px Sora,sans-serif;border:0;background:transparent;color:var(--ink);flex:1 1 220px;padding:6px 8px;border-radius:10px}
+.card input.d{font-size:16px;border:1px solid #d6e0e3;border-radius:10px;padding:8px;color:var(--ink);background:#fff;min-height:44px}
+.card label{display:block;font-weight:700;font-size:14px;color:#5d6f76;margin:12px 0 4px}
+.card textarea{width:100%;min-height:90px;font-size:17px;line-height:1.5;border:1px solid #d6e0e3;border-radius:12px;padding:10px 12px;color:var(--ink);background:#fbfdfd;resize:vertical}
+.card input:focus,.card textarea:focus{outline:3px solid #ffd23f}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf2f3}
+.tasks li input[type=checkbox]{width:28px;height:28px;accent-color:var(--pink);flex:none;margin-top:6px}
+.tasks li textarea{min-height:44px;flex:1;border:0;background:transparent;padding:6px;font-size:17px}
+.tasks li.done textarea{text-decoration:line-through;color:#8a9a9f}
+.tasks li .due{font-size:13px;color:#c6362c;font-weight:700;white-space:nowrap;margin-top:10px}
+.tasks li button.x{background:transparent;color:#9fb0b6;min-height:44px;width:44px;padding:0;justify-content:center}
+.prog{height:10px;background:#edf2f3;border-radius:5px;overflow:hidden;flex:1 1 160px;max-width:260px}
+.prog i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.card .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card .btnrow button,.card .top button{background:#e6eef0;color:var(--ink)}
+.card .btnrow button.del{margin-left:auto;color:#c6362c}
+.lung-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:800px){.lung-wrap{grid-template-columns:minmax(0,1fr)}}
+#lungs{width:100%;max-width:520px;display:block;margin:auto}
+.phase{font:700 46px/1 Sora,sans-serif;margin:0}
+.phase small{display:block;font:400 18px "Atkinson Hyperlegible",sans-serif;opacity:.8;margin-top:8px}
+.pct{font:700 72px/1 Sora,sans-serif;color:var(--pink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ctrl button.on{background:var(--pink)}
+#bHold{width:100%;min-height:90px;font-size:22px;font-weight:700;justify-content:center;background:#1a9e5c;touch-action:none;user-select:none;-webkit-user-select:none}
+#bHold.active{background:#ff5a4e}
+.warn{min-height:28px;font-weight:700;color:#ffd23f}
+.note{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="v-song">
 <header>
   <h1>Mis desafíos de canto <b>'</b></h1>
+  <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button></nav>
   <select id="song" aria-label="Desafío"></select>
   <button id="newSong">+ Nuevo desafío</button>
   <div id="status">Cargando…</div><span id="awake" hidden>☀ Pantalla siempre encendida</span>
@@ -143,6 +184,44 @@ aside p{margin:0 0 12px;font-size:15px}
     <p>La respiración se marca al COMENZAR la frase: justo antes de la palabra con que empiezas. Respira donde empieza una idea nueva, y antes de una frase larga o una nota alta. Evita cortar una palabra o separar artículo y sustantivo. Si en un verso marcas muchas, prueba a tomar más aire en la marca anterior.</p>
   </aside>
 </main>
+<section class="view" id="vClass">
+  <div class="vh"><h2>Mis clases</h2><button id="cNew" style="background:#ff5a4e">+ Nueva clase</button>
+    <p>Anota de qué se trató cada clase, tus dudas y las tareas del profe. Marca cada tarea cuando la termines.</p></div>
+  <div id="cList"></div>
+</section>
+<section class="view" id="vBreath">
+  <div class="vh"><h2>Respirar: 20% a 80%</h2>
+    <p>Tu profe: llena los pulmones <b>hasta el 80%</b> y no los vacíes <b>más allá del 20%</b>. Nunca al 100% ni hasta quedar sin aire.</p></div>
+  <div class="lung-wrap">
+    <svg id="lungs" viewBox="0 0 340 330" role="img" aria-label="Pulmones llenándose de aire">
+      <defs>
+        <clipPath id="lclip"><path id="lL" d="M150 96C108 76 62 118 56 190C51 246 76 274 118 270C143 268 151 246 151 214Z"/><path id="lR" d="M170 96C212 76 258 118 264 190C269 246 244 274 202 270C177 268 169 246 169 214Z"/></clipPath>
+        <linearGradient id="air" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a6e"/><stop offset="1" stop-color="#ffb3a8"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="340" height="330" fill="none"/>
+      <g id="chest">
+        <path d="M150 96C108 76 62 118 56 190C51 246 76 274 118 270C143 268 151 246 151 214Z M170 96C212 76 258 118 264 190C269 246 244 274 202 270C177 268 169 246 169 214Z" fill="#f4f1ea" stroke="none"/>
+        <rect id="lvl" x="40" y="270" width="240" height="200" fill="url(#air)" clip-path="url(#lclip)"/>
+        <path d="M150 96C108 76 62 118 56 190C51 246 76 274 118 270C143 268 151 246 151 214Z M170 96C212 76 258 118 264 190C269 246 244 274 202 270C177 268 169 246 169 214Z" fill="none" stroke="#ffffff" stroke-width="4"/>
+        <path d="M160 20V84M160 84Q160 96 146 104M160 84Q160 96 174 104" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+        <g stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="7 6"><line id="l80" x1="40" x2="280"/><line id="l20" x1="40" x2="280"/></g>
+        <text id="t80" x="286" fill="#ffd23f" font-size="16" font-weight="700" dominant-baseline="middle">80%</text>
+        <text id="t20" x="286" fill="#ffd23f" font-size="16" font-weight="700" dominant-baseline="middle">20%</text>
+      </g>
+      <path id="dia" d="M50 292Q160 262 270 292" fill="none" stroke="#9be3c0" stroke-width="7" stroke-linecap="round"/>
+      <text x="160" y="322" fill="#9be3c0" font-size="14" text-anchor="middle">diafragma</text>
+    </svg>
+    <div>
+      <p class="phase" id="bPhase">Listo<small id="bSub">Elige un ritmo y toca Empezar</small></p>
+      <div class="pct" id="bPct">20%</div>
+      <div class="warn" id="bWarn" aria-live="polite"></div>
+      <div class="ctrl" id="bModes"></div>
+      <div class="ctrl"><button id="bGo" style="background:#ff5a4e">▶ Empezar</button><span id="bReps" style="align-self:center">0 respiraciones</span></div>
+      <button id="bHold">Mantén presionado para inhalar</button>
+      <p class="note" style="margin-top:14px">Práctica libre: mantén presionado el botón verde mientras inhalas y suéltalo para exhalar. Si pasas del 80% o bajas del 20%, te aviso.</p>
+    </div>
+  </div>
+</section>
 <div class="pop" id="pExport"><div>
   <h3>Exportar o imprimir</h3>
   <p>Para imprimir, descarga el PDF o la imagen y ábrelo desde tu tablet o computador.</p>
@@ -362,7 +441,7 @@ function eraseAt([x,y]){
 let raf=0;
 function track(){
   const s=songs[cur],c=$('counter');
-  if(!s||$('edit').classList.contains('open')){c.hidden=true;return}
+  if(!s||$('edit').classList.contains('open')||!document.body.classList.contains('v-song')){c.hidden=true;return}
   const rows=[...$('lines').querySelectorAll('.ln:not(.blank)')],T=rows.reduce((a,r)=>a+(+r.dataset.m||0),0);
   c.hidden=!T;if(!T)return;
   const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4,y=end?1e9:innerHeight*.6;let n=0,now=null;
@@ -461,17 +540,125 @@ $('xCopy').onclick=async()=>{
 
 function setHelp(on){$('main').classList.toggle('nohelp',!on);$('bHelp').classList.toggle('on',on);$('bHelp').setAttribute('aria-pressed',on);try{localStorage.setItem(LS+'.help',on?'1':'0')}catch(e){}fit();track()}
 $('bHelp').onclick=()=>setHelp($('main').classList.contains('nohelp'));$('hClose').onclick=()=>setHelp(false);
-$('xBak').onclick=()=>{const d=new Date(),f=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save('copia desafios canto '+f+'.json',JSON.stringify({app:'desafios-canto',v:1,songs},null,1))};
+$('xBak').onclick=()=>{const d=new Date(),f=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save('copia desafios canto '+f+'.json',JSON.stringify({app:'desafios-canto',v:1,songs,clases:cls},null,1))};
 $('xRes').onclick=()=>$('fRes').click();
+function confirmClasses(c){const have=new Set(cls.list.map(x=>x.id));c.list.forEach(x=>{if(x&&x.id&&!have.has(x.id)&&Array.isArray(x.tasks))cls.list.push(x)});saveClasses();return true}
 $('fRes').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||typeof d.songs!=='object')throw 0;let n=0;
     for(const id in d.songs){const v=d.songs[id];if(!v||typeof v.text!=='string')continue;
       const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now(),v:+v.v||0};migrate(r);
       if(!songs[id]||r.updated>=(songs[id].updated||0)){songs[id]=r;gone.delete(id);dirty.add(id);n++;queue(id)}}
+    if(d.clases&&Array.isArray(d.clases.list))confirmClasses(d.clases);
     saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');$('pExport').classList.remove('open')
   }catch(err){toast('Ese archivo no es una copia de esta app')}
 };
+
+/* ---------- vistas ---------- */
+function show(v){
+  document.body.classList.remove('v-song','v-class','v-breath');document.body.classList.add('v-'+v);
+  ['song','class','breath'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
+  try{localStorage.setItem(LS+'.view',v)}catch(e){}
+  if(v==='class')renderClasses();if(v==='song'){fit();track()}else $('counter').hidden=true;
+  if(v!=='breath')stopBreath();scrollTo(0,0);
+}
+$('nSong').onclick=()=>show('song');$('nClass').onclick=()=>show('class');$('nBreath').onclick=()=>show('breath');
+
+/* ---------- mis clases ---------- */
+const LC='canto.clases';let cls=null;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid2=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function seedClasses(){return{updated:Date.now(),list:[{id:'clase1',date:'2026-12-17',title:'Clase 1',
+  summary:'Primera clase. Trabajamos con el método Técnica Vocal Completa (CVT). Canté "Ya me enteré" de Reik, que será mi primera canción. Ejercicio de respiración: llenar los pulmones entre 20% y 80%, nunca más.',
+  doubts:'',
+  tasks:[
+    {id:'t1',text:'Leer el libro Técnica Vocal Completa hasta la página 64 (unas 20 a 24 páginas por semana). No es memorizar: es conocer la terminología.',due:'2027-01-07',done:false},
+    {id:'t2',text:'Anotar mis dudas del libro con el número de página. El profe pregunta los primeros 10 minutos de cada clase.',due:'',done:false},
+    {id:'t3',text:'Enviar por correo a los 2 correos del profe una lista de 5 a 15 canciones simples (artista, nombre y link de YouTube), antes de la próxima clase.',due:'',done:false},
+    {id:'t4',text:'Marcar con \' dónde respiro en "Ya me enteré": siempre ANTES de comenzar la frase.',due:'',done:false},
+    {id:'t5',text:'Practicar el ejercicio de respiración entre 20% y 80% (pestaña Respirar).',due:'',done:false}
+  ]}]}}
+function loadClasses(){try{const r=localStorage.getItem(LC);cls=r?JSON.parse(r):seedClasses();if(!r)saveClasses()}catch(e){cls=seedClasses()}if(!Array.isArray(cls.list))cls.list=[]}
+function saveClasses(){cls.updated=Date.now();try{localStorage.setItem(LC,JSON.stringify(cls));status('Guardado ✓ '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))}catch(e){status('⚠ No se pudo guardar')}}
+addEventListener('storage',e=>{if(e.key===LC&&!document.activeElement.closest('#cList')){loadClasses();if(document.body.classList.contains('v-class'))renderClasses()}});
+const fmtDate=d=>{if(!d)return'';const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('es',{day:'numeric',month:'short'})};
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+function el(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});kids.forEach(k=>e.append(k));return e}
+function renderClasses(){
+  const box=$('cList');box.replaceChildren();
+  [...cls.list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(c=>{
+    const done=c.tasks.filter(t=>t.done).length,card=el('article',{className:'card'});
+    const title=el('input',{className:'t',value:c.title||'',placeholder:'Clase…'});title.setAttribute('aria-label','Nombre de la clase');
+    title.oninput=()=>{c.title=title.value;saveClasses()};
+    const date=el('input',{className:'d',type:'date',value:c.date||''});date.setAttribute('aria-label','Fecha');date.onchange=()=>{c.date=date.value;saveClasses()};
+    const prog=el('div',{className:'prog'},el('i'));prog.firstChild.style.width=(c.tasks.length?100*done/c.tasks.length:0)+'%';
+    const pl=el('span',{textContent:done+' de '+c.tasks.length+' tareas',style:'font-size:14px;color:#5d6f76'});
+    card.append(el('div',{className:'top'},title,date),el('div',{className:'top'},prog,pl));
+    const sum=el('textarea',{value:c.summary||'',placeholder:'¿De qué se trató la clase? ¿Qué ejercicios hiciste?'});sum.oninput=()=>{c.summary=sum.value;grow(sum);saveClasses()};
+    const dub=el('textarea',{value:c.doubts||'',placeholder:'Dudas para preguntarle al profe (con página del libro)'});dub.oninput=()=>{c.doubts=dub.value;grow(dub);saveClasses()};
+    card.append(el('label',{textContent:'De qué se trató'}),sum,el('label',{textContent:'Mis dudas'}),dub,el('label',{textContent:'Tareas del profe'}));
+    const ul=el('ul',{className:'tasks'});
+    c.tasks.forEach(t=>{
+      const li=el('li',{className:t.done?'done':''});
+      const cb=el('input',{type:'checkbox',checked:!!t.done});cb.setAttribute('aria-label','Tarea hecha');
+      cb.onchange=()=>{t.done=cb.checked;saveClasses();renderClasses();if(cb.checked)toast('¡Bien hecho! ✓')};
+      const tx=el('textarea',{value:t.text||'',placeholder:'Escribe la tarea…'});tx.rows=1;tx.oninput=()=>{t.text=tx.value;grow(tx);saveClasses()};
+      const x=el('button',{className:'x',textContent:'✕',title:'Quitar tarea'});let arm=0;
+      x.onclick=()=>{if(Date.now()-arm>3000){arm=Date.now();x.textContent='¿Quitar?';setTimeout(()=>x.textContent='✕',3000);return}c.tasks=c.tasks.filter(z=>z!==t);saveClasses();renderClasses()};
+      li.append(cb,tx);if(t.due)li.append(el('span',{className:'due',textContent:'hasta '+fmtDate(t.due)}));li.append(x);ul.append(li);
+    });
+    card.append(ul);
+    const add=el('button',{textContent:'+ Agregar tarea'});add.onclick=()=>{c.tasks.push({id:uid2(),text:'',due:'',done:false});c._f=1;saveClasses();renderClasses()};
+    const del=el('button',{className:'del',textContent:'Eliminar clase'});let arm=0;
+    del.onclick=()=>{if(Date.now()-arm>3000){arm=Date.now();del.textContent='¿Seguro? Toca otra vez';setTimeout(()=>del.textContent='Eliminar clase',3000);return}cls.list=cls.list.filter(z=>z!==c);saveClasses();renderClasses()};
+    card.append(el('div',{className:'btnrow'},add,del));
+    box.append(card);
+    requestAnimationFrame(()=>{card.querySelectorAll('textarea').forEach(grow);if(c._f){delete c._f;const t=card.querySelectorAll('.tasks textarea');t.length&&t[t.length-1].focus()}});
+  });
+  if(!cls.list.length)box.append(el('div',{className:'card',textContent:'Todavía no hay clases. Toca "+ Nueva clase".'}));
+}
+$('cNew').onclick=()=>{const n=cls.list.length+1;cls.list.push({id:uid2(),date:today(),title:'Clase '+n,summary:'',doubts:'',tasks:[]});saveClasses();renderClasses();setTimeout(()=>$('cList').querySelector('textarea').focus(),50)};
+
+/* ---------- respiración 20-80 ---------- */
+const MODES=[{n:'Suave',i:4,h:1,e:4,p:1},{n:'Normal',i:3,h:1,e:6,p:1},{n:'Canto (exhala largo)',i:2,h:0,e:10,p:1}];
+let bm=1,bRun=false,bT0=0,bReps=0,bRaf=0,level=20,holding=false,lastT=0;
+const Y0=270,Y1=78; // 0% y 100% de altura del pulmón
+const yOf=p=>Y0-(Y0-Y1)*p/100;
+['80','20'].forEach(k=>{$('l'+k).setAttribute('y1',yOf(+k));$('l'+k).setAttribute('y2',yOf(+k));$('t'+k).setAttribute('y',yOf(+k))});
+MODES.forEach((m,i)=>{const b=el('button',{textContent:m.n+' · '+m.i+'-'+m.e+' s'});b.onclick=()=>{bm=i;[...$('bModes').children].forEach((x,j)=>x.classList.toggle('on',j===i));if(bRun){bT0=performance.now()}};$('bModes').append(b)});
+$('bModes').children[bm].classList.add('on');
+function drawLevel(p,phase,sub){
+  level=p;$('lvl').setAttribute('y',yOf(p));$('bPct').textContent=Math.round(p)+'%';
+  const d=12*(p-20)/60;$('dia').setAttribute('d',`M50 ${292+d}Q160 ${262+d*2.2} 270 ${292+d}`);
+  $('chest').setAttribute('transform',`translate(160 180) scale(${1+(p-20)/60*.06}) translate(-160 -180)`);
+  if(phase!==undefined){$('bPhase').firstChild.textContent=phase;$('bSub').textContent=sub||''}
+}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+function loop(now){
+  const m=MODES[bm],T=m.i+m.h+m.e+m.p;let t=((now-bT0)/1000)%T;const cyc=Math.floor((now-bT0)/1000/T);
+  if(cyc!==bReps){bReps=cyc;$('bReps').textContent=bReps+' respiraciones'}
+  if(t<m.i){drawLevel(20+60*ease(t/m.i),'Inhala',Math.ceil(m.i-t)+' s · hasta el 80%')}
+  else if((t-=m.i)<m.h){drawLevel(80,'Sostén',Math.ceil(m.h-t)+' s · sin apretar')}
+  else if((t-=m.h)<m.e){drawLevel(80-60*(t/m.e),'Exhala',Math.ceil(m.e-t)+' s · como si cantaras, parejo')}
+  else{t-=m.e;drawLevel(20,'Pausa','queda un 20% de aire')}
+  bRaf=requestAnimationFrame(loop);
+}
+function stopBreath(){bRun=false;cancelAnimationFrame(bRaf);$('bGo').textContent='▶ Empezar';}
+$('bGo').onclick=()=>{if(bRun){stopBreath();drawLevel(level,'En pausa','Toca Empezar para seguir');return}bRun=true;bReps=0;$('bReps').textContent='0 respiraciones';bT0=performance.now();$('bGo').textContent='❚❚ Pausa';$('bWarn').textContent='';bRaf=requestAnimationFrame(loop);keepAwake()};
+// práctica libre con botón
+function free(now){
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  let p=level+(holding?22:-9)*dt;p=Math.max(5,Math.min(100,p));
+  drawLevel(p,holding?'Inhalando':'Exhalando',holding?'suelta al llegar a la línea del 80%':'mantén para tomar aire otra vez');
+  $('bWarn').textContent=p>80?'⚠ ¡Más del 80%! Suelta, nunca llenes de más':(p<20?'⚠ Menos del 20%: toma aire antes de quedarte sin aire':'');
+  $('lvl').setAttribute('fill',p>80||p<20?'#ffd23f':'url(#air)');
+  if(holding||p>5.01)bRaf=requestAnimationFrame(free);
+}
+const hb=$('bHold');
+hb.addEventListener('pointerdown',e=>{e.preventDefault();hb.setPointerCapture(e.pointerId);if(bRun)stopBreath();holding=true;hb.classList.add('active');hb.textContent='Inhalando… suelta para exhalar';cancelAnimationFrame(bRaf);lastT=performance.now();bRaf=requestAnimationFrame(free)});
+const rel=()=>{if(!holding)return;holding=false;hb.classList.remove('active');hb.textContent='Mantén presionado para inhalar'};
+hb.addEventListener('pointerup',rel);hb.addEventListener('pointercancel',rel);
+drawLevel(20);
 
 /* ---------- pantalla siempre encendida ---------- */
 let wl=null;
@@ -483,7 +670,8 @@ addEventListener('pointerdown',keepAwake,{passive:true});
 
 /* ---------- start ---------- */
 loadLocal();saveLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
-setMode('mark');render();status('Guardado en este dispositivo');keepAwake();
+loadClasses();setMode('mark');render();status('Guardado en este dispositivo');keepAwake();
+let v0='song';try{v0=localStorage.getItem(LS+'.view')||'song'}catch(e){}show(v0);
 try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});

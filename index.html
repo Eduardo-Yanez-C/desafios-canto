@@ -25,7 +25,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px
 h1{font:700 26px/1.05 Sora,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
 h1 b{color:var(--pink)}
 select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--paper);color:var(--ink);max-width:260px}
-#status{font-size:13px;opacity:.8;width:100%}
+#status{font-size:13px;opacity:.8}
+#awake{font-size:13px;color:#ffd23f;margin-left:auto}
+header>#status{flex:1 1 auto}
 #tools{position:sticky;top:0;z-index:5;background:var(--bar);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 #tools>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;max-width:1240px;margin:auto;align-items:center}
 .sep{width:1px;height:30px;background:rgba(255,255,255,.2);margin:0 4px}
@@ -97,10 +99,10 @@ aside p{margin:0 0 12px;font-size:15px}
   <h1>Mis desafíos de canto <b>'</b></h1>
   <select id="song" aria-label="Desafío"></select>
   <button id="newSong">+ Nuevo desafío</button>
-  <div id="status">Cargando…</div>
+  <div id="status">Cargando…</div><span id="awake" hidden>☀ Pantalla siempre encendida</span>
 </header>
 <div id="tools"><div>
-  <button id="mMark" class="on" title="Toca una palabra para poner una respiración después de ella">' Marcar</button>
+  <button id="mMark" class="on" title="Toca la palabra antes de la cual respiras">' Marcar</button>
   <button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button>
   <button id="mErase" title="Pasa por encima de un trazo para borrarlo">⌫ Borrador</button>
   <span id="colors"></span>
@@ -130,7 +132,7 @@ aside p{margin:0 0 12px;font-size:15px}
   <aside id="help"><button id="hClose" style="float:right;background:#0f4c5c;color:#fff" aria-label="Ocultar ayuda">✕ Ocultar</button>
     <h3>Cómo usarla</h3>
     <ol>
-      <li><b>' Marcar</b>: toca una palabra y aparece la respiración justo después. Toca la marca otra vez para quitarla. Para respirar antes de la primera palabra, toca el espacio al inicio del verso.</li>
+      <li><b>' Marcar</b>: toca la palabra con la que empiezas a cantar después de respirar. La marca ' aparece justo antes. Toca otra vez para quitarla.</li>
       <li><b>✎ Lápiz</b>: escribe encima libremente (flechas, notas, "más aire"). Si usas lápiz, el dedo sirve para desplazarte.</li>
       <li>Canta con la grabación y ajusta las marcas hasta que no te falte aire.</li>
     </ol>
@@ -138,7 +140,7 @@ aside p{margin:0 0 12px;font-size:15px}
     <div class="big" id="total">0</div>
     <p style="margin-top:12px">Al lado de cada verso verás cuántas respiraciones tiene.</p>
     <h3>Ideas para la tarea</h3>
-    <p>Respira donde termina una idea o hay una coma, y antes de una frase larga o una nota alta. Evita cortar una palabra o separar artículo y sustantivo. Si en un verso marcas muchas, prueba a tomar más aire en la marca anterior.</p>
+    <p>La respiración se marca al COMENZAR la frase: justo antes de la palabra con que empiezas. Respira donde empieza una idea nueva, y antes de una frase larga o una nota alta. Evita cortar una palabra o separar artículo y sustantivo. Si en un verso marcas muchas, prueba a tomar más aire en la marca anterior.</p>
   </aside>
 </main>
 <div class="pop" id="pExport"><div>
@@ -167,7 +169,7 @@ let db=null, uid=null, col=null, dirty=new Set(), saving={}, timers={}, synced=f
 /* ---------- storage ---------- */
 let gone=new Set();
 function readLS(){try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}}
-function loadLocal(){const d=readLS();songs=d.songs||{};cur=d.cur||null;dirty=new Set(d.dirty||[]);gone=new Set(d.gone||[])}
+function loadLocal(){const d=readLS();songs=d.songs||{};cur=d.cur||null;dirty=new Set(d.dirty||[]);gone=new Set(d.gone||[]);for(const id in songs)if(migrate(songs[id])){songs[id].updated=Date.now();dirty.add(id)}}
 // Mezcla con lo guardado (por si la app está abierta en otra ventana): gana siempre lo más reciente de cada canción.
 function saveLocal(){
   try{
@@ -197,7 +199,7 @@ async function push(id){
   saving[id]=(async()=>{
     try{
       if(!s){await col.doc(id).delete()}
-      else{await col.doc(id).set({title:s.title,task:s.task||'',kind:s.kind||'respiracion',text:s.text,strokes:s.strokes,updated:s.updated})}
+      else{await col.doc(id).set({title:s.title,task:s.task||'',kind:s.kind||'respiracion',v:s.v||0,text:s.text,strokes:s.strokes,updated:s.updated})}
       dirty.delete(id);saveLocal();status('Guardado en tu cuenta ✓ (lo verás en la tablet y el computador)')
     }catch(e){status(e&&e.code==='quota_exceeded'?'No se pudo guardar en la cuenta: demasiados dibujos. Sigue guardado en este dispositivo.':'Guardado solo en este dispositivo por ahora (se reintentará).')}
   })();
@@ -212,9 +214,10 @@ async function connect(){
     let done=false;const t=setTimeout(()=>{if(!done)status('No se pudo conectar con tu cuenta todavía. Guardado en este dispositivo.')},10000);
     const snap=await col.get();done=true;clearTimeout(t);
     if(snap.metadata.fromCache){status('Guardado en este dispositivo');return}
-    const remote={};
-    snap.docs.forEach(d=>{if(d.exists){const v=d.data();remote[d.id]={id:d.id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:String(v.text||''),strokes:Array.isArray(v.strokes)?v.strokes.map(x=>({...x})):[],updated:+v.updated||0}}});
+    const remote={},mig=new Set();
+    snap.docs.forEach(d=>{if(d.exists){const v=d.data();remote[d.id]={id:d.id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:String(v.text||''),strokes:Array.isArray(v.strokes)?v.strokes.map(x=>({...x})):[],updated:+v.updated||0,v:+v.v||0};if(migrate(remote[d.id])){remote[d.id].updated=Date.now();mig.add(d.id)}}});
     for(const id in remote){const l=songs[id];if(!l||!dirty.has(id)||remote[id].updated>l.updated)songs[id]=remote[id],dirty.delete(id)}
+    mig.forEach(id=>{if(songs[id]===remote[id])dirty.add(id)});
     for(const id in songs){if(!remote[id]&&!dirty.has(id))delete songs[id]}
     synced=true;
     if(!songs[cur])cur=Object.keys(songs).sort((a,b)=>songs[b].updated-songs[a].updated)[0]||null;
@@ -236,7 +239,22 @@ function parse(text){
 function serialize(lines){
   return lines.map(({words,marks})=>{const o=[];for(let i=0;i<=words.length;i++){if(marks.has(i))o.push("'");if(i<words.length)o.push(words[i])}return o.join(' ')}).join('\n');
 }
-function plainWithMarks(lines){ // estilo Word: palabra' palabra
+// v2: la respiración va ANTES de la palabra. Una marca al final de un verso pasa al inicio del verso siguiente.
+function migrate(s){
+  if(!s||s.v===2)return false;
+  const lines=parse(s.text);
+  lines.forEach((ln,l)=>{
+    const n=ln.words.length;
+    if(ln.marks.has(n)&&(n>0||ln.marks.size)){
+      ln.marks.delete(n);
+      let k=l+1;while(k<lines.length&&!lines[k].words.length)k++;
+      if(k<lines.length)lines[k].marks.add(0);
+    }
+  });
+  s.text=serialize(lines);s.v=2;return true;
+}
+function plainWithMarks(lines){return serialize(lines)}
+function plainOld(lines){
   return lines.map(({words,marks})=>{let o=marks.has(0)?"' ":'';words.forEach((w,i)=>{o+=w+(marks.has(i+1)?"'":'')+(i<words.length-1?' ':'')});return o}).join('\n');
 }
 
@@ -265,10 +283,10 @@ function render(){
     const gap=i=>{const g=document.createElement('span');g.className='g'+(ln.marks.has(i)?' m':'');g.dataset.l=l;g.dataset.i=i;return g};
     ln.words.forEach((word,i)=>{
       const grp=document.createElement('span');grp.className='grp';
-      if(i===0)grp.append(gap(0));
-      const w=document.createElement('span');w.className='w';w.textContent=word;w.dataset.l=l;w.dataset.i=i+1;
-      grp.append(w,gap(i+1));d.append(grp,' ');
+      const w=document.createElement('span');w.className='w';w.textContent=word;w.dataset.l=l;w.dataset.i=i;
+      grp.append(gap(i),w);d.append(grp,' ');
     });
+    if(ln.marks.has(ln.words.length))d.append(gap(ln.words.length));
     d.dataset.m=ln.marks.size;
     total+=ln.marks.size;
     if(ln.marks.size){const c=document.createElement('span');c.className='cnt';c.textContent=ln.marks.size;d.append(c)}
@@ -296,7 +314,7 @@ function fit(){
 new ResizeObserver(fit).observe($('wrap'));
 
 /* ---------- modes ---------- */
-const HINTS={mark:"Toca una palabra para poner una respiración ' después de ella. Toca la marca para quitarla.",draw:'Escribe encima con el lápiz (o el dedo). Si usas lápiz, el dedo sirve para desplazarte.',erase:'Pasa el lápiz o el dedo sobre un trazo para borrarlo.'};
+const HINTS={mark:"Toca la palabra ANTES de la cual respiras: la marca ' aparece justo antes de ella. Tócala otra vez para quitarla.",draw:'Escribe encima con el lápiz (o el dedo). Si usas lápiz, el dedo sirve para desplazarte.',erase:'Pasa el lápiz o el dedo sobre un trazo para borrarlo.'};
 function setMode(m){mode=m;['mark','draw','erase'].forEach(x=>$('m'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===m));
   const sh=$('sheet');sh.classList.toggle('mark',m==='mark');sh.classList.toggle('draw',m==='draw');sh.classList.toggle('erase',m==='erase');$('hint').textContent=HINTS[m];$('colors').style.display=m==='draw'?'inline-flex':'none'}
 $('mMark').onclick=()=>setMode('mark');$('mDraw').onclick=()=>setMode('draw');$('mErase').onclick=()=>setMode('erase');
@@ -372,7 +390,7 @@ $('newSong').onclick=()=>openEdit(true);$('eStart').onclick=()=>openEdit(true);$
 $('fCancel').onclick=closeEdit;$('fTitle').addEventListener('input',()=>$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+$('fTitle').value));
 $('fDone').onclick=()=>{
   const title=$('fTitle').value.trim()||'Sin título',task=$('fTask').value.trim(),text=$('fText').value.replace(/\r/g,'');
-  if($('edit').dataset.new||!songs[cur]){if(!text.trim()){$('fText').focus();return}const id='s'+Date.now().toString(36);songs[id]={id,title,task,kind:'respiracion',text:serialize(parse(text)),strokes:[],updated:Date.now()};cur=id;hist=[];fut=[]}
+  if($('edit').dataset.new||!songs[cur]){if(!text.trim()){$('fText').focus();return}const id='s'+Date.now().toString(36);songs[id]={id,title,task,kind:'respiracion',v:2,text:serialize(parse(text)),strokes:[],updated:Date.now()};cur=id;hist=[];fut=[]}
   else{const s=songs[cur];remember();s.title=title;s.task=task;s.text=serialize(parse(text))}
   touch(cur);closeEdit();render();setMode('mark');
 };
@@ -431,7 +449,7 @@ $('xPdf').onclick=async()=>{
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('xHtml').onclick=()=>{
   const s=songs[cur],lines=parse(s.text);
-  const body=lines.map(({words,marks})=>{let o=marks.has(0)?'<b style="color:#e0362b">\'</b> ':'';words.forEach((w,i)=>{o+=esc(w)+(marks.has(i+1)?'<b style="color:#e0362b">\'</b>':'')+' '});return'<p>'+(o||'&nbsp;')+'</p>'}).join('');
+  const body=lines.map(({words,marks})=>{let o='';words.forEach((w,i)=>{o+=(marks.has(i)?'<b style="color:#e0362b">\'</b> ':'')+esc(w)+' '});return'<p>'+(o||'&nbsp;')+'</p>'}).join('');
   save(fname()+' - respiraciones.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(s.title)}</title></head><body style="font:16pt Arial;line-height:1.6"><h1>${esc(s.title)}</h1>${s.task?'<p><i>'+esc(s.task)+'</i></p>':''}${body}</body></html>`);
 };
 $('xTxt').onclick=()=>{const s=songs[cur];save(fname()+' - respiraciones.txt',s.title+(s.task?'\n'+s.task:'')+'\n\n'+plainWithMarks(parse(s.text))+'\n')};
@@ -449,15 +467,23 @@ $('fRes').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const d=JSON.parse(await f.text());if(!d||typeof d.songs!=='object')throw 0;let n=0;
     for(const id in d.songs){const v=d.songs[id];if(!v||typeof v.text!=='string')continue;
-      const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now()};
+      const r={id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:v.text,strokes:Array.isArray(v.strokes)?v.strokes:[],updated:+v.updated||Date.now(),v:+v.v||0};migrate(r);
       if(!songs[id]||r.updated>=(songs[id].updated||0)){songs[id]=r;gone.delete(id);dirty.add(id);n++;queue(id)}}
     saveLocal();if(!songs[cur])cur=Object.keys(songs)[0]||null;hist=[];fut=[];render();toast(n+' canción(es) restaurada(s) ✓');$('pExport').classList.remove('open')
   }catch(err){toast('Ese archivo no es una copia de esta app')}
 };
 
+/* ---------- pantalla siempre encendida ---------- */
+let wl=null;
+async function keepAwake(){
+  try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');$('awake').hidden=false;wl.addEventListener('release',()=>{wl=null;$('awake').hidden=true})}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+addEventListener('pointerdown',keepAwake,{passive:true});
+
 /* ---------- start ---------- */
-loadLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
-setMode('mark');render();status('Guardado en este dispositivo');
+loadLocal();saveLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
+setMode('mark');render();status('Guardado en este dispositivo');keepAwake();
 try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});

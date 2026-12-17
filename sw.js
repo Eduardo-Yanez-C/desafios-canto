@@ -1,5 +1,5 @@
 // Red primero: siempre trae la versión más nueva; sin internet usa la copia guardada.
-const CACHE = 'canto-v3';
+const CACHE = 'canto-v4';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });

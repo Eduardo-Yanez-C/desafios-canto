@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3a47">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mis desafíos de canto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#0f4c5c,#0a2a33);--bar:light-dark(#0b3a47,#061c22);--paper:light-dark(#ffffff,#f4f1ea);--pink:#ff5a4e;--ink:#14232a;--on:#f2f7f8;--muted:light-dark(#5d6f76,#5d6f76);--chip:light-dark(#e6f1f3,#173c47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:0 14px;background:rgba(255,255,255,.12);color:var(--on);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+button[disabled]{opacity:.4;cursor:default}
+button.on{background:var(--pink);color:#fff}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px 4px;max-width:1240px;margin:auto}
+h1{font:700 26px/1.05 Sora,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
+h1 b{color:var(--pink)}
+select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--paper);color:var(--ink);max-width:260px}
+#status{font-size:13px;opacity:.8;width:100%}
+#tools{position:sticky;top:0;z-index:5;background:var(--bar);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+#tools>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;max-width:1240px;margin:auto;align-items:center}
+.sep{width:1px;height:30px;background:rgba(255,255,255,.2);margin:0 4px}
+.dot{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:3px solid transparent}
+.dot.on{border-color:#fff;outline:2px solid var(--pink)}
+#hint{max-width:1240px;margin:auto;padding:10px 16px 0;font-size:15px;opacity:.9}
+main{max-width:1240px;margin:auto;padding:12px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;margin:0 auto}
+#sheet{position:absolute;left:0;top:0;width:760px;transform-origin:0 0;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.3);padding:40px 44px 220px;}
+#sheet h2{font:700 34px/1.1 Sora,sans-serif;margin:0 0 8px;color:var(--ink)}
+#sTask{font-size:19px;color:#5d6f76;margin:0 0 24px;padding-left:12px;border-left:4px solid var(--pink)}#sTask:empty{display:none}
+.ln{font-size:30px;line-height:64px;min-height:64px;position:relative;padding-left:4px}
+.ln.blank{min-height:40px}
+.w{border-radius:6px;padding:2px 0;cursor:pointer}
+.g{display:inline-block;width:20px;text-align:center;cursor:pointer;color:var(--pink);font-weight:700;font-size:44px;line-height:20px;vertical-align:-4px;border-radius:6px;position:relative}
+.g::after{content:"";position:absolute;left:8px;top:2px;width:4px;height:16px;border-radius:2px;background:#c9d6da;opacity:0}
+.mark .g:not(.m)::after{opacity:.0}
+.mark .ln:hover .g:not(.m)::after,.mark .g:not(.m):hover::after{opacity:1}
+.mark .w:hover{background:#ffe5e2}
+.g.m{width:34px;transform:translateY(-6px)}
+.g.m::before{content:"'"}
+.cnt{position:absolute;right:-34px;top:0;font-size:15px;color:var(--muted);font-weight:700}
+svg#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.draw svg#ink,.erase svg#ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+.erase svg#ink{cursor:cell}
+aside{background:var(--chip);color:light-dark(var(--ink),var(--on));border-radius:16px;padding:18px 18px 8px}
+aside h3{font:700 19px/1.2 Sora,sans-serif;margin:0 0 8px}
+aside ol{padding-left:20px;margin:0 0 14px}aside li{margin-bottom:6px}
+aside p{margin:0 0 12px;font-size:15px}
+.big{font-size:44px;font-weight:700;color:var(--pink);line-height:1}
+#edit{max-width:1240px;margin:auto;padding:12px 16px 40px;display:none}
+#edit.open{display:block}
+#edit label{display:block;font-weight:700;margin:10px 0 4px}
+#edit input,#edit textarea{width:100%;font-size:18px;border-radius:12px;border:0;padding:12px;background:var(--paper);color:var(--ink)}
+#edit textarea{min-height:50vh;line-height:1.6}
+#edit .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#empty{background:var(--paper);color:var(--ink);border-radius:8px;padding:34px;max-width:760px}
+#empty h2{font:700 30px/1.1 Sora,sans-serif;margin:0 0 10px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.pop.open{display:flex}
+.pop>div{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.pop h3{font:700 22px Sora,sans-serif;margin:0 0 6px}
+.pop button{background:#0f4c5c;color:#fff;width:100%;justify-content:flex-start;margin-top:8px}
+.pop button.ghost{background:#e6eef0;color:var(--ink);justify-content:center}
+.pop img{max-width:100%;border:1px solid #ccc}
+.pop textarea{width:100%;min-height:200px;font-size:16px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14232a;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mis desafíos de canto <b>'</b></h1>
+  <select id="song" aria-label="Desafío"></select>
+  <button id="newSong">+ Nuevo desafío</button>
+  <div id="status">Cargando…</div>
+</header>
+<div id="tools"><div>
+  <button id="mMark" class="on" title="Toca una palabra para poner una respiración después de ella">' Marcar</button>
+  <button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button>
+  <button id="mErase" title="Pasa por encima de un trazo para borrarlo">⌫ Borrador</button>
+  <span id="colors"></span>
+  <span class="sep"></span>
+  <button id="undo" title="Deshacer">↶ Deshacer</button>
+  <button id="redo" title="Rehacer">↷</button>
+  <span class="sep"></span>
+  <button id="bEdit">Editar letra</button>
+  <button id="bExport">Exportar / imprimir</button>
+</div></div>
+<div id="hint"></div>
+<section id="edit">
+  <label for="fTitle">Título</label>
+  <input id="fTitle" placeholder="Ej.: Ya me enteré – Reik">
+  <label for="fTask">Desafío o consigna del profesor</label>
+  <input id="fTask" placeholder="Ej.: Marca con ' dónde respiras al cantar">
+  <label for="fText">Letra (pégala aquí, una línea por verso)</label>
+  <p style="margin:0 0 8px;font-size:15px">¿No la tienes? <a id="fFind" style="color:#ffd23f" href="https://www.google.com/search?q=letra" target="_blank" rel="noopener">Buscar la letra en internet</a>. Allí mantén presionado el texto, elige <b>Seleccionar todo</b> o arrastra, toca <b>Copiar</b>, vuelve aquí y mantén presionado el cuadro para <b>Pegar</b>.</p>
+  <textarea id="fText" placeholder="Pega aquí la letra de la canción…"></textarea>
+  <div class="row"><button id="fDone" class="on">Listo, ir a marcar</button><button id="fCancel">Cancelar</button><button id="fDel">Eliminar esta canción</button></div>
+</section>
+<main id="main">
+  <div id="wrap"><div id="stage"><div id="sheet"><h2 id="sTitle"></h2><p id="sTask"></p><div id="lines"></div><svg id="ink" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+    <div id="empty" hidden><h2>Pega la letra para empezar</h2><p>Toca <b>Editar letra</b>, pega la canción (una línea por verso) y luego marca con <b style="color:#ff5a4e">'</b> dónde respiras.</p><button id="eStart" style="background:#ff5a4e">Pegar la letra</button></div>
+  </div>
+  <aside>
+    <h3>Cómo usarla</h3>
+    <ol>
+      <li><b>' Marcar</b>: toca una palabra y aparece la respiración justo después. Toca la marca otra vez para quitarla. Para respirar antes de la primera palabra, toca el espacio al inicio del verso.</li>
+      <li><b>✎ Lápiz</b>: escribe encima libremente (flechas, notas, "más aire"). Si usas lápiz, el dedo sirve para desplazarte.</li>
+      <li>Canta con la grabación y ajusta las marcas hasta que no te falte aire.</li>
+    </ol>
+    <p>Respiraciones marcadas</p>
+    <div class="big" id="total">0</div>
+    <p style="margin-top:12px">Al lado de cada verso verás cuántas respiraciones tiene.</p>
+    <h3>Ideas para la tarea</h3>
+    <p>Respira donde termina una idea o hay una coma, y antes de una frase larga o una nota alta. Evita cortar una palabra o separar artículo y sustantivo. Si en un verso marcas muchas, prueba a tomar más aire en la marca anterior.</p>
+  </aside>
+</main>
+<div class="pop" id="pExport"><div>
+  <h3>Exportar o imprimir</h3>
+  <p>Para imprimir, descarga el PDF o la imagen y ábrelo desde tu tablet o computador.</p>
+  <button id="xPdf">PDF para imprimir (con tus dibujos)</button>
+  <button id="xPng">Imagen PNG (con tus dibujos)</button>
+  <button id="xHtml">Documento para abrir en Word (.html)</button>
+  <button id="xCopy">Copiar la letra con los ' para pegar en Word</button>
+  <button id="xTxt">Descargar texto (.txt)</button>
+  <div id="xOut"></div>
+  <button class="ghost" id="xClose">Cerrar</button>
+</div></div>
+<div id="toast"></div>
+<script>
+{
+const W=760, LS='resp.v1', COLORS=['#ff5a4e','#1f6feb','#14232a','#1a9e5c'];
+const $=id=>document.getElementById(id);
+const use=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+let songs={}, cur=null, mode='mark', color=COLORS[0], hist=[], fut=[], penSeen=false;
+let db=null, uid=null, col=null, dirty=new Set(), saving={}, timers={}, synced=false;
+
+/* ---------- storage ---------- */
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||'{}');songs=d.songs||{};cur=d.cur||null;dirty=new Set(d.dirty||[])}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({songs,cur,dirty:[...dirty]}))}catch(e){}}
+function status(t){$('status').textContent=t}
+function touch(id){const s=songs[id];if(!s)return;s.updated=Date.now();dirty.add(id);saveLocal();queue(id)}
+function queue(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>push(id),1200);if(col)status('Guardando…')}
+async function push(id){
+  if(!col||!synced)return;
+  if(saving[id]){saving[id].then(()=>push(id));return}
+  const s=songs[id];
+  saving[id]=(async()=>{
+    try{
+      if(!s){await col.doc(id).delete()}
+      else{await col.doc(id).set({title:s.title,task:s.task||'',kind:s.kind||'respiracion',text:s.text,strokes:s.strokes,updated:s.updated})}
+      dirty.delete(id);saveLocal();status('Guardado en tu cuenta ✓ (lo verás en la tablet y el computador)')
+    }catch(e){status(e&&e.code==='quota_exceeded'?'No se pudo guardar en la cuenta: demasiados dibujos. Sigue guardado en este dispositivo.':'Guardado solo en este dispositivo por ahora (se reintentará).')}
+  })();
+  await saving[id];saving[id]=null;
+}
+async function connect(){
+  try{
+    const user=await use('user');db=await use('db');
+    uid=user?await user.id():null;
+    if(!db||!uid){status('Guardado en este dispositivo');return}
+    col=db.collection('data/users/'+uid);
+    let done=false;const t=setTimeout(()=>{if(!done)status('No se pudo conectar con tu cuenta todavía. Guardado en este dispositivo.')},10000);
+    const snap=await col.get();done=true;clearTimeout(t);
+    if(snap.metadata.fromCache){status('Guardado en este dispositivo');return}
+    const remote={};
+    snap.docs.forEach(d=>{if(d.exists){const v=d.data();remote[d.id]={id:d.id,title:String(v.title||''),task:String(v.task||''),kind:String(v.kind||'respiracion'),text:String(v.text||''),strokes:Array.isArray(v.strokes)?v.strokes.map(x=>({...x})):[],updated:+v.updated||0}}});
+    for(const id in remote){const l=songs[id];if(!l||!dirty.has(id)||remote[id].updated>l.updated)songs[id]=remote[id],dirty.delete(id)}
+    for(const id in songs){if(!remote[id]&&!dirty.has(id))delete songs[id]}
+    synced=true;
+    if(!songs[cur])cur=Object.keys(songs).sort((a,b)=>songs[b].updated-songs[a].updated)[0]||null;
+    saveLocal();hist=[];fut=[];render();
+    [...dirty].forEach(id=>push(id));
+    status('Sincronizado con tu cuenta ✓');
+  }catch(e){status('Guardado en este dispositivo')}
+}
+
+/* ---------- text model ---------- */
+const isMark=t=>t==="'"||t==="’"||t==="´";
+function parse(text){
+  return text.replace(/\r/g,'').split('\n').map(line=>{
+    const words=[],marks=new Set();
+    line.trim().split(/\s+/).filter(Boolean).forEach(t=>{if(isMark(t))marks.add(words.length);else words.push(t)});
+    return{words,marks};
+  });
+}
+function serialize(lines){
+  return lines.map(({words,marks})=>{const o=[];for(let i=0;i<=words.length;i++){if(marks.has(i))o.push("'");if(i<words.length)o.push(words[i])}return o.join(' ')}).join('\n');
+}
+function plainWithMarks(lines){ // estilo Word: palabra' palabra
+  return lines.map(({words,marks})=>{let o=marks.has(0)?"' ":'';words.forEach((w,i)=>{o+=w+(marks.has(i+1)?"'":'')+(i<words.length-1?' ':'')});return o}).join('\n');
+}
+
+/* ---------- history ---------- */
+function snap(){const s=songs[cur];return JSON.stringify({text:s.text,strokes:s.strokes})}
+function remember(){hist.push(snap());if(hist.length>150)hist.shift();fut=[];btns()}
+function restore(j){const s=songs[cur],d=JSON.parse(j);s.text=d.text;s.strokes=d.strokes;touch(cur);render()}
+function undo(){if(!hist.length)return;fut.push(snap());restore(hist.pop());btns()}
+function redo(){if(!fut.length)return;hist.push(snap());restore(fut.pop());btns()}
+function btns(){$('undo').disabled=!hist.length;$('redo').disabled=!fut.length}
+
+/* ---------- render ---------- */
+function render(){
+  const sel=$('song'),ids=Object.keys(songs).sort((a,b)=>songs[b].updated-songs[a].updated);
+  sel.replaceChildren(...ids.map(id=>{const o=document.createElement('option');o.value=id;o.textContent=songs[id].title||'Sin título';return o}));
+  sel.hidden=!ids.length;if(cur)sel.value=cur;
+  const s=songs[cur];
+  $('empty').hidden=!!s;$('stage').hidden=!s;
+  ['mMark','mDraw','mErase','undo','redo','bExport','bEdit'].forEach(b=>$(b).disabled=!s);
+  if(!s){$('total').textContent='0';return}
+  $('sTitle').textContent=s.title||'Sin título';$('sTask').textContent=s.task||'';
+  const lines=parse(s.text),box=$('lines');box.replaceChildren();let total=0;
+  lines.forEach((ln,l)=>{
+    const d=document.createElement('div');d.className='ln';
+    if(!ln.words.length){d.classList.add('blank');box.append(d);return}
+    for(let i=0;i<=ln.words.length;i++){
+      const g=document.createElement('span');g.className='g'+(ln.marks.has(i)?' m':'');g.dataset.l=l;g.dataset.i=i;d.append(g);
+      if(i<ln.words.length){const w=document.createElement('span');w.className='w';w.textContent=ln.words[i];w.dataset.l=l;w.dataset.i=i+1;d.append(w)}
+    }
+    total+=ln.marks.size;
+    if(ln.marks.size){const c=document.createElement('span');c.className='cnt';c.textContent=ln.marks.size;d.append(c)}
+    box.append(d);
+  });
+  $('total').textContent=total;
+  drawInk();fit();btns();
+}
+function pathOf(st){
+  const p=st.p.split(' ').map(x=>x.split(',').map(Number));
+  if(p.length===1)return`M${p[0][0]} ${p[0][1]}l0.1 0`;
+  let d=`M${p[0][0]} ${p[0][1]}`;
+  for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;d+=`Q${p[i][0]} ${p[i][1]} ${mx} ${my}`}
+  const L=p[p.length-1];return d+`L${L[0]} ${L[1]}`;
+}
+function drawInk(){
+  const svg=$('ink'),s=songs[cur];svg.replaceChildren();
+  (s?s.strokes:[]).forEach(st=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',pathOf(st));e.setAttribute('stroke',/^#[0-9a-f]{6}$/i.test(st.c)?st.c:'#ff5a4e');e.setAttribute('stroke-width',+st.w||4);e.setAttribute('fill','none');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');svg.append(e)});
+}
+let scale=1;
+function fit(){
+  const wrap=$('wrap'),sh=$('sheet');scale=Math.max(.35,Math.min(1.35,wrap.clientWidth/W));
+  sh.style.transform=`scale(${scale})`;$('stage').style.width=W*scale+'px';$('stage').style.height=sh.offsetHeight*scale+'px';
+}
+new ResizeObserver(fit).observe($('wrap'));
+
+/* ---------- modes ---------- */
+const HINTS={mark:"Toca una palabra para poner una respiración ' después de ella. Toca la marca para quitarla.",draw:'Escribe encima con el lápiz (o el dedo). Si usas lápiz, el dedo sirve para desplazarte.',erase:'Pasa el lápiz o el dedo sobre un trazo para borrarlo.'};
+function setMode(m){mode=m;['mark','draw','erase'].forEach(x=>$('m'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===m));
+  const sh=$('sheet');sh.classList.toggle('mark',m==='mark');sh.classList.toggle('draw',m==='draw');sh.classList.toggle('erase',m==='erase');$('hint').textContent=HINTS[m];$('colors').style.display=m==='draw'?'inline-flex':'none'}
+$('mMark').onclick=()=>setMode('mark');$('mDraw').onclick=()=>setMode('draw');$('mErase').onclick=()=>setMode('erase');
+$('colors').style.gap='6px';
+COLORS.forEach((c,i)=>{const b=document.createElement('button');b.className='dot'+(i?'':' on');b.style.background=c;b.setAttribute('aria-label','Color '+(i+1));b.onclick=()=>{color=c;[...$('colors').children].forEach(x=>x.classList.toggle('on',x===b))};$('colors').append(b)});
+
+/* ---------- toggle marks ---------- */
+$('lines').addEventListener('click',e=>{
+  if(mode!=='mark')return;const t=e.target.closest('.g,.w');if(!t)return;
+  const l=+t.dataset.l,i=+t.dataset.i,s=songs[cur],lines=parse(s.text);
+  remember();const m=lines[l].marks;m.has(i)?m.delete(i):m.add(i);
+  s.text=serialize(lines);touch(cur);render();
+});
+
+/* ---------- drawing ---------- */
+const svg=$('ink');let live=null,pts=[],erased=false,scrollPt=null;
+function pt(e){const r=$('sheet').getBoundingClientRect();return[Math.round((e.clientX-r.left)/scale),Math.round((e.clientY-r.top)/scale)]}
+svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='pen')penSeen=true;
+  if(e.pointerType==='touch'&&penSeen){scrollPt=e.clientY;svg.setPointerCapture(e.pointerId);return}
+  svg.setPointerCapture(e.pointerId);
+  if(mode==='draw'){pts=[pt(e)];live=document.createElementNS('http://www.w3.org/2000/svg','path');live.setAttribute('stroke',color);live.setAttribute('stroke-width',e.pointerType==='pen'?3.5:4.5);live.setAttribute('fill','none');live.setAttribute('stroke-linecap','round');live.setAttribute('stroke-linejoin','round');svg.append(live);upd()}
+  else if(mode==='erase'){remember();erased=false;eraseAt(pt(e))}
+});
+function upd(){live.setAttribute('d',pathOf({p:pts.map(p=>p.join(',')).join(' ')}))}
+svg.addEventListener('pointermove',e=>{
+  if(scrollPt!==null){window.scrollBy(0,scrollPt-e.clientY);scrollPt=e.clientY;return}
+  if(!svg.hasPointerCapture(e.pointerId))return;
+  if(mode==='draw'&&live){const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const p=pt(ev),q=pts[pts.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])>=2)pts.push(p)}upd()}
+  else if(mode==='erase')eraseAt(pt(e));
+});
+function end(){
+  if(scrollPt!==null){scrollPt=null;return}
+  if(mode==='draw'&&live){const s=songs[cur];remember();s.strokes.push({c:color,w:+live.getAttribute('stroke-width'),p:pts.map(p=>p.join(',')).join(' ')});live=null;touch(cur)}
+  else if(mode==='erase'){if(!erased){hist.pop();btns()}else touch(cur)}
+}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+function eraseAt([x,y]){
+  const s=songs[cur],n=s.strokes.length;
+  s.strokes=s.strokes.filter(st=>!st.p.split(' ').some(q=>{const[a,b]=q.split(',');return Math.hypot(a-x,b-y)<14}));
+  if(s.strokes.length!==n){erased=true;drawInk()}
+}
+
+/* ---------- songs ---------- */
+function openEdit(isNew){
+  const s=isNew?null:songs[cur];$('fTitle').value=s?s.title:'';$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+((s&&s.title)||''));$('fTask').value=s?(s.task||''):"Marca con ' dónde respiras al cantar";$('fText').value=s?s.text:'';$('fDel').hidden=!s;
+  $('edit').classList.add('open');$('main').style.display='none';$('edit').dataset.new=isNew?'1':'';$('fText').focus();
+}
+function closeEdit(){$('edit').classList.remove('open');$('main').style.display='';fit()}
+$('newSong').onclick=()=>openEdit(true);$('eStart').onclick=()=>openEdit(true);$('bEdit').onclick=()=>openEdit(false);
+$('fCancel').onclick=closeEdit;$('fTitle').addEventListener('input',()=>$('fFind').href='https://www.google.com/search?q='+encodeURIComponent('letra '+$('fTitle').value));
+$('fDone').onclick=()=>{
+  const title=$('fTitle').value.trim()||'Sin título',task=$('fTask').value.trim(),text=$('fText').value.replace(/\r/g,'');
+  if($('edit').dataset.new||!songs[cur]){if(!text.trim()){$('fText').focus();return}const id='s'+Date.now().toString(36);songs[id]={id,title,task,kind:'respiracion',text:serialize(parse(text)),strokes:[],updated:Date.now()};cur=id;hist=[];fut=[]}
+  else{const s=songs[cur];remember();s.title=title;s.task=task;s.text=serialize(parse(text))}
+  touch(cur);closeEdit();render();setMode('mark');
+};
+let delArm=0;
+$('fDel').onclick=()=>{
+  if(Date.now()-delArm>4000){delArm=Date.now();$('fDel').textContent='¿Seguro? Toca otra vez para eliminar';setTimeout(()=>$('fDel').textContent='Eliminar esta canción',4000);return}
+  const id=cur;delete songs[id];dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
+};
+$('song').onchange=e=>{cur=e.target.value;hist=[];fut=[];saveLocal();render()};
+$('undo').onclick=undo;$('redo').onclick=redo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
+
+/* ---------- export ---------- */
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500)}
+const fname=()=>(songs[cur].title||'cancion').replace(/[^\wáéíóúñü \-]/gi,'').trim().slice(0,60)||'cancion';
+$('bExport').onclick=()=>{$('xOut').replaceChildren();$('pExport').classList.add('open')};
+$('xClose').onclick=()=>$('pExport').classList.remove('open');
+async function save(filename,data,preview){
+  const dl=await use('downloads');
+  if(dl){try{await dl.save({filename,data});toast('Archivo listo ✓');return}catch(e){if(e&&e.code==='declined')return}}
+  try{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Archivo descargado ✓');return}catch(e){}
+  // sin descargas: mostrar para guardar a mano
+  const o=$('xOut');o.replaceChildren();
+  if(preview){const p=document.createElement('p');p.textContent='Mantén presionada la imagen para guardarla o compartirla:';const img=new Image();img.src=preview;o.append(p,img)}
+  else toast('No se pudo descargar aquí. Usa "Copiar la letra".');
+}
+function renderCanvas(){
+  const sh=$('sheet'),r=sh.getBoundingClientRect(),k=2,H=Math.ceil(sh.offsetHeight-160);
+  const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const x=c.getContext('2d');x.scale(k,k);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';
+  const pos=el=>{const b=el.getBoundingClientRect();return{x:(b.left-r.left)/scale,y:(b.top-r.top)/scale,w:b.width/scale,h:b.height/scale}};
+  const t=pos($('sTitle'));x.fillStyle='#14232a';x.font='700 34px Sora, sans-serif';x.fillText($('sTitle').textContent,t.x,t.y+t.h/2);
+  {const k=$('sTask');if(k.textContent){const q=pos(k);x.fillStyle='#5d6f76';x.font='19px "Atkinson Hyperlegible", sans-serif';x.fillText(k.textContent,q.x+12,q.y+q.h/2);x.fillStyle='#ff5a4e';x.fillRect(q.x,q.y,4,q.h)}}
+  x.font='30px "Atkinson Hyperlegible", sans-serif';
+  sh.querySelectorAll('.w').forEach(el=>{const p=pos(el);x.fillStyle='#14232a';x.fillText(el.textContent,p.x,p.y+p.h/2)});
+  x.font='700 44px "Atkinson Hyperlegible", sans-serif';x.fillStyle='#ff5a4e';
+  sh.querySelectorAll('.g.m').forEach(el=>{const p=pos(el);x.fillText("'",p.x+p.w/2-5,p.y+p.h/2+12)});
+  x.lineCap='round';x.lineJoin='round';
+  songs[cur].strokes.forEach(st=>{x.strokeStyle=st.c;x.lineWidth=st.w;x.stroke(new Path2D(pathOf(st)))});
+  return c;
+}
+$('xPng').onclick=()=>{const c=renderCanvas(),u=c.toDataURL('image/png');c.toBlob(b=>save(fname()+' - respiraciones.png',b,u))};
+function loadJsPDF(){return window.jspdf?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
+$('xPdf').onclick=async()=>{
+  toast('Preparando PDF…');
+  try{await loadJsPDF()}catch(e){toast('No se pudo preparar el PDF. Usa la imagen.');return}
+  const c=renderCanvas(),pdf=new jspdf.jsPDF({unit:'pt',format:'letter'}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=36;
+  const w=pw-2*m,sliceH=Math.floor(c.width*(ph-2*m)/w);
+  for(let y=0,n=0;y<c.height;y+=sliceH,n++){
+    const part=document.createElement('canvas');part.width=c.width;part.height=Math.min(sliceH,c.height-y);
+    part.getContext('2d').drawImage(c,0,-y);if(n)pdf.addPage();
+    pdf.addImage(part.toDataURL('image/jpeg',.92),'JPEG',m,m,w,part.height*w/c.width);
+  }
+  save(fname()+' - respiraciones.pdf',pdf.output('blob'));
+};
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('xHtml').onclick=()=>{
+  const s=songs[cur],lines=parse(s.text);
+  const body=lines.map(({words,marks})=>{let o=marks.has(0)?'<b style="color:#e0362b">\'</b> ':'';words.forEach((w,i)=>{o+=esc(w)+(marks.has(i+1)?'<b style="color:#e0362b">\'</b>':'')+' '});return'<p>'+(o||'&nbsp;')+'</p>'}).join('');
+  save(fname()+' - respiraciones.html',`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(s.title)}</title></head><body style="font:16pt Arial;line-height:1.6"><h1>${esc(s.title)}</h1>${s.task?'<p><i>'+esc(s.task)+'</i></p>':''}${body}</body></html>`);
+};
+$('xTxt').onclick=()=>{const s=songs[cur];save(fname()+' - respiraciones.txt',s.title+(s.task?'\n'+s.task:'')+'\n\n'+plainWithMarks(parse(s.text))+'\n')};
+$('xCopy').onclick=async()=>{
+  const s=songs[cur],t=s.title+(s.task?'\n'+s.task:'')+'\n\n'+plainWithMarks(parse(s.text));
+  try{await navigator.clipboard.writeText(t);toast('Copiado ✓ Pégalo en Word')}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.readOnly=true;$('xOut').replaceChildren(a);a.select();toast('Selecciona y copia el texto')}
+};
+
+/* ---------- start ---------- */
+loadLocal();if(cur&&!songs[cur])cur=null;if(!cur)cur=Object.keys(songs)[0]||null;
+setMode('mark');render();status('Guardado en este dispositivo');
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
+addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
+connect();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

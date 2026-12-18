@@ -1,5 +1,5 @@
 // Red primero y sin caché del navegador: siempre trae la versión más nueva; sin internet usa la copia guardada.
-const CACHE = 'canto-v27';
+const CACHE = 'canto-v28';
 const VOSK = 'canto-vosk-1'; // el modelo de voz (34 MB) se guarda aparte y no se vuelve a descargar
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });

@@ -450,7 +450,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 25 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 26 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1254,18 +1254,25 @@ function webSRStart(){
   rec.onend=()=>{if(voiceOn&&vEngine==='web')try{rec.start()}catch(e){}};
   try{rec.start()}catch(e){}
 }
+const ON_PAGES=/github\.io$/.test(location.hostname);
+let dict=null;
+use('dictation').then(d=>{if(!d)return;dict=d;
+  try{d.onPartial(({text})=>{if(vEngine==='dict')onHeard(text)});d.onFinal(({text})=>{if(vEngine==='dict')onHeard(text)});
+    d.onState(({state,reason})=>{if(vEngine!=='dict')return;if(state==='listening'&&!$('heard').dataset.t)$('heard').textContent='🎤 Te escucho… canta la letra';
+      if(state==='idle'&&voiceOn&&reason!=='stopped'){$('heard').textContent='🎤 La escucha se pausó: toca 🎤 Cantar conmigo para seguir'}})}catch(e){}}).catch(()=>{});
 function setVoice(on){
   voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🗣 Escuchando… (detener)':'🗣 Solo seguir mi voz';setTimeout(singUI);
   if(on){if(autoOn)setAuto(false);buildFlat();vHeardAt=performance.now();delete $('heard').dataset.t;
     const y=innerHeight*.45;const rows=[...$('lines').children];let l0=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<=y)l0=i});if(karaRun&&curL>=0)l0=curL;vpos=Math.max(0,flat.findIndex(f=>f.l>=l0));
     if(times())toast('🎵 bolita roja = la canción · 🗣 bolita verde = tú. Con audífonos te escucho mejor.');
     {const f=flat[vpos]||flat[0];if(f)voiceMark(f.l,f.i)}
+    if(!ON_PAGES&&dict){vEngine='dict';try{dict.start().catch(err=>{if(vEngine!=='dict')return;$('heard').textContent=(err&&String(err.message||err).includes('not_granted'))?'⚠ No diste permiso al micrófono en Claude.':'⚠ La escucha no pudo empezar: toca otra vez 🎤 Cantar conmigo'})}catch(e){}return}
     vEngine='vosk';
     voskStart().catch(err=>{voskStop();if(!voiceOn)return;
       if(err&&(err.name==='NotAllowedError'||err.name==='SecurityError')){micHelp();setVoice(false);return}
       if(SR){vEngine='web';webSRStart();$('heard').textContent='🎤 Te escucho… (usando el reconocimiento del navegador)'}
       else $('heard').textContent='⚠ No pude preparar el oído de la app ('+((err&&err.message)||'error')+'). Revisa tu internet e inténtalo otra vez.'});
-  }else{vEngine='';voskStop();try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent='';delete $('heard').dataset.t;clearVoiceMark();clearCursor()}
+  }else{if(vEngine==='dict'&&dict){try{dict.stop()}catch(e){}}vEngine='';voskStop();try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent='';delete $('heard').dataset.t;clearVoiceMark();clearCursor()}
 }
 $('bVoice').onclick=()=>setVoice(!voiceOn);
 
@@ -1515,7 +1522,8 @@ async function spBSearch(){const q=$('spBQ').value.trim();if(!q)return;spCtx='s'
   [...$('spChips').children].forEach(b=>b.classList.remove('on'))}
 $('spBGo').onclick=spBSearch;$('spBQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();spBSearch()}});
 
-(function(){const ua=navigator.userAgent;const inApp=/Electron|Claude/i.test(ua)||(!SP_MOBILE&&!SR);if(inApp)$('needChrome').hidden=false;
+(function(){const ua=navigator.userAgent;const inApp=/Electron|Claude/i.test(ua)||(!SP_MOBILE&&!SR);if(!ON_PAGES){$('needChrome').hidden=false;$('needChrome').replaceChildren(el('b',{textContent:'Estás en la versión dentro de Claude.'}),document.createTextNode(' Aquí no funcionan Spotify ni el oído propio de la app. La versión completa está en Chrome:'),el('a',{href:'https://eduardo-yanez-c.github.io/desafios-canto/',target:'_blank',rel:'noopener',textContent:'Abrir la app completa ↗',style:'background:#14232a;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700'}))}
+  else if(inApp)$('needChrome').hidden=false;
   $('ncCopy').onclick=async()=>{try{await navigator.clipboard.writeText('https://eduardo-yanez-c.github.io/desafios-canto/');toast('Enlace copiado ✓ Pégalo en Google Chrome')}catch(e){toast('Escribe en Chrome: eduardo-yanez-c.github.io/desafios-canto')}}})();
 spStatus();spCallback().then(()=>{spLoadSdk();try{if(document.body.classList.contains('v-spot'))spView()}catch(e){}});
 

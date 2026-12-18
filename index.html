@@ -131,6 +131,15 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBoo
 #bkPlayer{display:flex;align-items:center;gap:8px;background:#0b2a33;border-radius:12px;padding:8px}
 #bkPlayer[hidden]{display:none}#bkNow{color:#fff;font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #bkStat{font-size:13px;color:#ffd23f;min-height:18px}
+.bkbar label.fb.big{background:#1db97a;color:#fff;font-size:16px}
+.bkbar label.fb.big.ok{background:rgba(255,255,255,.12)}
+#bkProg{font-size:13px;color:#fff;background:rgba(29,185,122,.18);border-radius:10px;padding:8px 10px;line-height:1.35}
+#bkProg i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}#bkProg i b{display:block;height:100%;background:#1db97a}
+#bkFind{font-size:15px;padding:8px;border-radius:10px;border:1px solid #ccd}
+#bkFindR{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+#bkFindR button{text-align:left;font-size:13px;padding:6px 8px;border-radius:8px;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+#bkFindR button{display:block;height:auto;min-height:0;white-space:normal;line-height:1.35;overflow:visible}
+#bkFindR button b{color:#ffd23f;display:block;position:static}
 .delsong{width:40px;min-height:40px;border-radius:50%;padding:0;justify-content:center;font-size:17px;background:rgba(255,255,255,.12);border:0}
 .delsong.arm{background:#ff5a4e;width:auto;padding:0 12px;border-radius:999px;font-size:14px;font-weight:800}
 .addsong{width:46px;min-height:46px;border-radius:50%;padding:0;justify-content:center;font-size:26px;font-weight:800;background:#1db954;color:#fff;border:0;box-shadow:0 4px 14px rgba(29,185,84,.4)}
@@ -434,8 +443,9 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="adManual" class="ghost" type="button" style="margin-top:12px">✎ Prefiero pegar la letra yo</button>
 </div></div>
 <section class="view" id="vBook">
-  <div class="vh"><h2>📖 Mi libro y sus audios</h2><p>Carga el libro (PDF) y los audios (ZIP) desde tu equipo una sola vez: quedan guardados solo en este dispositivo. En cada página, los audios que menciona aparecen como botones ▶.</p></div>
+  <div class="vh"><h2>📖 Mi libro y sus audios</h2><p>Se traen <b>una sola vez</b> desde tu Drive y quedan guardados en esta tablet. La app lee el libro sola y en cada página los audios que menciona aparecen como botones ▶.</p></div>
   <div class="bkbar">
+    <label class="fb big" id="bkAllL">📥 Traer libro y audios de mi Drive<input type="file" id="bkAll" accept=".pdf,.zip,application/pdf,application/zip,application/x-zip-compressed" multiple hidden></label>
     <label class="fb" id="bkPdfL">📄 Cargar libro (PDF)<input type="file" id="bkPdf" accept="application/pdf,.pdf" hidden></label>
     <label class="fb" id="bkZipL">🎵 Cargar audios (ZIP)<input type="file" id="bkZip" accept=".zip,application/zip" hidden></label>
     <span style="flex:1"></span>
@@ -444,9 +454,17 @@ body:not(.hasSp) .spOnly{display:none!important}
     <button id="bkNext" class="ic" aria-label="Página siguiente">▶</button>
   </div>
   <div class="bkwrap">
-    <div id="bkPageW"><div id="bkEmpty">Toca <b>📄 Cargar libro (PDF)</b> y elige «TECNICA VOCAL COMPLETA.pdf» (descárgalo antes desde tu Drive).</div><canvas id="bkCanvas" hidden></canvas><div id="bkHot"></div></div>
+    <div id="bkPageW"><div id="bkEmpty"><h3 style="margin:0 0 10px">Un solo paso (en la tablet)</h3><ol style="text-align:left;display:inline-block;line-height:1.7;margin:0">
+<li>Toca el botón verde <b>📥 Traer libro y audios de mi Drive</b>.</li>
+<li>En la ventana que se abre toca <b>☰</b> (arriba a la izquierda) y elige <b>Drive</b>.</li>
+<li>Entra a la carpeta <b>Canto</b>.</li>
+<li><b>Mantén presionado</b> «TECNICA VOCAL COMPLETA.pdf» y luego toca también «CVT_Soundlibrary.zip» (quedan los dos marcados).</li>
+<li>Toca <b>Seleccionar</b> (o Abrir). Espera: los audios pesan 290 MB y pueden tardar unos minutos.</li></ol>
+<p style="opacity:.75;margin:10px 0 0">Después la app prepara el libro sola (lee todas las páginas). No hay que volver a hacerlo.</p></div><canvas id="bkCanvas" hidden></canvas><div id="bkHot"></div></div>
     <aside class="bkside">
       <div id="bkStat"></div>
+      <div id="bkProg" hidden></div>
+      <h4>🔍 Buscar en el libro</h4><input id="bkFind" placeholder="Ej.: overdrive, apoyo, curbing…" autocomplete="off"><div id="bkFindR"></div>
       <div id="bkPlayer" hidden><button id="bkPP" class="ic" aria-label="Pausa">❚❚</button><span id="bkNow"></span></div>
       <h4>Audios de esta página</h4><div id="bkOnPage"><small style="opacity:.7">—</small></div>
       <h4>Todos los audios</h4><input id="bkQ" placeholder="Buscar audio (número o nombre)…" autocomplete="off">
@@ -494,7 +512,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 29 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 30 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -909,7 +927,7 @@ function show(v){
   document.body.classList.remove('v-song','v-class','v-breath','v-spot','v-book');document.body.classList.add('v-'+v);
   ['song','class','breath','spot','book'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
   try{localStorage.setItem(LS+'.view',v)}catch(e){}
-  if(v==='class')renderClasses();if(v==='spot')spView();if(v==='book')bkInit();if(v==='song'){fit();track()}else $('counter').hidden=true;
+  if(v==='class')renderClasses();if(v==='spot')spView();if(v==='book'){const fresh=!BK.inited;bkInit().then(()=>{if(!fresh&&BK.doc)bkShow(BK.page)})}if(v==='song'){fit();track()}else $('counter').hidden=true;
   if(v!=='breath')stopBreath();if(v!=='song'){setAuto(false);if(voiceOn)setVoice(false);if(!$('dock').hidden)back()}scrollTo(0,0);
 }
 addEventListener('resize',()=>{if(!$('dock').hidden)drawTrace()});
@@ -1596,15 +1614,28 @@ function bkStat(t){$('bkStat').textContent=t||''}
 async function bkInit(){if(BK.inited)return;BK.inited=true;
   try{BK.page=+localStorage.getItem('canto.book.page')||1}catch(e){}
   try{const z=await bkGet('soundlib');if(z)await bkOpenZip(z,true)}catch(e){}
-  try{const b=await bkGet('book');if(b)await bkOpenPdf(b,true)}catch(e){bkStat('⚠ '+e.message)}}
-$('bkPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;bkStat('Guardando el libro en este dispositivo…');try{await bkSet('book',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}await bkOpenPdf(f)};
-$('bkZip').onchange=async e=>{const f=e.target.files[0];if(!f)return;bkStat('Guardando los audios en este dispositivo…');try{await bkSet('soundlib',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}await bkOpenZip(f)};
+  try{await bkLoadDone()}catch(e){}
+  try{const b=await bkGet('book');if(b)await bkOpenPdf(b,true)}catch(e){bkStat('⚠ '+e.message)}
+  if(BK.doc&&BK.zip)$('bkAllL').classList.add('ok')}
+async function bkTakePdf(f){bkStat('Guardando el libro en esta tablet…');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let old=null;try{old=await bkGet('book')}catch(e){}if(old&&old.size!==f.size)await bkClearIdx();
+  try{await bkSet('book',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenPdf(f)}
+async function bkTakeZip(f){bkStat('Guardando los audios en esta tablet (290 MB, puede tardar)…');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  try{await bkSet('soundlib',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenZip(f)}
+$('bkPdf').onchange=async e=>{const f=e.target.files[0];if(f)await bkTakePdf(f);e.target.value=''};
+$('bkZip').onchange=async e=>{const f=e.target.files[0];if(f)await bkTakeZip(f);e.target.value=''};
+$('bkAll').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
+  const pdf=fs.find(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf'),zip=fs.find(f=>/\.zip$/i.test(f.name)||/zip/.test(f.type));
+  if(!pdf&&!zip){bkStat('⚠ Elige el PDF del libro y el ZIP de audios');return}
+  if(zip)await bkTakeZip(zip);if(pdf)await bkTakePdf(pdf);
+  if(BK.doc&&BK.zip){$('bkAllL').classList.add('ok');toast('Libro y audios guardados en la tablet ✓')}
+  else if(pdf&&!zip)bkStat('Falta el ZIP de audios: vuelve a tocar 📥 y elige «CVT_Soundlibrary.zip»');else if(zip&&!pdf)bkStat('Falta el libro: vuelve a tocar 📥 y elige «TECNICA VOCAL COMPLETA.pdf»')};
 async function bkOpenPdf(blob,quiet){
   bkStat('Abriendo el libro…');
   try{await libLoad('lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js'}catch(e){bkStat('⚠ El lector de PDF solo funciona en la app completa (Chrome).');return}
   BK.doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;BK.pdf=blob;
   $('bkTot').textContent=BK.doc.numPages;$('bkNum').max=BK.doc.numPages;$('bkPdfL').classList.add('ok');$('bkPdfL').firstChild.textContent='📄 Libro cargado ✓ ';
-  $('bkEmpty').hidden=true;$('bkCanvas').hidden=false;bkStat('');await bkShow(Math.min(BK.page,BK.doc.numPages))}
+  $('bkEmpty').hidden=true;$('bkCanvas').hidden=false;bkStat('');await bkShow(Math.min(BK.page,BK.doc.numPages));bkProg();bkBg()}
 let bkRender=null;
 async function bkShow(n){if(!BK.doc)return;n=Math.max(1,Math.min(BK.doc.numPages,n|0));BK.page=n;$('bkNum').value=n;try{localStorage.setItem('canto.book.page',n)}catch(e){}
   const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),w=$('bkPageW').clientWidth||800,vp0=pg.getViewport({scale:1}),sc=Math.min(3,(w*(devicePixelRatio||1))/vp0.width),vp=pg.getViewport({scale:sc});
@@ -1649,23 +1680,58 @@ function bkOnPage(list){const b=$('bkOnPage');b.replaceChildren();if(!list.lengt
 async function bkOcrWorker(){if(BK.ocr)return BK.ocr;await libLoad('lib/tesseract/tesseract.min.js');
   const base=new URL('lib/tesseract/',location.href).href;
   BK.ocr=await Tesseract.createWorker('spa',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base+'lang',gzip:true,cacheMethod:'none'});return BK.ocr}
-const OCRK='canto.book.ocr.';
+const OCRK='canto.book.ocr.',KW=/^(audio|audios|ejemplo|ejemplos|ej|pista|pistas|track|tracks|cd|sonido|sonidos|ejercicio|ejercicios)$/i;
+BK.done=new Set();
+const bkIdx=n=>bkGet('ocr.'+n),bkIdxSet=(n,v)=>bkSet('ocr.'+n,v);
+async function bkLoadDone(){const keys=await filesStore('readonly',st=>st.getAllKeys());(keys||[]).forEach(k=>{if(typeof k==='string'&&k.startsWith('ocr.'))BK.done.add(+k.slice(4))})}
+async function bkClearIdx(){const ks=[...BK.done];BK.done.clear();await filesStore('readwrite',st=>{ks.forEach(n=>st.delete('ocr.'+n));return null});try{Object.keys(localStorage).filter(k=>k.startsWith(OCRK)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function ocrPack(words){const nums=[];
+  words.forEach((w,i)=>{const m=String(w.t).match(/^[(#]?(\d{1,3})[).,:;]?$/);if(!m)return;
+    const near=words.slice(Math.max(0,i-3),i).some(x=>KW.test(norm(String(x.t))))||/[♪♫🎵]/.test(String((words[i-1]||{}).t||''));
+    nums.push({n:+m[1],b:w.b.map(v=>Math.round(v*1000)/1000),near})});
+  return{v:2,nums,text:words.map(w=>w.t).join(' ')}}
+let bkLock=Promise.resolve();
+function bkOcrPage(n){const job=bkLock.then(async()=>{
+    let d=null;try{d=await bkIdx(n)}catch(e){}if(d){BK.done.add(n);return d}
+    try{const old=JSON.parse(localStorage.getItem(OCRK+n)||'null');if(old){d=ocrPack(old);await bkIdxSet(n,d);localStorage.removeItem(OCRK+n);BK.done.add(n);return d}}catch(e){}
+    const pg=await BK.doc.getPage(n),vp0=pg.getViewport({scale:1}),sc=Math.min(3,1700/vp0.width),vp=pg.getViewport({scale:sc});
+    const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+    await pg.render({canvasContext:cx,viewport:vp}).promise;
+    const w=await bkOcrWorker();const r=await w.recognize(cv);
+    const words=(r.data.words||[]).map(x=>({t:x.text,b:[x.bbox.x0/cv.width,x.bbox.y0/cv.height,x.bbox.x1/cv.width,x.bbox.y1/cv.height]}));
+    d=ocrPack(words);try{await bkIdxSet(n,d)}catch(e){}BK.done.add(n);cv.width=cv.height=0;return d});
+  bkLock=job.catch(()=>{});return job}
 async function bkScan(n){
-  if(!BK.doc)return;let words=null;try{words=JSON.parse(localStorage.getItem(OCRK+n)||'null')}catch(e){}
-  if(!words){if(BK.ocrBusy)return;BK.ocrBusy=true;bkOnPage([]);bkStat('🔎 Leyendo la página para encontrar audios…');
-    try{const w=await bkOcrWorker();const cv=$('bkCanvas');const r=await w.recognize(cv);
-      words=(r.data.words||[]).map(x=>({t:x.text,b:[x.bbox.x0/cv.width,x.bbox.y0/cv.height,x.bbox.x1/cv.width,x.bbox.y1/cv.height]}));try{localStorage.setItem(OCRK+n,JSON.stringify(words))}catch(e){}}
-    catch(e){bkStat('⚠ No pude leer la página: '+e.message);BK.ocrBusy=false;return}
-    BK.ocrBusy=false;bkStat('');if(n!==BK.page)return bkScan(BK.page)}
-  bkHot(words)}
-function bkHot(words){const hot=$('bkHot');hot.replaceChildren();const found=new Map();
-  const K=/^(audio|audios|ejemplo|ejemplos|ej|pista|pistas|track|tracks|cd|sonido|sonidos|ejercicio)$/i;
-  words.forEach((w,i)=>{const m=String(w.t).match(/^\(?(\d{1,3})[).,:;]?$/);if(!m)return;const num=+m[1];
-    const near=words.slice(Math.max(0,i-3),i).some(x=>K.test(norm(x.t)))||/[♪♫🎵]/.test((words[i-1]||{}).t||'');
-    const tr=BK.tracks.filter(t=>t.num===num);if(!near||!tr.length)return;
-    tr.forEach(t=>found.set(t.name,t));const b=el('button',{type:'button',textContent:'▶ '+num});b.style.left=(w.b[0]*100)+'%';b.style.top=(w.b[1]*100)+'%';b.onclick=()=>bkPlay(tr[0]);hot.append(b)});
+  if(!BK.doc)return;let d=null;try{d=await bkIdx(n)}catch(e){}
+  if(!d){BK.ocrBusy=true;bkOnPage([]);bkStat('🔎 Leyendo esta página para encontrar audios…');
+    try{d=await bkOcrPage(n)}catch(e){BK.ocrBusy=false;bkStat('⚠ No pude leer la página: '+e.message);return}
+    BK.ocrBusy=false;bkStat('');bkProg()}
+  if(n===BK.page)bkHot(d)}
+function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
+  P.replaceChildren(document.createTextNode(k>=N?'✓ Libro preparado: leí sus '+N+' páginas.':'⚙ Preparando el libro: '+k+' de '+N+' páginas. Puedes usarlo igual; deja la app abierta.'));
+  if(k<N){const i=el('i');const b=el('b');b.style.width=(100*k/N)+'%';i.append(b);P.append(i)}}
+async function bkBg(){if(BK.bg||!BK.doc)return;BK.bg=true;
+  try{while(BK.doc&&BK.done.size<BK.doc.numPages){const N=BK.doc.numPages;let n=BK.done.has(BK.page)?0:BK.page;
+      if(!n)for(let i=1;i<=N;i++)if(!BK.done.has(i)){n=i;break}if(!n)break;
+      const d=await bkOcrPage(n);bkProg();if(n===BK.page)bkHot(d);
+      await new Promise(r=>setTimeout(r,document.hidden?1500:120))}}
+  catch(e){bkStat('⚠ Preparación en pausa: '+e.message)}
+  BK.bg=false;bkProg()}
+function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map();
+  (d.nums||[]).forEach(x=>{if(!x.near)return;const tr=BK.tracks.filter(t=>t.num===x.n);if(!tr.length)return;
+    tr.forEach(t=>found.set(t.name,t));const b=el('button',{type:'button',textContent:'▶ '+x.n});b.style.left=(x.b[0]*100)+'%';b.style.top=(x.b[1]*100)+'%';b.onclick=()=>bkPlay(tr[0]);hot.append(b)});
   bkOnPage([...found.values()]);
-  if(!BK.tracks.length&&words.length)bkStat('Carga el ZIP de audios para que aparezcan los botones ▶')}
+  if(!BK.tracks.length&&(d.nums||[]).some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
+let bkFindT=0;
+$('bkFind').oninput=()=>{clearTimeout(bkFindT);bkFindT=setTimeout(bkFind,300)};
+async function bkFind(){const q=norm($('bkFind').value||''),R=$('bkFindR');R.replaceChildren();if(q.length<3||!BK.doc)return;
+  const pages=[...BK.done].sort((a,b)=>a-b);let hits=0;
+  for(const n of pages){let d=null;try{d=await bkIdx(n)}catch(e){}if(!d)continue;const t=norm(d.text||'').replace(/\s+/g,' '),i=t.indexOf(q);if(i<0)continue;
+    const b=el('button',{type:'button'});b.append(el('b',{textContent:'Pág. '+n+' '}),document.createTextNode('…'+t.slice(Math.max(0,i-35),i+55)+'…'));b.onclick=()=>bkShow(n);R.append(b);if(++hits>=40)break}
+  if(!hits)R.append(el('small',{style:'opacity:.75',textContent:BK.done.size<BK.doc.numPages?'No aparece en las páginas ya leídas ('+BK.done.size+' de '+BK.doc.numPages+').':'No aparece en el libro.'}))}
+/* si el libro ya está guardado y falta prepararlo, sigue preparándolo aunque estés en otra pestaña */
+setTimeout(async()=>{try{if(BK.inited||!ON_PAGES)return;const keys=await filesStore('readonly',st=>st.getAllKeys());if((keys||[]).includes('book'))bkInit()}catch(e){}},4000);
 
 spStatus();spCallback().then(()=>{spLoadSdk();try{if(document.body.classList.contains('v-spot'))spView()}catch(e){}});
 

@@ -27,7 +27,8 @@ h1{font:700 26px/1.05 Sora,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
 h1 b{color:var(--pink)}
 select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--paper);color:var(--ink);max-width:260px}
 #status{font-size:13px;opacity:.8}
-#awake{font-size:13px;color:#ffd23f;margin-left:auto}
+#awake{font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,210,63,.18);color:#ffd23f;font-weight:700}
+#awake[aria-pressed=false]{background:rgba(255,255,255,.1);color:#cfdde1}
 header>#status{flex:1 1 auto}
 #tools{position:sticky;top:0;z-index:5;background:var(--bar);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 #tools>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;max-width:1240px;margin:auto;align-items:center}
@@ -114,7 +115,8 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot{display:block}
 #vSpot .spchips button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:700}
 #vSpot .spchips button.on{background:#1db954}
 #spNeed{background:#ffd23f;color:#14232a;border-radius:14px;padding:12px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#spNeed[hidden],#kpShiftW[hidden]{display:none!important}
+#needChrome{background:#ffd23f;color:#14232a;padding:10px 16px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}#needChrome button{background:#14232a;color:#fff;border:0;min-height:36px}
+#needChrome[hidden],#spNeed[hidden],#kpShiftW[hidden]{display:none!important}
 #kpRes .sprow{background:#f1f5f6;color:#14232a}#kpRes .sprow button{width:auto;margin:0;flex:none;justify-content:center;padding:0 12px;background:#1db954}#kpRes .sprow button.have{background:#dfe8ea;color:#14232a}#kpRes .sprow img{border:0}
 #pKar .frow button,#pKar #kpShiftW button{width:auto;margin:0;justify-content:center;flex:none}#pKar #kpShiftW button{width:44px;min-height:40px;padding:0;font-size:20px}#pKar .frow button{background:#1db954;padding:0 18px}
 #spCrumb{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font:700 20px Sora,sans-serif}
@@ -323,8 +325,9 @@ body:not(.hasSp) .spOnly{display:none!important}
   <h1>Canto <b>'</b></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
-  <div id="status">Cargando…</div><span id="awake" hidden>☀ Pantalla siempre encendida</span>
+  <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
 </header>
+<div id="needChrome" hidden><b>⚠ Estás dentro de otra app.</b> Aquí no funcionan la música de Spotify ni el reconocimiento de tu voz. Ábrela en <b>Google Chrome</b>: <span id="ncUrl">eduardo-yanez-c.github.io/desafios-canto</span> <button id="ncCopy" type="button">Copiar enlace</button></div>
 <div id="tools"><div>
   <div class="seg" role="group" aria-label="Herramienta">
     <button id="mMark" class="on" title="Toca la palabra antes de la cual respiras">' Marcar</button><button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button><button id="mErase" title="Borra trazos del lápiz">⌫ Borrar</button>
@@ -447,7 +450,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 23 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 24 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1483,6 +1486,8 @@ async function spBSearch(){const q=$('spBQ').value.trim();if(!q)return;spCtx='s'
   [...$('spChips').children].forEach(b=>b.classList.remove('on'))}
 $('spBGo').onclick=spBSearch;$('spBQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();spBSearch()}});
 
+(function(){const ua=navigator.userAgent;const inApp=/Electron|Claude/i.test(ua)||(!SP_MOBILE&&!SR);if(inApp)$('needChrome').hidden=false;
+  $('ncCopy').onclick=async()=>{try{await navigator.clipboard.writeText('https://eduardo-yanez-c.github.io/desafios-canto/');toast('Enlace copiado ✓ Pégalo en Google Chrome')}catch(e){toast('Escribe en Chrome: eduardo-yanez-c.github.io/desafios-canto')}}})();
 spStatus();spCallback().then(()=>{spLoadSdk();try{if(document.body.classList.contains('v-spot'))spView()}catch(e){}});
 
 /* ---------- afinador ---------- */
@@ -1591,9 +1596,16 @@ $('bSing').onclick=async()=>{if(tOn||voiceOn){if(voiceOn)setVoice(false);if(tOn)
 
 /* ---------- pantalla siempre encendida ---------- */
 let wl=null;
+let awakeOn=true;try{awakeOn=localStorage.getItem('canto.awake')!=='0'}catch(e){}
+function awakeUI(){const b=$('awake');b.setAttribute('aria-pressed',awakeOn);b.textContent=awakeOn?(wl?'☀ Pantalla siempre encendida':'☀ Pantalla encendida'):'🌙 Pantalla normal'}
 async function keepAwake(){
-  try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');$('awake').hidden=false;wl.addEventListener('release',()=>{wl=null;$('awake').hidden=true})}}catch(e){}
+  if(!awakeOn){awakeUI();return}
+  try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;awakeUI()})}}catch(e){}
+  awakeUI()
 }
+$('awake').onclick=async()=>{awakeOn=!awakeOn;try{localStorage.setItem('canto.awake',awakeOn?'1':'0')}catch(e){}
+  if(!awakeOn&&wl){try{await wl.release()}catch(e){}wl=null}
+  if(awakeOn)await keepAwake();awakeUI();toast(awakeOn?'☀ La pantalla no se apagará mientras practicas':'🌙 La pantalla se apagará normal')};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
 addEventListener('pointerdown',keepAwake,{passive:true});
 

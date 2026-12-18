@@ -496,7 +496,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v47</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v48</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -668,7 +668,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 47 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 48 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2016,7 +2016,7 @@ async function bkIconScan(n,d){
 let BKMAN={};try{BKMAN=JSON.parse(localStorage.getItem('canto.book.man')||'{}')}catch(e){}
 const manSave=()=>{try{localStorage.setItem('canto.book.man',JSON.stringify(BKMAN))}catch(e){}};
 const manOf=n=>BKMAN[n]||(BKMAN[n]={add:[],del:[]});
-function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map(),placed=[];const n=BK.page;BK.curD=d;const man=BKMAN[n]||{add:[],del:[]};
+function bkHot(d){const hot=$('bkHot');const keepEl=[...hot.querySelectorAll('.hsPick,#bkTapRing')].filter(x=>+x.dataset.pg===BK.page);hot.replaceChildren(...keepEl);const found=new Map(),placed=[];const n=BK.page;BK.curD=d;const man=BKMAN[n]||{add:[],del:[]};
   const add=(t,b,label,cls,src)=>{if(placed.some(p=>p[2]>b[0]&&p[0]<b[2]&&p[3]>b[1]&&p[1]<b[3]))return;placed.push(b);found.set(t.name,t);
     const x=el('button',{type:'button',className:'hs'+(cls?' '+cls:''),title:'Audio '+label,'aria-label':'Reproducir audio '+label});x.dataset.n=t.name;x.dataset.k=mkKey(b);x.dataset.src=src||'auto';const pad=.004;
     x.style.left=((b[0]-pad)*100)+'%';x.style.top=((b[1]-pad)*100)+'%';x.style.width=(Math.max(.02,b[2]-b[0]+2*pad)*100)+'%';x.style.height=(Math.max(.012,b[3]-b[1]+2*pad)*100)+'%';
@@ -2044,7 +2044,7 @@ function bkAskRemove(x,b,src){document.querySelectorAll('.hsAsk').forEach(q=>q.r
 /* modo "marcar a mano": tocas el parlante en la hoja y eliges el número */
 function bkManualOn(on){BK.manual=on;document.body.classList.toggle('bk-man',on);$('bkManBar').hidden=!on;if(on){try{if(!$('bkSheet').hidden)back()}catch(e){}}}
 function bkFrac(e){const r=$('bkCanvas').getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-function bkPicker(fx,fy){document.querySelectorAll('.hsPick').forEach(x=>x.remove());const pk=el('div',{className:'hsPick'});pk.style.left=(fx*100)+'%';pk.style.top=(fy*100)+'%';
+function bkPicker(fx,fy){document.querySelectorAll('.hsPick').forEach(x=>x.remove());const pk=el('div',{className:'hsPick'});pk.dataset.pg=BK.page;pk.style.left=(fx*100)+'%';pk.style.top=(fy*100)+'%';
   const inp=el('input',{type:'number',inputMode:'numeric',placeholder:'N° del audio',min:1});const ok=el('button',{type:'button',textContent:'✓ Guardar'});const no=el('button',{type:'button',textContent:'✕'});
   const save=()=>{const num=+inp.value;const t=BK.tracks.find(x=>x.num===num);if(!t){toast('No hay un audio '+(inp.value||'')+' en el ZIP');return}
     manOf(BK.page).add.push({n:num,b:[fx-.012,fy-.012,fx+.045,fy+.012]});manSave();pk.remove();if(BK.curD)bkHot(BK.curD);toast('Guardado: audio '+num+' ✓');bkManualOn(false)};
@@ -2052,11 +2052,12 @@ function bkPicker(fx,fy){document.querySelectorAll('.hsPick').forEach(x=>x.remov
   pk.append(inp,ok,no);$('bkHot').append(pk);setTimeout(()=>inp.focus({preventScroll:true}),50)}
 /* tocar un parlante sin marca: la app lee sola el número de esa zona, lo marca, lo guarda y lo hace sonar */
 let bkTapBusy=false;
-async function bkTapAt(fx,fy,manual){if(fx<0||fx>1||fy<0||fy>1||!BK.doc)return;if(bkTapBusy)return;
-  const ring=el('div',{id:'bkTapRing'});ring.style.left=(fx*100)+'%';ring.style.top=(fy*100)+'%';document.getElementById('bkTapRing')?.remove();$('bkHot').append(ring);
-  const hit=await bkReadAt(fx,fy);
+async function bkTapAt(fx,fy,manual){if(fx<0||fx>1||fy<0||fy>1||!BK.doc)return;if(bkTapBusy){if(manual)toast('Un momento, estoy leyendo…');return}
+  const ring=el('div',{id:'bkTapRing'});ring.dataset.pg=BK.page;ring.style.left=(fx*100)+'%';ring.style.top=(fy*100)+'%';document.getElementById('bkTapRing')?.remove();$('bkHot').append(ring);
+  let hit=null;try{hit=await bkReadAt(fx,fy)}catch(e){console.warn('bkReadAt',e)}
+  document.getElementById('bkTapRing')?.remove();
   if(hit){const t=BK.tracks.find(x=>x.num===hit.n);if(t){manOf(BK.page).add.push({n:hit.n,b:hit.b});manSave();if(BK.curD)bkHot(BK.curD);bkManualOn(false);BK.curK=null;bkPlay(t);toast('Encontré el audio '+hit.n+' ✓ Quedó marcado');return}}
-  if(manual)bkPicker(fx,fy)}
+  if(manual){bkPicker(fx,fy);toast(hit?'No hay un audio '+hit.n+' en el ZIP: escribe el número':'No pude leer el número: escríbelo aquí 👇')}}
 async function bkReadAt(fx,fy){const hc=bkHi();if(!hc||!hc.width)return null;bkTapBusy=true;bkStat('🔎 Leyendo el número…');
   try{const W=hc.width,H=hc.height,d=BK.curD||{},hs=(d.w||[]).filter(x=>/^\d{1,3}$/.test(x[0])).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b),al=(d.w||[]).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b);
     const dh=Math.max(10,hs.length?hs[hs.length>>1]:(al.length?al[al.length>>1]:H*.015));
@@ -2146,7 +2147,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 47)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 48)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2360,7 +2361,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=47;
+const APP_V=48;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

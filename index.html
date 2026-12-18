@@ -447,7 +447,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 22 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 23 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -474,7 +474,7 @@ body:not(.hasSp) .spOnly{display:none!important}
       <label class="file" title="Cargar el audio de la canción">♪ Mi mp3<input type="file" id="aFile" accept="audio/*" hidden></label>
       <button id="bSpChange" class="spOnly" type="button">🎧 Cambiar canción de Spotify</button>
       <button id="bAddYt" hidden>＋ Agregar YouTube</button>
-      <select id="aRate" aria-label="Velocidad"><option value="0.75">Lento</option><option value="1" selected>Normal</option></select>
+      <select id="aRate" aria-label="Velocidad"><option value="0.75">Lento (0.75×)</option><option value="0.9">Un poco lento</option><option value="1" selected>Normal</option></select>
     </div>
     <div class="ogrp"><h5>Letra al ritmo</h5>
       <button id="bLrc" type="button">✨ Sincronizar sola</button><button id="bSync">⏱ Sincronizar a mano</button><button id="bKara" hidden>✨ Karaoke</button>
@@ -494,6 +494,8 @@ body:not(.hasSp) .spOnly{display:none!important}
   <label for="spCid" style="font-weight:700;display:block;margin-top:8px">Client ID de tu app de Spotify</label>
   <input id="spCid" placeholder="Pega aquí el Client ID" autocomplete="off" style="width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ccd">
   <p style="font-size:13px;color:#5d6f76">Redirect URI que debes registrar: <b id="spRedir"></b></p>
+  <p id="spDiag" style="background:#f1f5f6;border-radius:10px;padding:10px;font-size:14px;margin:8px 0"></p>
+  <button id="spTest" class="ghost" type="button">🔊 Probar sonido aquí (5 segundos)</button>
   <button id="spGo" style="background:#1db954">Conectar con Spotify</button>
   <button id="spOff" class="ghost">Desconectar</button>
 </div></div>
@@ -1038,13 +1040,13 @@ async function ytPrepare(id){
 }
 function updUI(){
   const k=srcNow(),s=songs[cur],av=avail();
-  $('aSrc').hidden=av.length<2&&!av.includes('sp');[...$('aSrc').children].forEach(b=>{b.hidden=!av.includes(b.dataset.s);b.classList.toggle('on',b.dataset.s===k)});$('aRate').disabled=k==='sp';
+  $('aSrc').hidden=av.length<2&&!av.includes('sp');[...$('aSrc').children].forEach(b=>{b.hidden=!av.includes(b.dataset.s);b.classList.toggle('on',b.dataset.s===k)});$('aRate').classList.toggle('lock',k==='sp');$('aRate').title=k==='sp'?'Spotify no permite cambiar la velocidad':'';
   $('ytWrap').hidden=k!=='yt';{const im=$('nowImg'),u=k==='sp'&&s.sp.img;im.hidden=!u;if(u&&im.src!==u)im.src=u;$('nowT').textContent=(s&&s.title)||'Practicar';$('bSpChange').hidden=!(spOn()&&s&&s.sp)}$('bSpPick').hidden=!(spOn()&&s&&!s.sp);$('bAddYt').hidden=!!(s&&s.yt);
   let t=0,d=0,ready=false;
   if(k==='mp3'){t=aud.currentTime;d=aud.duration;ready=true}else if(k==='yt'&&ytOk()){t=yt.getCurrentTime()||0;d=yt.getDuration()||0;ready=true}else if(k==='sp'){t=spTime();d=spDur();ready=true}
   $('aPlay').disabled=!ready;$('aSeek').disabled=!ready;$('aPlay').textContent=isPlaying()?'❚❚':'▶';
   if(!seeking){$('aTime').textContent=fmtT(t)+' / '+fmtT(d);if(d)$('aSeek').value=Math.round(1000*t/d)}
-  $('pName').textContent=k==='sp'?('🎧 Spotify'+(spSt.dev?' · suena en '+spSt.dev:'')+(spMsg?' · '+spMsg:'')):k==='mp3'?('♪ '+($('pName').dataset.n||'Mi audio')):k==='yt'?(ready?'Melodía de YouTube: usa ▶ y la barra':'Cargando YouTube…'):noAudioMsg();
+  $('pName').textContent=k==='sp'?('🎧 Spotify'+(!SP_MOBILE&&!spDev?' · '+spDiagTxt():(spSt.dev?' · suena en '+spSt.dev:''))+(spMsg&&spDev?' · '+spMsg:'')):k==='mp3'?('♪ '+($('pName').dataset.n||'Mi audio')):k==='yt'?(ready?'Melodía de YouTube: usa ▶ y la barra':'Cargando YouTube…'):noAudioMsg();
 }
 $('aSrc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isPlaying())pauseAll();srcSel=b.dataset.s;updUI()});
 function pauseAll(){aud.pause();if(ytOk())yt.pauseVideo();if(spPlaying())spPause()}
@@ -1061,7 +1063,7 @@ $('aSeek').addEventListener('pointerdown',()=>{seeking=true});
 let seekLast=0;$('aSeek').oninput=()=>{seeking=true;const v=$('aSeek').value/1000,d=mediaDur();$('aTime').textContent=fmtT(d*v)+' / '+fmtT(d);const n=performance.now();if(srcNow()==='mp3'&&n-seekLast>150){seekLast=n;seekTo(v,false)}karaPreview(d*v)};
 $('aSeek').onchange=()=>{seekTo($('aSeek').value/1000,true);setTimeout(()=>{seeking=false},250)};
 addEventListener('pointerup',()=>{if(seeking)setTimeout(()=>{seeking=false},400)});
-$('aRate').onchange=()=>{const r=+$('aRate').value;aud.playbackRate=r;aud.preservesPitch=true;if(ytOk())yt.setPlaybackRate(r)};
+$('aRate').onchange=()=>{if(srcNow()==='sp'){$('aRate').value='1';toast('Spotify no permite cambiar la velocidad. Para practicar lento: ⚙ Opciones → ♪ Mi mp3 (o YouTube) y elige «Lento».');return}const r=+$('aRate').value;aud.playbackRate=r;aud.preservesPitch=true;if(ytOk())yt.setPlaybackRate(r)};
 $('bMusic').onclick=()=>{if($('dock').hidden)setDock(true);else back()};
 
 /* ---------- tonos de referencia (piano) ---------- */
@@ -1306,18 +1308,33 @@ function spLoadSdk(){
   if(SP_MOBILE||spPl||spSdkLoading||!spOn()||!spHasStream())return;spSdkLoading=true;
   window.onSpotifyWebPlaybackSDKReady=()=>{
     spPl=new Spotify.Player({name:'Canto · mi app de canto',getOAuthToken:cb=>{spToken().then(t=>cb(t||''))},volume:.85});
-    spPl.addListener('ready',({device_id})=>{spDev=device_id;spSdkErr='';try{updUI()}catch(e){}});
-    spPl.addListener('not_ready',()=>{spDev=null});
-    spPl.addListener('initialization_error',()=>{spSdkErr='init';spDev=null});
-    spPl.addListener('authentication_error',()=>{spSdkErr='auth';spDev=null});
-    spPl.addListener('account_error',()=>{spSdkErr='premium';spDev=null});
+    spPl.addListener('ready',({device_id})=>{spDev=device_id;spSdkErr='';spSdkMsg='';spDiag();try{updUI()}catch(e){}});
+    spPl.addListener('not_ready',()=>{spDev=null;spDiag()});
+    spPl.addListener('initialization_error',e=>{spSdkErr='init';spSdkMsg=e&&e.message||'';spDev=null;spDiag()});
+    spPl.addListener('authentication_error',e=>{spSdkErr='auth';spSdkMsg=e&&e.message||'';spDev=null;spDiag()});
+    spPl.addListener('account_error',e=>{spSdkErr='premium';spSdkMsg=e&&e.message||'';spDev=null;spDiag()});
+    spPl.addListener('playback_error',e=>{spSdkMsg=e&&e.message||'';spDiag()});
     spPl.addListener('player_state_changed',st=>{if(!st||!st.track_window||!st.track_window.current_track)return;const tr=st.track_window.current_track;
       spSt={playing:!st.paused,pos:st.position/1000,dur:st.duration/1000,at:performance.now(),uri:tr.uri,name:tr.name,dev:'esta app',local:true};spLastPoll=Date.now();try{updUI()}catch(e){}});
     spPl.connect();
   };
-  const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';sc.onerror=()=>{spSdkLoading=false;spSdkErr='load'};document.head.append(sc);
+  const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';sc.onerror=()=>{spSdkLoading=false;spSdkErr='load';spDiag()};document.head.append(sc);
 }
 const spLocal=()=>!!(spPl&&spDev);
+let spSdkMsg='';
+function spDiagTxt(){
+  if(!spOn())return '✗ Spotify no está conectado';
+  if(SP_MOBILE)return 'Tablet/celular: la música sale por la app de Spotify (Spotify no permite sonar dentro de una página en móviles).';
+  if(!spHasStream())return '✗ Falta el permiso para sonar aquí. Toca «Conectar con Spotify». (permisos actuales: '+((spA.scope||'ninguno').split(' ').length)+')';
+  if(spSdkErr==='load')return '✗ No se pudo descargar el reproductor de Spotify (¿internet o bloqueador de anuncios?)';
+  if(spSdkErr==='init')return '✗ Este navegador no puede reproducir Spotify: '+spSdkMsg+'. Usa Google Chrome o Edge (no ventana privada).';
+  if(spSdkErr==='auth')return '✗ Spotify rechazó el permiso: toca «Conectar con Spotify» otra vez. ('+spSdkMsg+')';
+  if(spSdkErr==='premium')return '✗ Spotify dice que la cuenta no es Premium. ('+spSdkMsg+')';
+  if(spDev)return '✓ Reproductor listo dentro de esta app'+(spSdkMsg?' · último aviso: '+spSdkMsg:'');
+  if(spSdkErr==='timeout')return '… El reproductor tarda en prepararse. Toca «Probar sonido».';
+  return '… Preparando el reproductor';
+}
+function spDiag(){const d=$('spDiag');if(d)d.textContent=spDiagTxt();try{updUI()}catch(e){}}
 async function spSdkState(){if(!spLocal())return;try{const st=await spPl.getCurrentState();if(performance.now()<spHold)return;if(st&&st.track_window&&st.track_window.current_track){const tr=st.track_window.current_track;spSt={playing:!st.paused,pos:st.position/1000,dur:st.duration/1000,at:performance.now(),uri:tr.uri,name:tr.name,dev:'esta app',local:true}}}catch(e){}}
 async function spWaitDevice(ms){const t=Date.now();while(Date.now()-t<ms){if(spDev)return true;await new Promise(r=>setTimeout(r,150))}return !!spDev}
 let noVox=false;
@@ -1334,10 +1351,15 @@ async function spPlay(at,uri){
     spLoadSdk();
     if(spSdkErr==='premium'){toast('Spotify dice que la cuenta no es Premium');return}
     if(spSdkErr==='init'){toast('Este navegador no puede reproducir Spotify. Usa Chrome o Edge actualizado.');return}
-    if(!await spWaitDevice(spDev?0:8000)){spMsg='preparando el reproductor…';toast('El reproductor de Spotify aún no está listo. Espera 5 segundos y vuelve a tocar ▶');return}
+    if(!await spWaitDevice(spDev?0:8000)){if(!spSdkErr)spSdkErr='timeout';spDiag();spMsg='preparando el reproductor…';toast('El reproductor de Spotify aún no está listo. Espera 5 segundos y vuelve a tocar ▶');return}
     if(spMine()&&spSt.uri===U&&at==null&&spSt.local){try{await spPl.resume();return}catch(e){}}
-    try{await spApi('/me/player/play?device_id='+encodeURIComponent(spDev),{method:'PUT',body:JSON.stringify(body)})}
-    catch(e){if(e.status===401){spNeedPerm();return}toast('Spotify no respondió. Toca ▶ otra vez');return}
+    let okp=false,lastErr=null;
+    for(let i=0;i<3&&!okp;i++){
+      try{await spApi('/me/player/play?device_id='+encodeURIComponent(spDev),{method:'PUT',body:JSON.stringify(body)});okp=true}
+      catch(e){lastErr=e;if(e.status===401){spNeedPerm();return}if(e.status===403){spSdkMsg='Spotify: '+((e.j&&e.j.error&&e.j.error.message)||'403');spDiag();toast('Spotify no dejó reproducir: '+spSdkMsg);return}
+        try{await spApi('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[spDev],play:false})})}catch(e2){}
+        await new Promise(r=>setTimeout(r,700))}}
+    if(!okp){spSdkMsg='Spotify '+((lastErr&&lastErr.status)||'')+' '+((lastErr&&lastErr.j&&lastErr.j.error&&lastErr.j.error.message)||'');spDiag();toast('Spotify no respondió ('+spSdkMsg.trim()+'). Toca ▶ otra vez');return}
     spSt={...spSt,playing:true,uri:U,name:s.sp.name,pos,at:performance.now(),dev:'esta app',local:true};spHold=performance.now()+1500;return;
   }
   // Tablet/celular: Spotify no permite sonar dentro de una página web; la app manda a Spotify sin abrirlo.
@@ -1361,7 +1383,8 @@ async function spSeek(sec){spSt={...spSt,pos:sec,at:performance.now()};spHold=pe
   clearTimeout(spSeekT);spSeekT=setTimeout(async()=>{try{await spApi('/me/player/seek?position_ms='+Math.round(sec*1000),{method:'PUT'})}catch(e){}spLastPoll=Date.now();setTimeout(spPoll,700)},120)}
 function spStatus(){if(spOn()&&(!spHasStream()||!(' '+(spA.scope||'')+' ').includes(' user-library-read '))){$('spStat').textContent='Conectado ✓ Falta un permiso nuevo: toca «Conectar con Spotify» otra vez para ver tus playlists y álbumes, y para que en el computador la música suene dentro de esta app.';$('spCid').value=spA.cid||'';$('spRedir').textContent=SP_REDIR;$('bSpot').textContent='🎧 Spotify: reconectar';return}
   $('spStat').textContent=spOn()?'Conectado ✓ La app controla tu Spotify (mantén abierta la app de Spotify en la tablet).':'No conectado.';$('spCid').value=spA.cid||'';$('spRedir').textContent=SP_REDIR;$('bSpot').textContent=spOn()?'🎧 Spotify conectado ✓':'🎧 Conectar Spotify'}
-$('bSpot').onclick=()=>{spStatus();openPop('pSpot')};$('spGo').onclick=spLogin;$('spOff').onclick=()=>{spA={cid:spA.cid};spSave();spStatus();updUI()};
+$('bSpot').onclick=()=>{spStatus();spLoadSdk();spDiag();openPop('pSpot')};
+$('spTest').onclick=async()=>{const s=songs[cur];if(!s||!s.sp){toast('Primero elige una canción de Spotify');return}spLoadSdk();await spPlay(30);spDiag();setTimeout(()=>{spPause();spDiag()},5000)};$('spGo').onclick=spLogin;$('spOff').onclick=()=>{spA={cid:spA.cid};spSave();spStatus();updUI()};
 function showSpSel(){const b=$('spSel');b.replaceChildren();b.hidden=!spPick;if(!spPick)return;
   if(spPick.img){const im=new Image();im.src=spPick.img;im.alt='';b.append(im)}
   const t=el('div',{},el('b',{textContent:'🎧 '+spPick.name}),el('span',{textContent:spPick.artist+' · se escuchará desde Spotify'}));const x=el('button',{className:'ic',textContent:'✕',title:'Quitar Spotify'});x.onclick=()=>{spPick=null;showSpSel()};t.style.flex='1';b.append(t,x)}

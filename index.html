@@ -115,7 +115,7 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBoo
 .bkbar input[type=number]{width:74px;font-size:16px;padding:8px;border-radius:10px;border:0;text-align:center}
 .bkwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
 @media(max-width:900px){.bkwrap{grid-template-columns:1fr}}
-#bkPageW{position:relative;background:#fff;border-radius:12px;overflow:hidden;min-height:200px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bkPageW{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:relative;background:#fff;border-radius:12px;overflow:hidden;min-height:200px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #bkCanvas{display:block;width:100%;height:auto}
 #bkHot{position:absolute;inset:0;pointer-events:none}
 #bkHot .hs{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;position:absolute;pointer-events:auto;min-height:0;padding:0;margin:0;border:0;border-radius:4px;background:rgba(255,210,63,.28);box-shadow:inset 0 -3px 0 #ff5a4e;cursor:pointer;display:block;mix-blend-mode:multiply}
@@ -496,7 +496,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v46</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v47</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -668,7 +668,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 46 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 47 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2081,23 +2081,33 @@ $('bkZoomR').onclick=e=>{e.stopPropagation();bkZoomReset()};$('bkPageW').addEven
   const mid=()=>{const a=[...P.values()];return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}};
   PW.addEventListener('pointerdown',e=>{if(!BK.doc||e.target.closest('.hsAsk,.hsPick,#bkZoomR'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(P.size===2){if(g&&g.t==='draw'&&g.el)g.el.remove();const m=mid(),r=PW.getBoundingClientRect();g={t:'pinch',d0:m.d,s0:BZ.s,mx:m.x-r.left,my:m.y-r.top,x0:BZ.x,y0:BZ.y}}
-    else if(P.size===1){if(BK.tool==='hl'||BK.tool==='ul'){const f=bkFrac(e);g={t:'draw',k:BK.tool,pts:[f]};const S=$('bkInk');g.el=document.createElementNS('http://www.w3.org/2000/svg','path');g.el.setAttribute('class',BK.tool);S.append(g.el);return}
-      g={t:'one',sx:e.clientX,sy:e.clientY,x0:BZ.x,y0:BZ.y,t0:Date.now(),moved:false,onHs:!!e.target.closest('.hs')}}});
+    else if(P.size===1){if(BK.tool==='er'){g={t:'erase'};const f=bkFrac(e);bkErase(f[0],f[1],true);return}
+      if(BK.tool==='hl'||BK.tool==='ul'){const f=bkFrac(e);g={t:'draw',k:BK.tool,pts:[f]};const S=$('bkInk');g.el=document.createElementNS('http://www.w3.org/2000/svg','path');g.el.setAttribute('class',BK.tool);S.append(g.el);return}
+      g={t:'one',sx:e.clientX,sy:e.clientY,x0:BZ.x,y0:BZ.y,t0:Date.now(),moved:false,onHs:!!e.target.closest('.hs')};const G0=g,fr=bkFrac(e);
+      /* mantener presionado sobre un parlante = enséñale ese sonido a la app (lee el número; si no puede, te pregunta) */
+      if(!G0.onHs&&!BK.tool)G0.lpT=setTimeout(()=>{if(g===G0&&!G0.moved&&P.size===1){G0.lp=true;try{navigator.vibrate&&navigator.vibrate(35)}catch(_){}bkTapAt(fr[0],fr[1],true)}},450)}});
   PW.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(g.t==='pinch'&&P.size===2){const m=mid(),r=PW.getBoundingClientRect(),ns=Math.max(1,Math.min(5,g.s0*m.d/g.d0)),cx=m.x-r.left,cy=m.y-r.top;
       const px=(g.mx-g.x0)/g.s0,py=(g.my-g.y0)/g.s0;BZ.s=ns;BZ.x=cx-px*ns;BZ.y=cy-py*ns;bkZoomApply()}
+    else if(g.t==='erase'){const f=bkFrac(e);bkErase(f[0],f[1],true)}
     else if(g.t==='draw'){const f=bkFrac(e);g.pts.push(f);const VH=1000*BK.ink.H/BK.ink.W;g.el.setAttribute('stroke-width',g.k==='hl'?Math.round(VH*.02):Math.max(2,VH*.0028));g.el.setAttribute('d',g.pts.map((q,j)=>(j?'L':'M')+(q[0]*1000).toFixed(1)+' '+(q[1]*VH).toFixed(1)).join(''))}
     else if(g.t==='one'){const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(Math.hypot(dx,dy)>10)g.moved=true;if(BZ.s>1.05&&g.moved){BZ.x=g.x0+dx;BZ.y=g.y0+dy;bkZoomApply()}
-      else if(g.moved&&(g.h||Math.abs(dx)>1.5*Math.abs(dy))){g.h=true;const edge=(dx>0&&BK.page<=1)||(dx<0&&BK.page>=BK.doc.numPages);$('bkZoom').style.transform='translateX('+(edge?dx*.25:dx)+'px)'}}});
+      else if(g.moved&&!bkEditing()&&(g.h||Math.abs(dx)>1.5*Math.abs(dy))){g.h=true;const edge=(dx>0&&BK.page<=1)||(dx<0&&BK.page>=BK.doc.numPages);$('bkZoom').style.transform='translateX('+(edge?dx*.25:dx)+'px)'}}});
   const end=e=>{if(!P.has(e.pointerId))return;const pt=P.get(e.pointerId);P.delete(e.pointerId);if(!g)return;
     if(g.t==='pinch'){if(P.size===0)g=null;else g={t:'none'};return}
     if(g.t==='draw'){const G=g;g=null;if(G.el)G.el.remove();bkStrokeAdd(G.k,G.pts);return}
+    if(g.t==='erase'){g=null;return}
+    clearTimeout(g.lpT);if(g.lp){g=null;return}
     if(g.t!=='one'||e.type==='pointercancel'){if(g&&g.h)bkSnapBack();g=null;return}
     const dx=pt.x-g.sx,dy=pt.y-g.sy,dt=Date.now()-g.t0,G=g;g=null;
     if(BK.tool&&!G.moved&&dt<600){const [fx,fy]=bkFrac({clientX:pt.x,clientY:pt.y});if(BK.tool==='er')bkErase(fx,fy);else if(BK.tool==='c'||BK.tool==='q')bkNoteEd(fx,fy,BK.tool);return}
-    if(BZ.s<=1.05&&G.h&&!BK.tool){const go=dx<0?1:-1,n2=BK.page+go;if((Math.abs(dx)>60||(Math.abs(dx)>25&&dt<300))&&n2>=1&&n2<=BK.doc.numPages){BK.dragX=dx;bkShow(n2)}else bkSnapBack();return}
+    if(BZ.s<=1.05&&G.h&&!bkEditing()){const go=dx<0?1:-1,n2=BK.page+go;if((Math.abs(dx)>60||(Math.abs(dx)>25&&dt<300))&&n2>=1&&n2<=BK.doc.numPages){BK.dragX=dx;bkShow(n2)}else bkSnapBack();return}
+    if(bkEditing())return;
     if(!G.moved&&dt<450&&!G.onHs){const now=Date.now();if(now-lastTap<320){lastTap=0;clearTimeout(PW._tt);if(BZ.s>1.05)bkZoomReset();else{const r=PW.getBoundingClientRect();BZ.s=2.2;BZ.x=-(pt.x-r.left)*1.2;BZ.y=-(pt.y-r.top)*1.2;bkZoomApply()}return}
       lastTap=now;const [fx,fy]=bkFrac(pt.x!=null?{clientX:pt.x,clientY:pt.y}:e);clearTimeout(PW._tt);PW._tt=setTimeout(()=>bkTapAt(fx,fy,BK.manual),330)}};
+  /* Android: el toque largo dispara el menú del navegador (guardar imagen) y cancela el gesto: lo usamos como "mantener presionado" */
+  PW.addEventListener('contextmenu',e=>{e.preventDefault();if(e.target.closest('.hs,.hsAsk,.hsPick,.pin')||bkEditing())return;
+    if(g&&g.t==='one'&&!g.moved&&!g.lp){clearTimeout(g.lpT);g.lp=true;const [fx,fy]=bkFrac({clientX:g.sx,clientY:g.sy});try{navigator.vibrate&&navigator.vibrate(35)}catch(_){}bkTapAt(fx,fy,true)}});
   PW.addEventListener('pointerup',end);PW.addEventListener('pointercancel',end)})();
 /* ===== Destacar, subrayar, comentarios y preguntas (guardado en este dispositivo) ===== */
 let BKN={};try{BKN=JSON.parse(localStorage.getItem('canto.book.notes')||'{}')}catch(e){}
@@ -2118,8 +2128,9 @@ $('bkTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopP
   if(b.dataset.a==='done'){$('bkPenBtn').click()}};
 function bkStrokeAdd(k,pts){if(pts.length<2)return;const pg=bknPage(BK.page);let P=pts;if(k==='ul'||k==='hl'){const a=P[0],z=P[P.length-1];if(Math.abs(z[1]-a[1])<.012&&Math.abs(z[0]-a[0])>.02){const y=P.reduce((s,q)=>s+q[1],0)/P.length;P=[[a[0],y],[z[0],y]]}}
   pg.s.push({k,p:P.map(q=>[+q[0].toFixed(4),+q[1].toFixed(4)])});BK.undo.push({n:BK.page,k:'s'});bknSave();bkInkRender()}
-function bkErase(fx,fy){const pg=BKN[BK.page];if(!pg)return;let best=-1,bd=.02;pg.s.forEach((st,i)=>st.p.forEach((q,j)=>{const r=st.p[j+1]||q,dx=r[0]-q[0],dy=r[1]-q[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((fx-q[0])*dx+(fy-q[1])*dy)/L)):0,d=Math.hypot(fx-(q[0]+t*dx),fy-(q[1]+t*dy));if(d<bd){bd=d;best=i}}));
-  if(best>=0){pg.s.splice(best,1);bknSave();bkInkRender();toast('Borrado ✓')}}
+const bkEditing=()=>!$('bkTools').hidden;
+function bkErase(fx,fy,quiet){const pg=BKN[BK.page];if(!pg)return;let best=-1,bd=.02;pg.s.forEach((st,i)=>st.p.forEach((q,j)=>{const r=st.p[j+1]||q,dx=r[0]-q[0],dy=r[1]-q[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((fx-q[0])*dx+(fy-q[1])*dy)/L)):0,d=Math.hypot(fx-(q[0]+t*dx),fy-(q[1]+t*dy));if(d<bd){bd=d;best=i}}));
+  if(best>=0){pg.s.splice(best,1);bknSave();bkInkRender();if(!quiet)toast('Borrado ✓')}}
 function bkDelNote(m){const pg=bknPage(BK.page),i=pg.m.indexOf(m);if(i>=0)pg.m.splice(i,1);if(m.k==='q')bkQSync(m,true);bknSave();bkInkRender();toast(m.k==='q'?'Pregunta borrada (también del cuaderno)':'Comentario borrado')}
 /* las preguntas viajan al cuaderno: "Mis dudas para el profe" de la última clase, con la página */
 function bkQLine(m){return '❓ (pág. '+m.pg+') '+m.t}
@@ -2135,7 +2146,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 46)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 47)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2349,7 +2360,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=46;
+const APP_V=47;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

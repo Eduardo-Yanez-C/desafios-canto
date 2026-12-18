@@ -441,7 +441,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v36</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v37</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -609,7 +609,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 36 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 37 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1824,19 +1824,35 @@ function bkTitleHits(d){const W=(d.w||[]).map(x=>({t:norm(x[0]),b:[x[1],x[2],x[3
   BK.tracks.forEach(t=>{const tk=trTok(t);if(tk.length<2)return;const starts=pos.get(tk[0])||[];
     for(const i of starts){let j=i,ok=1;for(let k=1;k<tk.length&&ok;k++){let f=-1;for(let q=j+1;q<=Math.min(W.length-1,j+3);q++)if(W[q].t&&W[q].t.split(/\s+/).some(x=>near(x,tk[k]))){f=q;break}if(f<0)ok=0;else j=f}
       if(ok){hits.push({t,b:W[i].b});break}}});return hits}
+/* En el libro cada audio es un PARLANTE pequeñito seguido del número (🔈12).
+   - El número de página (arriba/abajo de la hoja) nunca se marca.
+   - Se marca un número solo si justo a su izquierda hay un dibujito (el parlante) y no una palabra,
+     o si el OCR leyó el parlante pegado al número como un símbolo raro (p.ej. «12, )12, <12). */
+function bkDarkLeft(b){const cv=$('bkCanvas');if(!cv||!cv.width)return null;const W=cv.width,H=cv.height,x0=b[0]*W,y0=b[1]*H,h=Math.max(6,(b[3]-b[1])*H);
+  const rx=Math.max(0,Math.round(x0-1.9*h)),rw=Math.round(x0-.1*h)-rx,ry=Math.max(0,Math.round(y0-.15*h)),rh=Math.min(H-ry,Math.round(1.3*h));if(rw<3||rh<3)return null;
+  let px;try{px=cv.getContext('2d').getImageData(rx,ry,rw,rh).data}catch(e){return null}let dark=0;for(let i=0;i<px.length;i+=4)if(px[i]*.3+px[i+1]*.59+px[i+2]*.11<130)dark++;
+  return{r:dark/(rw*rh),box:[rx/W,ry/H,(rx+rw)/W,(ry+rh)/H]}}
+function bkAudioRefs(d){const out=[];const W=(d.w||[]).map(x=>({t:String(x[0]),b:[x[1],x[2],x[3],x[4]]}));
+  const margin=b=>b[1]<.07||b[3]>.93;const LET=/\p{L}{2,}/u;
+  const wordOver=(box,self)=>W.some(w=>w!==self&&LET.test(w.t)&&w.b[2]>box[0]&&w.b[0]<box[2]&&w.b[3]>box[1]&&w.b[1]<box[3]);
+  const KWD=/^(audio|pista|track|cd|ejemplo|sonido)$/;
+  if(W.length){W.forEach((w,i)=>{const m=w.t.match(/^(.{0,4}?)(\d{1,3})([).,:;]?)$/u);if(!m||margin(w.b))return;const pre=m[1],n=+m[2];if(pre&&(/^\p{L}+$/u.test(pre)||/^[(\[]$/.test(pre)&&m[3]===')'))return;
+      if(pre){out.push({n,b:w.b});return}
+      const prev=W[i-1];if(prev&&KWD.test(norm(prev.t))&&Math.abs(prev.b[1]-w.b[1])<.02){out.push({n,b:w.b});return}
+      if(prev&&!LET.test(prev.t)&&prev.t.length<=3&&Math.abs(prev.b[1]-w.b[1])<.02&&w.b[0]-prev.b[2]<.03){out.push({n,b:[prev.b[0],Math.min(prev.b[1],w.b[1]),w.b[2],Math.max(prev.b[3],w.b[3])]});return}
+      const dl=bkDarkLeft(w.b);if(dl&&dl.r>.07&&dl.r<.6&&!wordOver(dl.box,w))out.push({n,b:[dl.box[0],w.b[1],w.b[2],w.b[3]]})})}
+  else (d.nums||[]).forEach(x=>{if(margin(x.b))return;const dl=bkDarkLeft(x.b);if(x.near||(dl&&dl.r>.07&&dl.r<.6))out.push({n:x.n,b:dl?[dl.box[0],x.b[1],x.b[2],x.b[3]]:x.b})});
+  return out}
 function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map(),placed=new Set();
   const add=(t,b,label,cls)=>{found.set(t.name,t);const key=Math.round(b[0]*50)+':'+Math.round(b[1]*80);if(placed.has(key))return;placed.add(key);
     const x=el('button',{type:'button',className:'hs'+(cls?' '+cls:''),title:'Audio '+label,'aria-label':'Reproducir audio '+label});x.dataset.n=t.name;const pad=.004;
     x.style.left=((b[0]-pad)*100)+'%';x.style.top=((b[1]-pad)*100)+'%';x.style.width=(Math.max(.02,b[2]-b[0]+2*pad)*100)+'%';x.style.height=(Math.max(.012,b[3]-b[1]+2*pad)*100)+'%';
     const ic=el('i',{textContent:'▶'});x.append(ic);x.onclick=e=>{e.stopPropagation();bkPlay(t)};hot.append(x);bkHsSync()};
-  const nums=d.nums||[],pageKw=/\b(audio|audios|ejemplo|ejemplos|pista|pistas|track|cd|sonido|sonidos|escucha|escuchar|ejercicio)\b/i.test(norm(d.text||''));
-  nums.forEach(x=>{const tr=BK.tracks.filter(t=>t.num===x.n);if(!tr.length)return;
-    if(x.near)add(tr[0],x.b,x.n)});
-  /* solo se marcan referencias seguras: palabra de audio justo antes del número. Nada de adivinar por nombres o números sueltos. */
+  bkAudioRefs(d).forEach(r=>{const tr=BK.tracks.filter(t=>t.num===r.n);if(tr.length)add(tr[0],r.b,r.n)});
   bkOnPage([...found.values()]);
   if(!BK.tracks.length&&nums.some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 36)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 37)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2024,7 +2040,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=36;
+const APP_V=37;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

@@ -464,6 +464,7 @@ body:not(.hasSp) .spOnly{display:none!important}
     <aside class="bkside">
       <div id="bkStat"></div>
       <div id="bkProg" hidden></div>
+      <button id="bkRep" type="button" class="ghost" hidden>📋 Copiar informe para Claude</button>
       <h4>🔍 Buscar en el libro</h4><input id="bkFind" placeholder="Ej.: overdrive, apoyo, curbing…" autocomplete="off"><div id="bkFindR"></div>
       <div id="bkPlayer" hidden><button id="bkPP" class="ic" aria-label="Pausa">❚❚</button><span id="bkNow"></span></div>
       <h4>Audios de esta página</h4><div id="bkOnPage"><small style="opacity:.7">—</small></div>
@@ -512,7 +513,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 30 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 31 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1708,7 +1709,7 @@ async function bkScan(n){
     try{d=await bkOcrPage(n)}catch(e){BK.ocrBusy=false;bkStat('⚠ No pude leer la página: '+e.message);return}
     BK.ocrBusy=false;bkStat('');bkProg()}
   if(n===BK.page)bkHot(d)}
-function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
+function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}$('bkRep').hidden=false;const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
   P.replaceChildren(document.createTextNode(k>=N?'✓ Libro preparado: leí sus '+N+' páginas.':'⚙ Preparando el libro: '+k+' de '+N+' páginas. Puedes usarlo igual; deja la app abierta.'));
   if(k<N){const i=el('i');const b=el('b');b.style.width=(100*k/N)+'%';i.append(b);P.append(i)}}
 async function bkBg(){if(BK.bg||!BK.doc)return;BK.bg=true;
@@ -1723,6 +1724,18 @@ function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map
     tr.forEach(t=>found.set(t.name,t));const b=el('button',{type:'button',textContent:'▶ '+x.n});b.style.left=(x.b[0]*100)+'%';b.style.top=(x.b[1]*100)+'%';b.onclick=()=>bkPlay(tr[0]);hot.append(b)});
   bkOnPage([...found.values()]);
   if(!BK.tracks.length&&(d.nums||[]).some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
+async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
+  L.push('INFORME LIBRO (versión 31)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
+  const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
+  let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
+  for(const n of [...BK.done].sort((a,b)=>a-b)){let d=null;try{d=await bkIdx(n)}catch(e){}if(!d)continue;
+    if((d.nums||[]).some(x=>x.near&&BK.tracks.some(t=>t.num===x.n)))withBtn++;
+    if(cand.length<35){const t=String(d.text||'');let m;const re=new RegExp(RX.source,'gi');while((m=re.exec(t))&&cand.length<35){const s0=t.slice(Math.max(0,m.index-30),m.index+50).replace(/\s+/g,' ');if(/\d/.test(s0)){cand.push('  p.'+n+': '+s0);break}}}}
+  L.push('Páginas con botones ▶: '+withBtn,'Frases con posibles referencias a audio:',...cand);
+  const txt=L.join('\n');try{await navigator.clipboard.writeText(txt);toast('Informe copiado ✓ Pégalo en el chat con Claude')}
+  catch(e){const ta=el('textarea',{value:txt,style:'width:100%;height:160px;font-size:12px'});$('bkFindR').replaceChildren(ta);ta.select();toast('Mantén presionado el texto → Copiar')}}
+$('bkRep').onclick=bkReport;
 let bkFindT=0;
 $('bkFind').oninput=()=>{clearTimeout(bkFindT);bkFindT=setTimeout(bkFind,300)};
 async function bkFind(){const q=norm($('bkFind').value||''),R=$('bkFindR');R.replaceChildren();if(q.length<3||!BK.doc)return;

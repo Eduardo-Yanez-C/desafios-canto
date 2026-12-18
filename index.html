@@ -450,7 +450,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 24 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 25 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -784,7 +784,7 @@ $('fDel').onclick=()=>{
   if(Date.now()-delArm>4000){delArm=Date.now();$('fDel').textContent='¿Seguro? Toca otra vez para eliminar';setTimeout(()=>$('fDel').textContent='Eliminar esta canción',4000);return}
   const id=cur;delete songs[id];gone.add(id);dirty.add(id);cur=Object.keys(songs)[0]||null;hist=[];fut=[];saveLocal();push(id);closeEdit();render();
 };
-$('song').onchange=e=>{if(noVox){noVox=false;try{setMp3Vox(false)}catch(x){}voxUI()}cur=e.target.value;hist=[];fut=[];saveLocal();render();loadAudio();ytSync();if(voiceOn)buildFlat()};
+$('song').onchange=e=>{if(noVox){noVox=false;try{setMp3Vox(false)}catch(x){}voxUI()}cur=e.target.value;hist=[];fut=[];saveLocal();render();loadAudio();ytSync();if(voiceOn){setVoice(false);setVoice(true)}};
 $('undo').onclick=undo;$('redo').onclick=redo;
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
 
@@ -1220,23 +1220,52 @@ function endSync(){
 $('bSync').onclick=startSync;
 addEventListener('keydown',e=>{if(syncing&&(e.key===' '||e.key==='Enter')){e.preventDefault();$('syncTap').click()}});
 
+/* ---------- oído propio de la app: reconocimiento de voz en el dispositivo (Vosk, español, sin internet) ---------- */
+let vk={model:null,loading:null,rec:null,stream:null,node:null,src:null,ctx:null},vEngine='';
+function loadVoskLib(){if(window.Vosk)return Promise.resolve();return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vosk/vosk.js';sc.onload=ok;sc.onerror=()=>no(new Error('no se pudo descargar'));document.head.append(sc)})}
+function voskModel(){if(vk.model)return Promise.resolve(vk.model);
+  if(!vk.loading){vk.loading=(async()=>{$('heard').textContent='⏳ Preparando el oído de la app… (la primera vez descarga 34 MB, luego es instantáneo)';
+    await loadVoskLib();const m=await Vosk.createModel(new URL('vosk/model-es.tar.gz',location.href).href);vk.model=m;return m})();
+    vk.loading.catch(()=>{vk.loading=null})}
+  return vk.loading}
+function grammarFor(){const s=songs[cur],w=new Set();if(s)parse(s.text).forEach(l=>l.words.forEach(x=>{const y=x.toLowerCase().replace(/[^a-záéíóúüñ]/g,'');if(y)w.add(y)}));return JSON.stringify([...w,'[unk]'])}
+function onHeard(t){t=String(t||'').replace(/\[unk\]/g,' ').trim();if(!t)return;vHeardAt=performance.now();$('heard').dataset.t='Escuché: '+t.split(/\s+/).slice(-6).join(' ');$('heard').textContent=$('heard').dataset.t;hear(t)}
+async function voskStart(){
+  const m=await voskModel();if(!voiceOn)return;
+  vk.ctx=vk.ctx||new (window.AudioContext||window.webkitAudioContext)();await vk.ctx.resume();
+  vk.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+  if(!voiceOn){voskStop();return}
+  const r=new m.KaldiRecognizer(vk.ctx.sampleRate,grammarFor());
+  r.on('partialresult',msg=>{onHeard(msg&&msg.result&&msg.result.partial)});
+  r.on('result',msg=>{onHeard(msg&&msg.result&&msg.result.text)});
+  r.on('error',msg=>{$('heard').textContent='⚠ Oído de la app: '+(msg&&msg.error)});
+  vk.rec=r;vk.src=vk.ctx.createMediaStreamSource(vk.stream);vk.node=vk.ctx.createScriptProcessor(4096,1,1);
+  vk.node.onaudioprocess=e=>{if(vk.rec)try{vk.rec.acceptWaveform(e.inputBuffer)}catch(x){}};
+  vk.src.connect(vk.node);vk.node.connect(vk.ctx.destination);
+  if(!$('heard').dataset.t)$('heard').textContent='🎤 Te escucho… canta la letra (reconocimiento dentro de la app, sin internet)';
+}
+function voskStop(){try{vk.node&&vk.node.disconnect()}catch(e){}try{vk.src&&vk.src.disconnect()}catch(e){}if(vk.stream)vk.stream.getTracks().forEach(t=>t.stop());try{vk.rec&&vk.rec.remove()}catch(e){}vk.node=vk.src=vk.stream=vk.rec=null}
+function webSRStart(){
+  rec=new SR();rec.lang='es-CL';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';onHeard(t)};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){micHelp();setVoice(false)}
+    else if(e.error==='network'){$('heard').textContent='⚠ Este navegador no logra reconocer tu voz. Abre la app en Google Chrome.'}
+    else if(e.error!=='aborted'&&e.error!=='no-speech'){$('heard').textContent='⚠ Reconocimiento de voz: '+e.error}};
+  rec.onend=()=>{if(voiceOn&&vEngine==='web')try{rec.start()}catch(e){}};
+  try{rec.start()}catch(e){}
+}
 function setVoice(on){
-  if(on&&!SR){toast('Este navegador no reconoce la voz. Abre la app en Google Chrome.');$('heard').textContent='⚠ Para que la bolita verde te siga, usa Google Chrome.';return}
   voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🗣 Escuchando… (detener)':'🗣 Solo seguir mi voz';setTimeout(singUI);
-  if(on){if(autoOn)setAuto(false);buildFlat();vHeardAt=performance.now();
+  if(on){if(autoOn)setAuto(false);buildFlat();vHeardAt=performance.now();delete $('heard').dataset.t;
     const y=innerHeight*.45;const rows=[...$('lines').children];let l0=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<=y)l0=i});if(karaRun&&curL>=0)l0=curL;vpos=Math.max(0,flat.findIndex(f=>f.l>=l0));
-    if(times())toast('🎵 bolita roja = la canción · 🗣 bolita verde = tú. Usa audífonos para que te escuche a ti y no al parlante.');rec=new SR();rec.lang='es-CL';rec.continuous=true;rec.interimResults=true;
-    rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript+' ';vHeardAt=performance.now();$('heard').dataset.t='Escuché: '+t.trim().split(/\s+/).slice(-6).join(' ');$('heard').textContent=$('heard').dataset.t;hear(t)};
-    rec.onstart=()=>{if(!$('heard').dataset.t)$('heard').textContent='🎤 Te escucho… canta la letra'};
-    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){micHelp();setVoice(false)}
-      else if(e.error==='audio-capture'&&tOn){setTune(false);toast('Tu equipo no deja usar el afinador y seguir tu voz a la vez: dejé seguir tu voz');try{rec.start()}catch(x){}}
-      else if(e.error==='network'){$('heard').textContent='⚠ Este navegador no logra reconocer tu voz (error de red). Abre la app en Google Chrome.'}
-      else if(e.error==='no-speech'){$('heard').textContent='🎤 No te escucho… canta más cerca del micrófono'}
-      else if(e.error!=='aborted'){$('heard').textContent='⚠ Reconocimiento de voz: '+e.error}};
-    rec.onend=()=>{if(voiceOn)try{rec.start()}catch(e){}};
+    if(times())toast('🎵 bolita roja = la canción · 🗣 bolita verde = tú. Con audífonos te escucho mejor.');
     {const f=flat[vpos]||flat[0];if(f)voiceMark(f.l,f.i)}
-    try{rec.start()}catch(e){setVoice(false)}
-  }else{try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent='';delete $('heard').dataset.t;clearVoiceMark();clearCursor()}
+    vEngine='vosk';
+    voskStart().catch(err=>{voskStop();if(!voiceOn)return;
+      if(err&&(err.name==='NotAllowedError'||err.name==='SecurityError')){micHelp();setVoice(false);return}
+      if(SR){vEngine='web';webSRStart();$('heard').textContent='🎤 Te escucho… (usando el reconocimiento del navegador)'}
+      else $('heard').textContent='⚠ No pude preparar el oído de la app ('+((err&&err.message)||'error')+'). Revisa tu internet e inténtalo otra vez.'});
+  }else{vEngine='';voskStop();try{rec&&rec.stop()}catch(e){}rec=null;$('heard').textContent='';delete $('heard').dataset.t;clearVoiceMark();clearCursor()}
 }
 $('bVoice').onclick=()=>setVoice(!voiceOn);
 

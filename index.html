@@ -119,6 +119,14 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBoo
 #bkCanvas{display:block;width:100%;height:auto}
 #bkHot{position:absolute;inset:0;pointer-events:none}
 #bkHot .hs{position:absolute;pointer-events:auto;min-height:0;padding:0;margin:0;border:0;border-radius:4px;background:rgba(255,210,63,.28);box-shadow:inset 0 -3px 0 #ff5a4e;cursor:pointer;display:block;mix-blend-mode:multiply}
+#bkHot .hsAsk,#bkHot .hsPick{position:absolute;pointer-events:auto;z-index:5;display:flex;gap:6px;align-items:center;background:#14232a;padding:6px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:shPop .25s}
+#bkHot .hsAsk button,#bkHot .hsPick button{min-height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:0 12px}
+#bkHot .hsAsk button:first-child{background:#ff5a4e}#bkHot .hsPick button:nth-of-type(1){background:#1db97a}
+#bkHot .hsPick{transform:translate(-50%,10px)}#bkHot .hsPick input{width:110px;font-size:18px;padding:6px 8px;border-radius:10px;border:0}
+body.bk-man #bkPageW{cursor:crosshair;outline:4px dashed #ffd23f;outline-offset:-4px}
+#bkManBar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:63;display:flex;gap:10px;align-items:center;background:#ffd23f;color:#14232a;font-weight:800;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#bkManBar[hidden]{display:none}#bkManBar button{min-height:38px;border-radius:999px;border:0;background:#14232a;color:#fff;font-weight:800;padding:0 14px}
+#bkShMan{min-height:42px;border-radius:999px;justify-content:center;background:rgba(255,210,63,.18);color:#ffd23f;font-weight:800;border:1px dashed rgba(255,210,63,.6)}
 #bkHot .hs.maybe{background:rgba(90,176,255,.18);box-shadow:inset 0 -2px 0 #5ab0ff}
 #bkHot .hs i{position:absolute;right:-9px;top:-13px;width:20px;height:20px;border-radius:50%;background:#ff5a4e;color:#fff;font:900 9px/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3);mix-blend-mode:normal;animation:hop .5s ease-in-out 3 alternate}
 #bkHot .hs.maybe i{background:#3d8fd6}
@@ -140,7 +148,11 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBoo
 #bkStat:empty,body:not(.v-book) #bkStat{display:none}
 .bkside{display:none!important}
 .bkwrap{display:block!important}
-#bkPageW{max-width:1100px;margin:0 auto}
+#bkPageW{max-width:none;margin:0 auto;min-height:0}
+#bkCanvas{width:100%!important;height:100%!important}
+body.v-book.bk-has{overflow:hidden}
+body.bk-has #vBook{padding-bottom:0}
+body.bk-full #bkPageW{margin-top:8px}
 body.bk-has #vBook .vh{display:none}
 body.bk-has .bkbar label.fb.ok:not(.big){display:none}
 body.bk-has .bkbar label.fb.big.ok{font-size:0;padding:0 12px}body.bk-has .bkbar label.fb.big.ok::before{content:'📥 Volver a traer';font-size:14px}
@@ -158,7 +170,7 @@ body.bk-has .bkbar label.fb.big.ok{font-size:0;padding:0 12px}body.bk-has .bkbar
 body.bk-full header,body.bk-full #needChrome,body.bk-full #vBook .vh,body.bk-full .bkbar,body.bk-full .bkside,body.bk-full #updBar{display:none!important}
 body.bk-full #vBook{max-width:none;padding:0 0 90px}
 body.bk-full .bkwrap{display:block}
-body.bk-full #bkPageW{border-radius:0;max-width:1200px;margin:0 auto}
+body.bk-full #bkPageW{border-radius:0;margin:8px auto 0}
 #bkFullNav{display:none}
 body.bk-full #bkFullNav{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;gap:8px;align-items:center;padding:6px;border-radius:999px;background:rgba(10,30,38,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff;font-weight:700}
 #bkFullNav button{min-height:44px;min-width:48px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;font-weight:800}
@@ -171,6 +183,7 @@ body.v-book #bkFab.has{display:flex}
   background:radial-gradient(circle at 30% 28%,#ffb3a8 0,#ff5a4e 38%,#c2185b 100%);box-shadow:0 12px 28px rgba(194,24,91,.45),inset 0 -6px 14px rgba(0,0,0,.18),inset 0 6px 12px rgba(255,255,255,.35);
   animation:fabBob 3.2s ease-in-out infinite,fabGlow 2.4s ease-in-out infinite;transition:transform .2s}
 #bkFab:active{transform:scale(.92)}
+#bkFab{touch-action:none}#bkFab.drag{animation:none;transform:scale(1.12);cursor:grabbing;transition:none}
 #bkFab .eq{display:none;gap:3px;align-items:flex-end;height:26px}
 #bkFab .eq i{display:block;width:6px;border-radius:3px;background:#fff;animation:eqB .8s ease-in-out infinite alternate}
 #bkFab .eq i:nth-child(2){animation-delay:.25s}#bkFab .eq i:nth-child(3){animation-delay:.5s}
@@ -443,7 +456,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v39</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v41</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -563,12 +576,14 @@ body:not(.hasSp) .spOnly{display:none!important}
     </aside>
   </div>
 </section>
+<div id="bkManBar" hidden>✋ Toca el parlante en la hoja <button id="bkManX" type="button">Listo</button></div>
 <div id="bkFullNav"><button id="bkFP" aria-label="Página anterior">◀</button><span id="bkFPg"></span><button id="bkFN" aria-label="Página siguiente">▶</button><button id="bkFX" type="button">✕ Salir</button></div>
 <button id="bkFab" type="button" aria-label="Sonidos del libro"><span class="fabI">🎵</span><span class="eq"><i></i><i></i><i></i></span><b id="bkFabN"></b></button>
 <div id="bkSheet" hidden><div class="shHead"><b>📖 Mi libro</b><button id="bkShX" type="button">✕</button></div>
   <div class="shTabs"><button type="button" data-t="snd" class="on">🎵 Sonidos</button><button type="button" data-t="find">🔍 Buscar</button></div>
   <div id="bkShFind" hidden></div>
   <div id="bkShSnd"><div id="bkShNow" hidden><button id="bkShPP" type="button" aria-label="Pausa">❚❚</button><div class="t"><div id="bkShT"></div><div class="bar"><i id="bkShBar"></i></div></div></div>
+  <button id="bkShMan" type="button">✋ Marcar a mano un sonido que falta</button>
   <input id="bkShQ" placeholder="Busca por número o nombre…" autocomplete="off">
   <div id="bkShBody"></div></div></div>
 <section class="view" id="vBreath">
@@ -611,7 +626,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 39 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 41 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1747,10 +1762,22 @@ async function bkOpenPdf(blob,quiet){
   $('bkEmpty').hidden=true;$('bkCanvas').hidden=false;bkStat('');$('bkFab').classList.add('has');document.body.classList.add('bk-has');await bkShow(Math.min(BK.page,BK.doc.numPages));bkProg();bkBg()}
 let bkRender=null;
 async function bkShow(n){if(!BK.doc)return;n=Math.max(1,Math.min(BK.doc.numPages,n|0));BK.page=n;$('bkNum').value=n;bkFPg();try{localStorage.setItem('canto.book.page',n)}catch(e){}
-  const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),w=$('bkPageW').clientWidth||800,vp0=pg.getViewport({scale:1}),sc=Math.min(3,(w*(devicePixelRatio||1))/vp0.width),vp=pg.getViewport({scale:sc});
+  /* la hoja entera cabe en la pantalla: se ajusta al alto y al ancho disponibles, sin scroll */
+  const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),PW=$('bkPageW'),vp0=pg.getViewport({scale:1});
+  const full=document.body.classList.contains('bk-full'),sheetW=document.body.classList.contains('bk-sheet')&&full?Math.min(412,innerWidth*.92):0;
+  const availW=Math.max(200,(full?innerWidth-sheetW:(PW.parentElement.clientWidth||innerWidth))-(full?16:0));
+  const top=full?8:Math.max(0,PW.getBoundingClientRect().top+scrollY),availH=Math.max(200,innerHeight-top-(full?8:14));
+  const css=Math.min(availW/vp0.width,availH/vp0.height),dpr=Math.max(2,devicePixelRatio||1),sc=Math.min(4,css*dpr),vp=pg.getViewport({scale:sc});
+  PW.style.width=Math.floor(vp0.width*css)+'px';PW.style.height=Math.floor(vp0.height*css)+'px';
   cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);if(bkRender)try{bkRender.cancel()}catch(e){}
   bkRender=pg.render({canvasContext:cv.getContext('2d'),viewport:vp});try{await bkRender.promise}catch(e){return}
-  $('bkHot').replaceChildren();bkOnPage([]);bkScan(n)}
+  $('bkHot').replaceChildren();bkOnPage([]);
+  /* copia en alta resolución (invisible) para buscar parlantes y números con precisión, aunque la hoja se vea chica */
+  if(BK.hiN!==n){try{const hs=Math.min(4,1700/vp0.width),hv=pg.getViewport({scale:hs}),hc=BK.hiCv||(BK.hiCv=document.createElement('canvas'));hc.width=Math.round(hv.width);hc.height=Math.round(hv.height);
+    const hx=hc.getContext('2d',{willReadFrequently:true});hx.fillStyle='#fff';hx.fillRect(0,0,hc.width,hc.height);await pg.render({canvasContext:hx,viewport:hv}).promise;BK.hiN=n}catch(e){BK.hiN=0}}
+  if(BK.page!==n)return;bkScan(n)}
+const bkHi=()=>BK.hiCv&&BK.hiN===BK.page?BK.hiCv:$('bkCanvas');
+let bkRsT=0;addEventListener('resize',()=>{clearTimeout(bkRsT);bkRsT=setTimeout(()=>{if(BK.doc&&document.body.classList.contains('v-book'))bkShow(BK.page)},250)});
 $('bkPrev').onclick=()=>bkShow(BK.page-1);$('bkNext').onclick=()=>bkShow(BK.page+1);$('bkNum').onchange=()=>bkShow(+$('bkNum').value);
 addEventListener('keydown',e=>{if(!document.body.classList.contains('v-book')||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')bkShow(BK.page+1);if(e.key==='ArrowLeft')bkShow(BK.page-1)});
 /* lector de ZIP liviano: solo lee el índice y descomprime el audio que tocas */
@@ -1840,7 +1867,7 @@ function bkTitleHits(d){const W=(d.w||[]).map(x=>({t:norm(x[0]),b:[x[1],x[2],x[3
    - El número de página (arriba/abajo de la hoja) nunca se marca.
    - Se marca un número solo si justo a su izquierda hay un dibujito (el parlante) y no una palabra,
      o si el OCR leyó el parlante pegado al número como un símbolo raro (p.ej. «12, )12, <12). */
-function bkDarkLeft(b){const cv=$('bkCanvas');if(!cv||!cv.width)return null;const W=cv.width,H=cv.height,x0=b[0]*W,y0=b[1]*H,h=Math.max(6,(b[3]-b[1])*H);
+function bkDarkLeft(b){const cv=bkHi();if(!cv||!cv.width)return null;const W=cv.width,H=cv.height,x0=b[0]*W,y0=b[1]*H,h=Math.max(6,(b[3]-b[1])*H);
   const rx=Math.max(0,Math.round(x0-1.9*h)),rw=Math.round(x0-.1*h)-rx,ry=Math.max(0,Math.round(y0-.15*h)),rh=Math.min(H-ry,Math.round(1.3*h));if(rw<3||rh<3)return null;
   let px;try{px=cv.getContext('2d').getImageData(rx,ry,rw,rh).data}catch(e){return null}let dark=0;for(let i=0;i<px.length;i+=4)if(px[i]*.3+px[i+1]*.59+px[i+2]*.11<130)dark++;
   return{r:dark/(rw*rh),box:[rx/W,ry/H,(rx+rw)/W,(ry+rh)/H]}}
@@ -1858,25 +1885,86 @@ function bkAudioRefs(d){const out=[];const W=(d.w||[]).map(x=>({t:String(x[0]),b
       const next=W[i+1];
       /* un "número" pegado justo antes de otro número en la misma línea es el parlante mal leído: no es sonido */
       if(!pre&&m[3]&&next&&sameLine(w,next)&&/^\d{1,3}[).,:;]?$/.test(next.t)&&next.b[0]-w.b[2]<.02)return;
-      if(pre){push(n,w.b,i);return}
+      const cv0=bkHi(),CW=cv0&&cv0.width||1,CH=cv0&&cv0.height||1,wp=(w.b[2]-w.b[0])*CW,hp=(w.b[3]-w.b[1])*CH,dg=m[2].length,iconW=(wp-dg*.58*hp)/CW;
+      if(pre){if(push(n,w.b,i))out[out.length-1].ib=[w.b[0],w.b[1],w.b[0]+Math.max(.005,iconW),w.b[3]];return}
       /* el OCR a veces junta el parlante con el número en una sola caja: caja más ancha que sus cifras */
-      {const cv=$('bkCanvas');if(cv&&cv.width){const wp=(w.b[2]-w.b[0])*cv.width,hp=(w.b[3]-w.b[1])*cv.height,dg=m[2].length;if(hp>4&&wp>dg*.62*hp+.7*hp){push(n,w.b,i);return}}}
+      if(cv0&&cv0.width&&hp>4&&wp>dg*.62*hp+.7*hp){if(push(n,w.b,i))out[out.length-1].ib=[w.b[0],w.b[1],w.b[0]+iconW,w.b[3]];return}
       const prev=W[i-1];
       if(prev&&!used.has(i-1)&&KWD.test(norm(prev.t))&&sameLine(prev,w)){push(n,w.b,i);return}
-      if(prev&&!used.has(i-1)&&!LET.test(prev.t)&&prev.t.length<=3&&sameLine(prev,w)&&w.b[0]-prev.b[2]<.03){push(n,[prev.b[0],Math.min(prev.b[1],w.b[1]),w.b[2],Math.max(prev.b[3],w.b[3])],i-1,i);return}
-      const dl=bkDarkLeft(w.b);if(dl&&dl.r>.07&&dl.r<.6&&!overlapAny(dl.box,w))push(n,[dl.box[0],w.b[1],w.b[2],w.b[3]],i)})}
+      if(prev&&!used.has(i-1)&&!LET.test(prev.t)&&prev.t.length<=3&&sameLine(prev,w)&&w.b[0]-prev.b[2]<.03){if(push(n,[prev.b[0],Math.min(prev.b[1],w.b[1]),w.b[2],Math.max(prev.b[3],w.b[3])],i-1,i))out[out.length-1].ib=prev.b;return}
+      const dl=bkDarkLeft(w.b);if(dl&&dl.r>.07&&dl.r<.6&&!overlapAny(dl.box,w)){if(push(n,[dl.box[0],w.b[1],w.b[2],w.b[3]],i))out[out.length-1].ib=dl.box}})}
   else (d.nums||[]).forEach(x=>{if(margin(x.b))return;const dl=bkDarkLeft(x.b);if(x.near||(dl&&dl.r>.07&&dl.r<.6))push(x.n,dl?[dl.box[0],x.b[1],x.b[2],x.b[3]]:x.b)});
   return out}
-function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map(),placed=new Set();
-  const add=(t,b,label,cls)=>{found.set(t.name,t);const key=Math.round(b[0]*50)+':'+Math.round(b[1]*80);if(placed.has(key))return;placed.add(key);
-    const x=el('button',{type:'button',className:'hs'+(cls?' '+cls:''),title:'Audio '+label,'aria-label':'Reproducir audio '+label});x.dataset.n=t.name;const pad=.004;
+/* ===== Parlante aprendido: la app guarda la forma del parlante y lo busca en toda la hoja ===== */
+const TPH=18,mkKey=b=>Math.round(b[0]*100)+':'+Math.round(b[1]*100);
+let BKTPL=null;try{BKTPL=JSON.parse(localStorage.getItem('canto.book.tpl')||'null')}catch(e){}
+function bkGray(cv,x,y,w,h){const px=cv.getContext('2d').getImageData(x,y,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;i<px.length;i+=4,j++)g[j]=1-(px[i]*.3+px[i+1]*.59+px[i+2]*.11)/255;return g}
+function bkLearn(refs){if(BKTPL)return;const cv=bkHi();if(!cv||!cv.width)return;
+  for(const r of refs){if(!r.ib)continue;const W=cv.width,H=cv.height,x0=Math.max(0,Math.floor(r.ib[0]*W)),y0=Math.max(0,Math.floor((r.b[1]-.004)*H)),x1=Math.min(W,Math.ceil(r.ib[2]*W)),y1=Math.min(H,Math.ceil((r.b[3]+.004)*H)),w=x1-x0,h=y1-y0;if(w<4||h<4)continue;
+    const g=bkGray(cv,x0,y0,w,h);let mx=1e9,Mx=-1,my=1e9,My=-1,dk=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(g[y*w+x]>.45){dk++;if(x<mx)mx=x;if(x>Mx)Mx=x;if(y<my)my=y;if(y>My)My=y}
+    if(Mx<0)continue;const tw0=Mx-mx+1,th0=My-my+1,asp=tw0/th0,fill=dk/(tw0*th0);if(asp<.5||asp>2.2||fill<.15||fill>.8||th0<6)continue;
+    const digitH=(r.b[3]-r.b[1])*H,tw=Math.max(6,Math.round(TPH*asp)),d=new Array(tw*TPH);
+    for(let y=0;y<TPH;y++)for(let x=0;x<tw;x++){const sx=mx+Math.min(tw0-1,Math.floor(x*tw0/tw)),sy=my+Math.min(th0-1,Math.floor(y*th0/TPH));d[y*tw+x]=+g[sy*w+sx].toFixed(2)}
+    BKTPL={w:tw,h:TPH,d,ratio:th0/digitH,v:Date.now()};try{localStorage.setItem('canto.book.tpl',JSON.stringify(BKTPL))}catch(e){}return}}
+async function bkIconScan(n,d){
+  const T=BKTPL,cv=bkHi();if(!T||!cv||!cv.width||BK.page!==n)return null;
+  const W=cv.width,H=cv.height,hs=(d.w||[]).filter(x=>/^\d{1,3}$/.test(x[0])).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b);
+  const allH=(d.w||[]).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b),digitH=hs.length?hs[hs.length>>1]:(allH.length?allH[allH.length>>1]*.95:H*.015);
+  const sc=TPH/(T.ratio*digitH);if(!(sc>.05&&sc<4))return null;
+  const sw=Math.round(W*sc),sh=Math.round(H*sc),oc=document.createElement('canvas');oc.width=sw;oc.height=sh;const ox=oc.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,sw,sh);ox.drawImage(cv,0,0,sw,sh);
+  const G=bkGray(oc,0,0,sw,sh),tw=T.w,th=T.h,N=tw*th;let tm=0;for(const v of T.d)tm+=v;tm/=N;let tn=0;const tc=T.d.map(v=>{const c=v-tm;tn+=c*c;return c});tn=Math.sqrt(tn);
+  const I=new Float64Array((sw+1)*(sh+1)),I2=new Float64Array((sw+1)*(sh+1));
+  for(let y=0;y<sh;y++){let r=0,r2=0;for(let x=0;x<sw;x++){const v=G[y*sw+x];r+=v;r2+=v*v;I[(y+1)*(sw+1)+x+1]=I[y*(sw+1)+x+1]+r;I2[(y+1)*(sw+1)+x+1]=I2[y*(sw+1)+x+1]+r2}}
+  const box=(A,x,y)=>A[(y+th)*(sw+1)+x+tw]-A[y*(sw+1)+x+tw]-A[(y+th)*(sw+1)+x]+A[y*(sw+1)+x];
+  const tsum=tm*N,cands=[];const y0=Math.floor(sh*.07),y1=Math.ceil(sh*.93)-th;
+  for(let y=y0;y<y1;y++){if(y%40===0)await new Promise(r=>setTimeout(r,0));if(BK.page!==n)return null;
+    for(let x=0;x<sw-tw;x++){const S=box(I,x,y);if(S<tsum*.6||S>tsum*1.5)continue;const mu=S/N,vr=box(I2,x,y)/N-mu*mu;if(vr<=1e-4)continue;
+      let c=0;for(let j=0;j<th;j++){const row=(y+j)*sw+x,tr=j*tw;for(let k=0;k<tw;k++)c+=(G[row+k]-mu)*tc[tr+k]}
+      const ncc=c/(Math.sqrt(vr*N)*tn);if(ncc>.72)cands.push({x,y,s:ncc})}}
+  cands.sort((a,b)=>b.s-a.s);const keep=[];for(const c of cands)if(!keep.some(k=>Math.abs(k.x-c.x)<tw&&Math.abs(k.y-c.y)<th))keep.push(c);
+  const hits=[],w=await bkOcrWorker();
+  for(const k of keep.slice(0,40)){if(BK.page!==n)return null;
+    const ib=[k.x/sw,k.y/sh,(k.x+tw)/sw,(k.y+th)/sh],dh=digitH/H,L=Math.round(ib[2]*W),Tt=Math.round((ib[1]+(ib[3]-ib[1])/2)*H-digitH*.9),R={left:L,top:Math.max(0,Tt),width:Math.round(Math.min(W-L,digitH*2.6)),height:Math.round(Math.min(H-Tt,digitH*1.8))};
+    if(R.width<4||R.height<4)continue;let txt='';
+    await (bkLock=bkLock.then(async()=>{try{await w.setParameters({tessedit_char_whitelist:'0123456789',tessedit_pageseg_mode:'7'});const r=await w.recognize(cv,{rectangle:R});txt=(r.data.text||'').trim()}catch(e){}
+      try{await w.setParameters({tessedit_char_whitelist:'',tessedit_pageseg_mode:'3'})}catch(e){}}).catch(()=>{}));
+    const m=txt.replace(/\s+/g,'').match(/^(\d{1,3})/);if(!m)continue;
+    hits.push({n:+m[1],b:[ib[0],Math.min(ib[1],R.top/H),(R.left+Math.min(R.width,digitH*.62*m[1].length+4))/W,Math.max(ib[3],(R.top+R.height*.8)/H)]})}
+  d.tm={v:T.v,hits};try{await bkIdxSet(n,d)}catch(e){}return d}
+/* marcas a mano: {pagina:{add:[{n,b}],del:[clave]}} */
+let BKMAN={};try{BKMAN=JSON.parse(localStorage.getItem('canto.book.man')||'{}')}catch(e){}
+const manSave=()=>{try{localStorage.setItem('canto.book.man',JSON.stringify(BKMAN))}catch(e){}};
+const manOf=n=>BKMAN[n]||(BKMAN[n]={add:[],del:[]});
+function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map(),placed=[];const n=BK.page;BK.curD=d;const man=BKMAN[n]||{add:[],del:[]};
+  const add=(t,b,label,cls,src)=>{if(placed.some(p=>p[2]>b[0]&&p[0]<b[2]&&p[3]>b[1]&&p[1]<b[3]))return;placed.push(b);found.set(t.name,t);
+    const x=el('button',{type:'button',className:'hs'+(cls?' '+cls:''),title:'Audio '+label,'aria-label':'Reproducir audio '+label});x.dataset.n=t.name;x.dataset.k=mkKey(b);x.dataset.src=src||'auto';const pad=.004;
     x.style.left=((b[0]-pad)*100)+'%';x.style.top=((b[1]-pad)*100)+'%';x.style.width=(Math.max(.02,b[2]-b[0]+2*pad)*100)+'%';x.style.height=(Math.max(.012,b[3]-b[1]+2*pad)*100)+'%';
-    const ic=el('i',{textContent:'▶'});x.append(ic);x.onclick=e=>{e.stopPropagation();bkPlay(t)};hot.append(x);bkHsSync()};
-  bkAudioRefs(d).forEach(r=>{const tr=BK.tracks.filter(t=>t.num===r.n);if(tr.length)add(tr[0],r.b,r.n)});
+    const ic=el('i',{textContent:'▶'});x.append(ic);
+    let lp=0,lpd=false;x.addEventListener('pointerdown',()=>{lpd=false;lp=setTimeout(()=>{lpd=true;bkAskRemove(x,b,src)},650)});['pointerup','pointerleave','pointercancel'].forEach(ev=>x.addEventListener(ev,()=>clearTimeout(lp)));
+    x.onclick=e=>{e.stopPropagation();if(lpd){lpd=false;return}if(BK.manual){toast('Ese ya tiene sonido. Mantenlo presionado para quitarlo.');return}bkPlay(t)};hot.append(x);bkHsSync()};
+  const trOf=num=>BK.tracks.find(t=>t.num===num);
+  (man.add||[]).forEach(r=>{const t=trOf(r.n);if(t)add(t,r.b,r.n,'',"man")});
+  const refs=bkAudioRefs(d);bkLearn(refs);
+  const auto=refs.concat(d.tm&&BKTPL&&d.tm.v===BKTPL.v?d.tm.hits:[]);
+  auto.forEach(r=>{if((man.del||[]).includes(mkKey(r.b)))return;const t=trOf(r.n);if(t)add(t,r.b,r.n)});
   bkOnPage([...found.values()]);
-  if(!BK.tracks.length&&nums.some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
+  if(!BK.tracks.length&&refs.length)bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶');
+  if(BKTPL&&BK.tracks.length&&!(d.tm&&d.tm.v===BKTPL.v)&&!BK.scanning){BK.scanning=true;bkIconScan(n,d).then(d2=>{BK.scanning=false;if(d2&&BK.page===n)bkHot(d2)}).catch(()=>{BK.scanning=false})}}
+function bkAskRemove(x,b,src){const n=BK.page,m=manOf(n);const pop=el('div',{className:'hsAsk'});pop.style.left=x.style.left;pop.style.top='calc('+x.style.top+' + '+x.style.height+' + 6px)';
+  pop.append(el('button',{type:'button',textContent:'🗑 Quitar esta marca',onclick:e=>{e.stopPropagation();const k=mkKey(b);if(src==='man')m.add=m.add.filter(r=>mkKey(r.b)!==k);else if(!m.del.includes(k))m.del.push(k);manSave();pop.remove();if(BK.curD)bkHot(BK.curD);toast('Marca quitada ✓')}}),
+    el('button',{type:'button',textContent:'Cancelar',onclick:e=>{e.stopPropagation();pop.remove()}}));$('bkHot').append(pop)}
+/* modo "marcar a mano": tocas el parlante en la hoja y eliges el número */
+function bkManualOn(on){BK.manual=on;document.body.classList.toggle('bk-man',on);$('bkManBar').hidden=!on;if(on){try{if(!$('bkSheet').hidden)back()}catch(e){}}}
+$('bkPageW').addEventListener('click',e=>{if(!BK.manual||e.target.closest('.hs,.hsAsk,.hsPick'))return;const r=$('bkPageW').getBoundingClientRect(),cvr=$('bkCanvas').getBoundingClientRect();
+  const fx=(e.clientX-cvr.left)/cvr.width,fy=(e.clientY-cvr.top)/cvr.height;if(fx<0||fx>1||fy<0||fy>1)return;
+  document.querySelectorAll('.hsPick').forEach(x=>x.remove());const pk=el('div',{className:'hsPick'});pk.style.left=(fx*100)+'%';pk.style.top=(fy*100)+'%';
+  const inp=el('input',{type:'number',inputMode:'numeric',placeholder:'N° del audio',min:1});const ok=el('button',{type:'button',textContent:'✓ Guardar'});const no=el('button',{type:'button',textContent:'✕'});
+  const save=()=>{const num=+inp.value;const t=BK.tracks.find(x=>x.num===num);if(!t){toast('No hay un audio '+(inp.value||'')+' en el ZIP');return}
+    manOf(BK.page).add.push({n:num,b:[fx-.012,fy-.012,fx+.045,fy+.012]});manSave();pk.remove();if(BK.curD)bkHot(BK.curD);toast('Guardado: audio '+num+' ✓');bkManualOn(false)};
+  ok.onclick=ev=>{ev.stopPropagation();save()};no.onclick=ev=>{ev.stopPropagation();pk.remove()};inp.onkeydown=ev=>{if(ev.key==='Enter')save()};pk.onclick=ev=>ev.stopPropagation();
+  pk.append(inp,ok,no);$('bkHot').append(pk);setTimeout(()=>inp.focus(),50)});
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 39)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 41)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -1910,9 +1998,19 @@ function bkShRender(){const B=$('bkShBody'),q=norm($('bkShQ').value||'');B.repla
   bkCats().forEach(([c,list],i)=>{const det=el('details');const sm=el('summary');const dot=el('span',{className:'dot'});dot.style.background=SH_COL[i%SH_COL.length];
     sm.append(dot,el('span',{className:'c',textContent:c}),el('span',{className:'n',textContent:list.length}));det.append(sm);
     det.addEventListener('toggle',()=>{if(det.open&&det.children.length<2){const L=el('div',{className:'shList'});list.forEach(t=>L.append(shBtn(t)));det.append(L)}},{once:false});B.append(det)})}
-function bkShOpen(){$('bkSheet').hidden=false;document.body.classList.add('bk-sheet');$('bkShQ').value='';bkShRender();openLayer(()=>{$('bkSheet').hidden=true;document.body.classList.remove('bk-sheet')})}
-$('bkFab').onclick=()=>{if($('bkSheet').hidden)bkShOpen();else back()};
+const bkRefit=()=>{if(BK.doc&&document.body.classList.contains('bk-full'))bkShow(BK.page)};
+function bkShOpen(){$('bkSheet').hidden=false;document.body.classList.add('bk-sheet');$('bkShQ').value='';bkShRender();bkRefit();openLayer(()=>{$('bkSheet').hidden=true;document.body.classList.remove('bk-sheet');bkRefit()})}
+/* la burbuja se puede arrastrar y queda donde la dejes */
+(function(){const F=$('bkFab');let st=null,moved=false;
+  const place=(x,y)=>{const w=F.offsetWidth||74,h=F.offsetHeight||74;x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(6,Math.min(innerHeight-h-6,y));F.style.left=x+'px';F.style.top=y+'px';F.style.right='auto';F.style.bottom='auto';return[x,y]};
+  try{const q=JSON.parse(localStorage.getItem('canto.book.fab')||'null');if(q)requestAnimationFrame(()=>place(q[0]*innerWidth,q[1]*innerHeight))}catch(e){}
+  addEventListener('resize',()=>{try{const q=JSON.parse(localStorage.getItem('canto.book.fab')||'null');if(q)place(q[0]*innerWidth,q[1]*innerHeight)}catch(e){}});
+  F.addEventListener('pointerdown',e=>{const r=F.getBoundingClientRect();st={x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top};moved=false;try{F.setPointerCapture(e.pointerId)}catch(_){}});
+  F.addEventListener('pointermove',e=>{if(!st)return;if(!moved&&Math.hypot(e.clientX-st.x,e.clientY-st.y)<8)return;moved=true;F.classList.add('drag');place(e.clientX-st.ox,e.clientY-st.oy)});
+  F.addEventListener('pointerup',e=>{if(!st)return;st=null;F.classList.remove('drag');if(moved){const r=F.getBoundingClientRect();try{localStorage.setItem('canto.book.fab',JSON.stringify([r.left/innerWidth,r.top/innerHeight]))}catch(_){}}});
+  F.addEventListener('click',e=>{if(moved){moved=false;e.preventDefault();return}if($('bkSheet').hidden)bkShOpen();else back()})})();
 $('bkShX').onclick=()=>back();
+$('bkShMan').onclick=()=>bkManualOn(true);$('bkManX').onclick=()=>{bkManualOn(false);document.querySelectorAll('.hsPick').forEach(x=>x.remove())};
 $('bkShQ').oninput=bkShRender;
 $('bkShPP').onclick=()=>$('bkPP').click();
 BK.aud.addEventListener('play',()=>{$('bkFab').classList.add('play');$('bkShPP').textContent='❚❚'});
@@ -2070,7 +2168,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=39;
+const APP_V=41;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

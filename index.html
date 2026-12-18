@@ -118,7 +118,8 @@ body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBoo
 #bkPageW{position:relative;background:#fff;border-radius:12px;overflow:hidden;min-height:200px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #bkCanvas{display:block;width:100%;height:auto}
 #bkHot{position:absolute;inset:0;pointer-events:none}
-#bkHot button{position:absolute;pointer-events:auto;min-height:0;padding:2px 8px;border-radius:999px;background:#ff5a4e;color:#fff;border:0;font:800 13px/1.4 system-ui,sans-serif;box-shadow:0 0 0 3px rgba(255,90,78,.3);transform:translate(-4px,-4px);animation:hop .5s ease-in-out 3 alternate}
+#bkHot button.maybe{background:#14232a;box-shadow:0 0 0 2px #ff5a4e}
+#bkHot button{position:absolute;pointer-events:auto;min-height:0;padding:2px 8px;border-radius:999px;background:#ff5a4e;color:#fff;border:0;font:800 13px/1.4 system-ui,sans-serif;box-shadow:0 0 0 3px rgba(255,90,78,.3);translate:calc(-100% - 6px) 0;white-space:nowrap;animation:hop .5s ease-in-out 3 alternate}
 #bkEmpty{color:#14232a;padding:30px;text-align:center}
 .bkside{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
 .bkside h4{margin:0;font-size:14px;opacity:.85;color:#fff}
@@ -158,9 +159,14 @@ body.v-book #bkFab.has{display:flex}
 @keyframes fabBob{50%{translate:0 -7px}}
 @keyframes fabGlow{50%{box-shadow:0 12px 28px rgba(194,24,91,.45),0 0 0 12px rgba(255,90,78,.18),inset 0 -6px 14px rgba(0,0,0,.18),inset 0 6px 12px rgba(255,255,255,.35)}}
 @keyframes eqB{from{height:6px}to{height:26px}}
-#bkSheet{position:fixed;right:18px;bottom:110px;z-index:62;width:min(430px,94vw);max-height:min(72vh,640px);display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:24px;color:#fff;
-  background:linear-gradient(160deg,rgba(28,58,70,.92),rgba(12,32,40,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);
-  transform-origin:calc(100% - 37px) calc(100% + 60px);animation:shPop .32s cubic-bezier(.2,1.3,.4,1)}
+#bkSheet{position:fixed;top:12px;right:12px;bottom:12px;z-index:62;width:min(400px,92vw);display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px;color:#fff;box-sizing:border-box;
+  background:linear-gradient(160deg,rgba(28,58,70,.97),rgba(12,32,40,.98));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:-10px 0 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+  animation:shIn .3s cubic-bezier(.2,1.1,.4,1)}
+@keyframes shIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+#bkSheet *{box-sizing:border-box}
+body.bk-sheet #bkFab{right:calc(min(400px,92vw) + 26px);bottom:24px}
+body.bk-sheet.bk-full #bkPageW{margin-right:min(412px,92vw)}
+body.bk-sheet.bk-full #bkFullNav{left:calc((100vw - min(412px,92vw))/2)}
 #bkSheet[hidden]{display:none}
 @keyframes shPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 .shHead{display:flex;align-items:center;gap:8px}.shHead b{flex:1;font-size:18px}
@@ -169,23 +175,25 @@ body.v-book #bkFab.has{display:flex}
 #bkShNow{display:flex;align-items:center;gap:10px;background:rgba(255,90,78,.2);border-radius:16px;padding:8px 10px}
 #bkShNow[hidden]{display:none}
 #bkShNow button{width:44px;height:44px;min-height:0;border-radius:50%;border:0;background:#ff5a4e;color:#fff;font-size:18px;flex:none}
-#bkShNow .t{flex:1;min-width:0}#bkShNow .t div{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkShNow .t{flex:1;min-width:0;overflow:hidden}#bkShNow .t div{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bkShNow .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}#bkShNow .bar i{display:block;height:100%;width:0;background:#ffd23f}
-#bkShBody{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+#bkShBody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding-right:2px}
 #bkShBody h5{margin:4px 2px 0;font-size:13px;opacity:.75;text-transform:uppercase;letter-spacing:.04em}
 .shPage{display:flex;flex-wrap:wrap;gap:6px}
-.shPage button{min-height:36px;border-radius:999px;border:0;background:#ff5a4e;color:#fff;font-weight:700;padding:0 12px}
+.shPage button{white-space:nowrap;min-height:36px;border-radius:999px;border:0;background:#ff5a4e;color:#fff;font-weight:700;padding:0 12px}
 #bkShBody details{background:rgba(255,255,255,.07);border-radius:16px;overflow:hidden}
-#bkShBody summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800}
+#bkShBody summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#bkShBody summary .c{flex:1;min-width:0}
 #bkShBody summary::-webkit-details-marker{display:none}
 #bkShBody summary .dot{width:12px;height:12px;min-height:0;max-height:12px;align-self:center;border-radius:50%;flex:none;padding:0}
-#bkShBody summary .n{margin-left:auto;font-size:12px;opacity:.7;font-weight:700}
+#bkShBody summary .n{flex:none;font-size:12px;opacity:.7;font-weight:700}
 #bkShBody summary::after{content:'›';font-size:20px;transition:transform .2s}#bkShBody details[open] summary::after{transform:rotate(90deg)}
 .shList{display:flex;flex-direction:column;gap:3px;padding:0 8px 10px}
-.shList button,.shRes button{display:flex;gap:8px;align-items:center;text-align:left;min-height:38px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:14px;padding:4px 8px}
+.shList button,.shRes button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;min-height:40px;height:auto;border:0;border-radius:12px;background:transparent;color:#fff;font-size:14px;line-height:1.3;padding:6px 8px;white-space:normal;overflow-wrap:anywhere}
+.shList button span,.shRes button span{flex:1;min-width:0}
 .shList button:hover,.shRes button:hover{background:rgba(255,255,255,.08)}
 .shList button.on,.shRes button.on{background:rgba(255,210,63,.22)}
-.shList button b,.shRes button b{min-width:34px;height:26px;border-radius:13px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.shList button b,.shRes button b{flex:none;min-width:34px;height:26px;border-radius:13px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 .shRes{display:flex;flex-direction:column;gap:3px}
 /* aviso de versión nueva */
 #updBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:10px;align-items:center;background:#ffd23f;color:#14232a;padding:8px 8px 8px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:700;animation:shPop .4s}
@@ -414,7 +422,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v32</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v33</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -580,7 +588,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 32 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 33 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1757,10 +1765,10 @@ function ocrPack(words){const nums=[];
   words.forEach((w,i)=>{const m=String(w.t).match(/^[(#]?(\d{1,3})[).,:;]?$/);if(!m)return;
     const near=words.slice(Math.max(0,i-3),i).some(x=>KW.test(norm(String(x.t))))||/[♪♫🎵]/.test(String((words[i-1]||{}).t||''));
     nums.push({n:+m[1],b:w.b.map(v=>Math.round(v*1000)/1000),near})});
-  return{v:2,nums,text:words.map(w=>w.t).join(' ')}}
+  return{v:3,nums,text:words.map(w=>w.t).join(' '),w:words.map(w=>[String(w.t),...w.b.map(v=>Math.round(v*1000)/1000)])}}
 let bkLock=Promise.resolve();
-function bkOcrPage(n){const job=bkLock.then(async()=>{
-    let d=null;try{d=await bkIdx(n)}catch(e){}if(d){BK.done.add(n);return d}
+function bkOcrPage(n,force){const job=bkLock.then(async()=>{
+    let d=null;try{d=await bkIdx(n)}catch(e){}if(d&&!(force&&d.v<3)){BK.done.add(n);return d}
     try{const old=JSON.parse(localStorage.getItem(OCRK+n)||'null');if(old){d=ocrPack(old);await bkIdxSet(n,d);localStorage.removeItem(OCRK+n);BK.done.add(n);return d}}catch(e){}
     const pg=await BK.doc.getPage(n),vp0=pg.getViewport({scale:1}),sc=Math.min(3,1700/vp0.width),vp=pg.getViewport({scale:sc});
     const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
@@ -1775,7 +1783,8 @@ async function bkScan(n){
   if(!d){BK.ocrBusy=true;bkOnPage([]);bkStat('🔎 Leyendo esta página para encontrar audios…');
     try{d=await bkOcrPage(n)}catch(e){BK.ocrBusy=false;bkStat('⚠ No pude leer la página: '+e.message);return}
     BK.ocrBusy=false;bkStat('');bkProg()}
-  if(n===BK.page)bkHot(d)}
+  if(n===BK.page)bkHot(d);
+  if(d.v<3&&n===BK.page){try{const d2=await bkOcrPage(n,true);if(n===BK.page)bkHot(d2)}catch(e){}}}
 function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}$('bkRep').hidden=false;const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
   P.replaceChildren(document.createTextNode(k>=N?'✓ Libro preparado: leí sus '+N+' páginas.':'⚙ Preparando el libro: '+k+' de '+N+' páginas. Puedes usarlo igual; deja la app abierta.'));
   if(k<N){const i=el('i');const b=el('b');b.style.width=(100*k/N)+'%';i.append(b);P.append(i)}}
@@ -1786,13 +1795,25 @@ async function bkBg(){if(BK.bg||!BK.doc)return;BK.bg=true;
       await new Promise(r=>setTimeout(r,document.hidden?1500:120))}}
   catch(e){bkStat('⚠ Preparación en pausa: '+e.message)}
   BK.bg=false;bkProg()}
-function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map();
-  (d.nums||[]).forEach(x=>{if(!x.near)return;const tr=BK.tracks.filter(t=>t.num===x.n);if(!tr.length)return;
-    tr.forEach(t=>found.set(t.name,t));const b=el('button',{type:'button',textContent:'▶ '+x.n});b.style.left=(x.b[0]*100)+'%';b.style.top=(x.b[1]*100)+'%';b.onclick=()=>bkPlay(tr[0]);hot.append(b)});
+const STOP=new Set(['de','la','el','los','las','del','con','sin','en','y','a','un','una','al','por','para','the','of','and','with','in','on','to','mp3','wav']);
+function trTok(t){if(!t._tok)t._tok=norm(t.title.replace(/^\d+[\s.\-]*/,'')).split(/\s+/).filter(x=>x.length>=3&&!STOP.has(x)&&!/^\d+$/.test(x));return t._tok}
+function bkTitleHits(d){const W=(d.w||[]).map(x=>({t:norm(x[0]),b:[x[1],x[2],x[3],x[4]]}));const hits=[];if(!W.length)return hits;
+  const pos=new Map();W.forEach((w,i)=>{if(!w.t)return;w.t.split(/\s+/).forEach(k=>{if(k.length>=3){if(!pos.has(k))pos.set(k,[]);pos.get(k).push(i)}})});
+  const near=(a,b)=>a===b||(a.length>=5&&b.length>=5&&a.slice(0,5)===b.slice(0,5));
+  BK.tracks.forEach(t=>{const tk=trTok(t);if(tk.length<2)return;const starts=pos.get(tk[0])||[];
+    for(const i of starts){let j=i,ok=1;for(let k=1;k<tk.length&&ok;k++){let f=-1;for(let q=j+1;q<=Math.min(W.length-1,j+3);q++)if(W[q].t&&W[q].t.split(/\s+/).some(x=>near(x,tk[k]))){f=q;break}if(f<0)ok=0;else j=f}
+      if(ok){hits.push({t,b:W[i].b});break}}});return hits}
+function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map(),placed=new Set();
+  const add=(t,b,label,cls)=>{found.set(t.name,t);const key=Math.round(b[0]*50)+':'+Math.round(b[1]*80);if(placed.has(key))return;placed.add(key);
+    const x=el('button',{type:'button',textContent:'▶ '+label});if(cls)x.className=cls;x.style.left=(b[0]*100)+'%';x.style.top=(b[1]*100)+'%';x.onclick=()=>bkPlay(t);hot.append(x)};
+  const nums=d.nums||[],pageKw=/\b(audio|audios|ejemplo|ejemplos|pista|pistas|track|cd|sonido|sonidos|escucha|escuchar|ejercicio)\b/i.test(norm(d.text||''));
+  nums.forEach(x=>{const tr=BK.tracks.filter(t=>t.num===x.n);if(!tr.length)return;
+    if(x.near)add(tr[0],x.b,x.n);else if(pageKw&&x.b[1]>.06&&x.b[1]<.93)add(tr[0],x.b,x.n,'maybe')});
+  bkTitleHits(d).forEach(h=>add(h.t,h.b,h.t.num!=null?h.t.num:'♪'));
   bkOnPage([...found.values()]);
-  if(!BK.tracks.length&&(d.nums||[]).some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
+  if(!BK.tracks.length&&nums.some(x=>x.near))bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶')}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 32)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 33)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -1817,16 +1838,16 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 const SH_COL=['#ff5a4e','#1db97a','#ffd23f','#5ab0ff','#c77dff','#ff9f43','#2ed3c6','#ff6fb5'];
 function bkCats(){const ts=BK.tracks;if(!ts.length)return[];const first=ts[0].name.split('/')[0],common=ts.every(t=>t.name.includes('/')&&t.name.split('/')[0]===first);
   const m=new Map();ts.forEach(t=>{const parts=t.name.split('/').slice(common?1:0,-1);const c=(parts.join(' › ')||'General').replace(/_/g,' ');if(!m.has(c))m.set(c,[]);m.get(c).push(t)});return[...m.entries()]}
-function shBtn(t){const b=el('button',{type:'button'});b.dataset.n=t.name;b.append(el('b',{textContent:t.num!=null?t.num:'♪'}),document.createTextNode(t.title.replace(/^\d+[\s.\-]*/,'')||t.title));b.onclick=()=>bkPlay(t);if(BK.curT===t.name)b.classList.add('on');return b}
+function shBtn(t){const b=el('button',{type:'button'});b.dataset.n=t.name;b.append(el('b',{textContent:t.num!=null?t.num:'♪'}),el('span',{textContent:t.title.replace(/^\d+[\s.\-]*/,'')||t.title}));b.onclick=()=>bkPlay(t);if(BK.curT===t.name)b.classList.add('on');return b}
 function bkShRender(){const B=$('bkShBody'),q=norm($('bkShQ').value||'');B.replaceChildren();
   if(q){const r=BK.tracks.filter(t=>norm(t.name).includes(q)||String(t.num)===q).slice(0,150);const d=el('div',{className:'shRes'});r.forEach(t=>d.append(shBtn(t)));
     B.append(el('h5',{textContent:r.length+' resultado'+(r.length===1?'':'s')}),d);return}
   const onp=BK.onPage||[];if(onp.length){B.append(el('h5',{textContent:'En esta página'}));const d=el('div',{className:'shPage'});onp.forEach(t=>{const b=el('button',{type:'button',textContent:'▶ '+(t.num!=null?t.num:t.title)});b.onclick=()=>bkPlay(t);d.append(b)});B.append(d)}
   B.append(el('h5',{textContent:'Por carpetas'}));
   bkCats().forEach(([c,list],i)=>{const det=el('details');const sm=el('summary');const dot=el('span',{className:'dot'});dot.style.background=SH_COL[i%SH_COL.length];
-    sm.append(dot,document.createTextNode(c),el('span',{className:'n',textContent:list.length}));det.append(sm);
+    sm.append(dot,el('span',{className:'c',textContent:c}),el('span',{className:'n',textContent:list.length}));det.append(sm);
     det.addEventListener('toggle',()=>{if(det.open&&det.children.length<2){const L=el('div',{className:'shList'});list.forEach(t=>L.append(shBtn(t)));det.append(L)}},{once:false});B.append(det)})}
-function bkShOpen(){$('bkSheet').hidden=false;$('bkShQ').value='';bkShRender();openLayer(()=>{$('bkSheet').hidden=true})}
+function bkShOpen(){$('bkSheet').hidden=false;document.body.classList.add('bk-sheet');$('bkShQ').value='';bkShRender();openLayer(()=>{$('bkSheet').hidden=true;document.body.classList.remove('bk-sheet')})}
 $('bkFab').onclick=()=>{if($('bkSheet').hidden)bkShOpen();else back()};
 $('bkShX').onclick=()=>back();
 $('bkShQ').oninput=bkShRender;
@@ -1974,7 +1995,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=32;
+const APP_V=33;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

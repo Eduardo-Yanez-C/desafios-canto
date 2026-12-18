@@ -432,7 +432,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 20 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 21 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1003,7 +1003,7 @@ $('aFile').onchange=async e=>{
   if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(f);aud.src=objUrl;$('pName').dataset.n=f.name;srcSel='mp3';updUI();
 };
 /* una sola barra para tu mp3 o YouTube */
-let yt=null,ytReady=false,ytCur=null,srcSel='yt',uiT=0;
+let yt=null,ytReady=false,ytCur=null,srcSel='sp',uiT=0;
 var spA={};function spOn(){return !!(spA&&(spA.ref||spA.tok))}
 function avail(){const s=songs[cur],a=[];if(s&&s.sp&&spOn())a.push('sp');if(objUrl)a.push('mp3');if(s&&s.yt)a.push('yt');return a}
 function srcNow(){const a=avail();return a.includes(srcSel)?srcSel:(a[0]||null)}
@@ -1085,7 +1085,7 @@ function hear(text){
     let sc=0;for(let j=0;j<tok.length&&k-j>=0;j++){if(flat[k-j].w===tok[tok.length-1-j])sc++;else if(j===0)break}
     if(sc>bs||(sc===bs&&sc>0&&best<0)){bs=sc;best=k}
   }
-  if(best>=0&&(bs>=2||(bs===1&&tok[tok.length-1].length>=5&&best-vpos<12))){vpos=best+1;voiceMark(flat[best].l,flat[best].i)}
+  if(best>=0&&(bs>=2||(bs===1&&tok[tok.length-1].length>=3&&best-vpos<10))){vpos=best+1;voiceMark(flat[best].l,flat[best].i)}
 }
 /* ---------- cursor animado (bolita) ---------- */
 let curL=-1,curW=-1;
@@ -1197,7 +1197,7 @@ $('bSync').onclick=startSync;
 addEventListener('keydown',e=>{if(syncing&&(e.key===' '||e.key==='Enter')){e.preventDefault();$('syncTap').click()}});
 
 function setVoice(on){
-  if(on&&!SR){toast('Tu navegador no permite escuchar la voz. Usa Chrome, o “Avanzar solo”.');return}
+  if(on&&!SR){toast('Este navegador no reconoce la voz. Abre la app en Google Chrome.');$('heard').textContent='⚠ Para que la bolita verde te siga, usa Google Chrome.';return}
   voiceOn=on;$('bVoice').classList.toggle('on',on);$('bVoice').textContent=on?'🗣 Escuchando… (detener)':'🗣 Solo seguir mi voz';setTimeout(singUI);
   if(on){if(autoOn)setAuto(false);buildFlat();vHeardAt=performance.now();
     const y=innerHeight*.45;const rows=[...$('lines').children];let l0=0;rows.forEach((r,i)=>{if(r.getBoundingClientRect().top<=y)l0=i});if(karaRun&&curL>=0)l0=curL;vpos=Math.max(0,flat.findIndex(f=>f.l>=l0));
@@ -1206,7 +1206,9 @@ function setVoice(on){
     rec.onstart=()=>{if(!$('heard').dataset.t)$('heard').textContent='🎤 Te escucho… canta la letra'};
     rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){micHelp();setVoice(false)}
       else if(e.error==='audio-capture'&&tOn){setTune(false);toast('Tu equipo no deja usar el afinador y seguir tu voz a la vez: dejé seguir tu voz');try{rec.start()}catch(x){}}
-      else if(e.error==='network'){$('heard').textContent='Seguir mi voz necesita internet'}};
+      else if(e.error==='network'){$('heard').textContent='⚠ Este navegador no logra reconocer tu voz (error de red). Abre la app en Google Chrome.'}
+      else if(e.error==='no-speech'){$('heard').textContent='🎤 No te escucho… canta más cerca del micrófono'}
+      else if(e.error!=='aborted'){$('heard').textContent='⚠ Reconocimiento de voz: '+e.error}};
     rec.onend=()=>{if(voiceOn)try{rec.start()}catch(e){}};
     {const f=flat[vpos]||flat[0];if(f)voiceMark(f.l,f.i)}
     try{rec.start()}catch(e){setVoice(false)}
@@ -1504,12 +1506,12 @@ function tLoop(){
   drawTrace();tRaf=requestAnimationFrame(tLoop);
 }
 function drawTrace(){
-  const cv=$('trace'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const k=devicePixelRatio||1;if(cv.width!==w*k){cv.width=w*k;cv.height=h*k}
-  const x=cv.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);
+  const cv=$('trace'),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const k=Math.max(2,devicePixelRatio||1),W=Math.round(w*k),H=Math.round(h*k);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const x=cv.getContext('2d');x.setTransform(W/w,0,0,H/h,0,0);x.clearRect(0,0,w,h);
   const vals=hist2.flatMap(r=>[r[1],r[2]]).filter(v=>v!=null);const mid=vals.length?vals.reduce((a,b)=>a+b)/vals.length:60,lo=Math.round(mid)-6,hi=lo+12;
-  const Y=m=>h-(m-lo)/(hi-lo)*h;x.font='10px sans-serif';
+  const Y=m=>h-(m-lo)/(hi-lo)*h;x.font='600 11px system-ui,Segoe UI,sans-serif';
   for(let m=lo;m<=hi;m++){const nat=![1,3,6,8,10].includes(((m%12)+12)%12);x.strokeStyle=nat?'rgba(255,255,255,.12)':'rgba(255,255,255,.04)';x.beginPath();x.moveTo(30,Y(m));x.lineTo(w,Y(m));x.stroke();if([0,4,7].includes(((m%12)+12)%12)&&m<hi){x.fillStyle='rgba(255,255,255,.45)';x.fillText(nm(m),2,Y(m)+3)}}
-  if(!hist2.length){x.fillStyle='rgba(255,255,255,.6)';x.font='13px sans-serif';x.fillText('Enciende el afinador y canta: aquí verás tu nota (rosado) y la de la canción (verde)',36,h/2+4);return}
+  if(!hist2.length){x.fillStyle='rgba(255,255,255,.6)';x.font='600 14px system-ui,Segoe UI,sans-serif';x.fillText('Toca 🎤 Cantar conmigo: aquí verás tu nota (rosado) y la de la canción (verde)',36,h/2+5);return}
   const now=performance.now(),X=t=>30+(w-30)*(1-(now-t)/6000);
   [[2,'#5de0a0'],[1,'#ff5a4e']].forEach(([i,c])=>{x.strokeStyle=c;x.lineWidth=3;x.beginPath();let pen=false;for(const r of hist2){if(r[i]==null){pen=false;continue}const px=X(r[0]),py=Y(r[i]);pen?x.lineTo(px,py):x.moveTo(px,py);pen=true}x.stroke()});
 }

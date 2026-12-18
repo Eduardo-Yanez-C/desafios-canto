@@ -236,8 +236,10 @@ body.docked #counter{bottom:236px}
 body:not(.hasSp) .spOnly{display:none!important}
 .fbtn.sp{background:#1db954;color:#fff;border:0;cursor:pointer}
 #spRes{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-#spRes button,#spSel{display:flex;gap:10px;align-items:center;background:#fff;color:#14232a;border-radius:12px;padding:6px 10px;text-align:left;justify-content:flex-start;white-space:normal}
-#spRes img,#spSel img{width:44px;height:44px;border-radius:6px;flex:none}
+#spRes button,#spRes2 button,#spSel{display:flex;gap:10px;align-items:center;background:#fff;color:#14232a;border-radius:12px;padding:6px 10px;text-align:left;justify-content:flex-start;white-space:normal}
+#spRes img,#spRes2 img,#spSel img{width:44px;height:44px;border-radius:6px;flex:none}
+#bSpPick{background:#1db954;color:#fff;border:0;font-weight:800;min-height:44px;animation:spGlow 1.6s ease-in-out 3}
+@keyframes spGlow{50%{box-shadow:0 0 0 8px rgba(29,185,84,.25)}}
 #spSel{margin-top:12px;border:3px solid #1db954}
 #spSel b{display:block}
 #pName{font-size:14px;color:#ffd23f;max-width:none;white-space:normal}
@@ -356,7 +358,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 14 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 15 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -364,6 +366,7 @@ body:not(.hasSp) .spOnly{display:none!important}
     <div id="ytWrap" hidden><div id="ytMini"></div></div>
     <div class="seg" id="aSrc" hidden><button data-s="sp">Spotify</button><button data-s="yt">YouTube</button><button data-s="mp3">Mi mp3</button></div>
     <label class="file" title="Cargar el audio de la canción">♪ Audio<input type="file" id="aFile" accept="audio/*" hidden></label>
+    <button id="bSpPick" class="spOnly" hidden type="button">🎧 Escuchar con Spotify</button>
     <button id="aPlay" class="ic" disabled aria-label="Reproducir">▶</button>
     <input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Posición" disabled>
     <span class="tm" id="aTime">0:00 / 0:00</span>
@@ -396,6 +399,11 @@ body:not(.hasSp) .spOnly{display:none!important}
   <p style="font-size:13px;color:#5d6f76">Redirect URI que debes registrar: <b id="spRedir"></b></p>
   <button id="spGo" style="background:#1db954">Conectar con Spotify</button>
   <button id="spOff" class="ghost">Desconectar</button>
+</div></div>
+<div class="pop" id="pSpPick"><div style="max-width:560px">
+  <div class="phead"><h3>🎧 Elegir la canción en Spotify</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div class="frow"><input id="spQ" placeholder="Nombre y artista" autocomplete="off" style="flex:1;font-size:16px;padding:10px;border-radius:10px;border:1px solid #ccd"><button id="spQGo" class="fbtn sp" type="button">Buscar</button></div>
+  <div id="spRes2" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
 </div></div>
 <div class="pop" id="pPiano"><div style="max-width:900px">
   <div class="phead"><h3>Tonos de referencia</h3><button class="xbig" data-close>✕ Cerrar</button></div>
@@ -913,6 +921,7 @@ $('aFile').onchange=async e=>{
 };
 /* una sola barra para tu mp3 o YouTube */
 let yt=null,ytReady=false,ytCur=null,srcSel='yt',uiT=0;
+var spA={};function spOn(){return !!(spA&&(spA.ref||spA.tok))}
 function avail(){const s=songs[cur],a=[];if(s&&s.sp&&spOn())a.push('sp');if(objUrl)a.push('mp3');if(s&&s.yt)a.push('yt');return a}
 function srcNow(){const a=avail();return a.includes(srcSel)?srcSel:(a[0]||null)}
 const ytOk=()=>yt&&ytReady&&typeof yt.getPlayerState==='function';
@@ -927,8 +936,8 @@ async function ytPrepare(id){
 }
 function updUI(){
   const k=srcNow(),s=songs[cur],av=avail();
-  $('aSrc').hidden=av.length<2;[...$('aSrc').children].forEach(b=>{b.hidden=!av.includes(b.dataset.s);b.classList.toggle('on',b.dataset.s===k)});$('aRate').disabled=k==='sp';
-  $('ytWrap').hidden=k!=='yt';$('bAddYt').hidden=!!(s&&s.yt);
+  $('aSrc').hidden=av.length<2&&!av.includes('sp');[...$('aSrc').children].forEach(b=>{b.hidden=!av.includes(b.dataset.s);b.classList.toggle('on',b.dataset.s===k)});$('aRate').disabled=k==='sp';
+  $('ytWrap').hidden=k!=='yt';$('bSpPick').hidden=!(spOn()&&s&&!s.sp);$('bAddYt').hidden=!!(s&&s.yt);
   let t=0,d=0,ready=false;
   if(k==='mp3'){t=aud.currentTime;d=aud.duration;ready=true}else if(k==='yt'&&ytOk()){t=yt.getCurrentTime()||0;d=yt.getDuration()||0;ready=true}else if(k==='sp'){t=spTime();d=spDur();ready=true}
   $('aPlay').disabled=!ready;$('aSeek').disabled=!ready;$('aPlay').textContent=isPlaying()?'❚❚':'▶';
@@ -1074,7 +1083,7 @@ $('bMore').onclick=()=>openPop('pMore');
 /* ---------- panel practicar ---------- */
 function setDock(on){
   $('dock').hidden=!on;document.body.classList.toggle('docked',on);$('bMusic').classList.toggle('on',on);$('bMusic').setAttribute('aria-pressed',on);
-  if(on){openLayer(()=>setDock(false));ytSync();drawTrace();clearInterval(uiT);uiT=setInterval(()=>{const k=srcNow();if(k==='sp'&&Date.now()-spLastPoll>1000)spPoll();if(k==='yt'||k==='sp')updUI()},300)}else{ytClose();if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
+  if(on){openLayer(()=>setDock(false));ytSync();updUI();drawTrace();clearInterval(uiT);uiT=setInterval(()=>{const k=srcNow();if(k==='sp'&&Date.now()-spLastPoll>1000)spPoll();if(k==='yt'||k==='sp')updUI()},300)}else{ytClose();if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
 }
 $('dClose').onclick=()=>back();
 function ytSync(){const s=songs[cur];if(s&&s.yt&&!$('dock').hidden)ytPrepare(s.yt);else if(ytOk())yt.pauseVideo();updUI()}
@@ -1084,9 +1093,9 @@ $('bAddYt').onclick=()=>{back();setTimeout(()=>{openEdit(false);$('fQ').scrollIn
 
 /* ---------- Spotify (Premium): controla la app de Spotify y lee la posición ---------- */
 const SPK='canto.spotify',SP_REDIR=location.origin+location.pathname.replace(/index\.html$/,''),SP_SCOPE='user-read-playback-state user-modify-playback-state user-read-currently-playing';
-let spA={};try{spA=JSON.parse(localStorage.getItem(SPK)||'{}')}catch(e){}
+try{spA=JSON.parse(localStorage.getItem(SPK)||'{}')}catch(e){}
 const spSave=()=>{try{localStorage.setItem(SPK,JSON.stringify(spA))}catch(e){}};
-const spOn=()=>!!(spA.ref||spA.tok);
+
 let spSt={playing:false,pos:0,dur:0,at:0,uri:null},spLastPoll=0,spMsg='',spPick=null;
 const spClean=v=>v&&typeof v.uri==='string'&&/^spotify:track:[A-Za-z0-9]+$/.test(v.uri)?{uri:v.uri,name:String(v.name||''),artist:String(v.artist||''),dur:+v.dur||0,img:typeof v.img==='string'&&v.img.startsWith('https://')?v.img:''}:null;
 if(location.protocol==='https:'&&/github\.io$/.test(location.hostname))document.body.classList.add('hasSp');
@@ -1102,7 +1111,7 @@ async function spCallback(){
   const q=new URLSearchParams(location.search);if(!q.has('code')&&!q.has('error'))return;
   const code=q.get('code'),st=q.get('state');try{history.replaceState(null,'',SP_REDIR)}catch(e){}
   if(!code||st!==spA.st){toast('No se pudo conectar Spotify');return}
-  try{await spTokenReq({client_id:spA.cid,grant_type:'authorization_code',code,redirect_uri:SP_REDIR,code_verifier:spA.ver});delete spA.ver;delete spA.st;spSave();spStatus();
+  try{await spTokenReq({client_id:spA.cid,grant_type:'authorization_code',code,redirect_uri:SP_REDIR,code_verifier:spA.ver});delete spA.ver;delete spA.st;spSave();spStatus();try{updUI()}catch(e){}
     toast(matchMedia('(display-mode: standalone)').matches?'Spotify conectado ✓':'Spotify conectado ✓ Ya puedes volver a la app Canto')}
   catch(e){toast('Spotify no aceptó la conexión. Revisa el Redirect URI.')}
 }
@@ -1137,17 +1146,24 @@ $('bSpot').onclick=()=>{spStatus();openPop('pSpot')};$('spGo').onclick=spLogin;$
 function showSpSel(){const b=$('spSel');b.replaceChildren();b.hidden=!spPick;if(!spPick)return;
   if(spPick.img){const im=new Image();im.src=spPick.img;im.alt='';b.append(im)}
   const t=el('div',{},el('b',{textContent:'🎧 '+spPick.name}),el('span',{textContent:spPick.artist+' · se escuchará desde Spotify'}));const x=el('button',{className:'ic',textContent:'✕',title:'Quitar Spotify'});x.onclick=()=>{spPick=null;showSpSel()};t.style.flex='1';b.append(t,x)}
-$('fSp').onclick=async()=>{
-  if(!spOn()){toast('Primero conecta Spotify en ☰ Más');return}
-  const q=$('fQ').value.trim()||$('fTitle').value.trim();if(!q){$('fQ').focus();return}
-  const box=$('spRes');box.replaceChildren(el('p',{textContent:'Buscando…'}));
+async function spSearch(q,box,onPick){
+  box.replaceChildren(el('p',{textContent:'Buscando…'}));
   try{const j=await spApi('/search?'+new URLSearchParams({q,type:'track',limit:'8'}));box.replaceChildren();
     (j&&j.tracks&&j.tracks.items||[]).forEach(it=>{const c=spClean({uri:it.uri,name:it.name,artist:(it.artists||[]).map(a=>a.name).join(', '),dur:(it.duration_ms||0)/1000,img:((it.album&&it.album.images)||[]).slice(-1)[0]?.url||''});if(!c)return;
       const b=el('button',{type:'button'});if(c.img){const im=new Image();im.src=c.img;im.alt='';b.append(im)}b.append(el('span',{},el('b',{textContent:c.name}),document.createTextNode(' — '+c.artist)));
-      b.onclick=()=>{spPick=c;showSpSel();box.replaceChildren();if(!$('fTitle').value.trim())$('fTitle').value=c.name+' – '+c.artist;toast('Canción de Spotify elegida ✓')};box.append(b)});
+      b.onclick=()=>onPick(c);box.append(b)});
     if(!box.children.length)box.append(el('p',{textContent:'No encontré resultados. Prueba con otro nombre.'}))}
   catch(e){box.replaceChildren(el('p',{textContent:e.status===401?'Vuelve a conectar Spotify en ☰ Más.':'Spotify no respondió. Intenta de nuevo.'}))}
+}
+$('fSp').onclick=()=>{
+  if(!spOn()){toast('Primero conecta Spotify en ☰ Más');return}
+  const q=$('fQ').value.trim()||$('fTitle').value.trim();if(!q){$('fQ').focus();return}
+  spSearch(q,$('spRes'),c=>{spPick=c;showSpSel();$('spRes').replaceChildren();if(!$('fTitle').value.trim())$('fTitle').value=c.name+' – '+c.artist;toast('Canción de Spotify elegida ✓')});
 };
+function spPickGo(){const q=$('spQ').value.trim();if(!q){$('spQ').focus();return}
+  spSearch(q,$('spRes2'),c=>{const s=songs[cur];if(!s)return;if(isPlaying())pauseAll();s.sp=c;touch(cur);srcSel='sp';back();updUI();toast('Listo: '+c.name+' sonará desde Spotify. Toca ▶')})}
+$('bSpPick').onclick=()=>{if(!spOn()){spStatus();openPop('pSpot');return}const s=songs[cur];$('spQ').value=(s&&s.title)||'';$('spRes2').replaceChildren();openPop('pSpPick');spPickGo()};
+$('spQGo').onclick=spPickGo;$('spQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();spPickGo()}});
 spStatus();spCallback();
 
 /* ---------- afinador ---------- */

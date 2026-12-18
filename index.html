@@ -334,6 +334,7 @@ body.docked #counter{bottom:236px}
   <button id="newSong">＋ Nueva canción o desafío</button>
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 10 · 18 dic</p>
 </div></div>
 <div id="ytBox" hidden><div class="bar"><span>Melodía desde YouTube</span><button id="ytX" class="xbig" style="min-height:40px">✕</button></div><div id="ytFrame"></div></div>
 <div id="dock" hidden>
@@ -1026,7 +1027,9 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;saveLocal();location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}
 }
 </script>
 </body>

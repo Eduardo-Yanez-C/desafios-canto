@@ -107,7 +107,30 @@ body.editing #tools,body.editing #hint{display:none}
 #nav button.on{background:var(--paper);color:var(--ink)}
 body:not(.v-song) #tools,body:not(.v-song) #hint,body:not(.v-song) #edit,body:not(.v-song) #main,body:not(.v-song) #counter,body:not(.v-song) #dock,body:not(.v-song) #song,body:not(.v-song) #bAddSong,body:not(.v-song) #bDelSong,body:not(.v-song) #newSong{display:none!important}
 .view{display:none;max-width:1100px;margin:auto;padding:14px 16px 120px}
-body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot{display:block}
+body.v-class #vClass,body.v-breath #vBreath,body.v-spot #vSpot,body.v-book #vBook{display:block}
+#vBook{max-width:1400px}
+.bkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bkbar label.fb{min-height:44px;border-radius:12px;padding:0 14px;background:rgba(255,255,255,.12);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700}
+.bkbar label.fb.ok{background:#1db97a}
+.bkbar input[type=number]{width:74px;font-size:16px;padding:8px;border-radius:10px;border:0;text-align:center}
+.bkwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media(max-width:900px){.bkwrap{grid-template-columns:1fr}}
+#bkPageW{position:relative;background:#fff;border-radius:12px;overflow:hidden;min-height:200px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#bkCanvas{display:block;width:100%;height:auto}
+#bkHot{position:absolute;inset:0;pointer-events:none}
+#bkHot button{position:absolute;pointer-events:auto;min-height:0;padding:2px 8px;border-radius:999px;background:#ff5a4e;color:#fff;border:0;font:800 13px/1.4 system-ui,sans-serif;box-shadow:0 0 0 3px rgba(255,90,78,.3);transform:translate(-4px,-4px);animation:hop .5s ease-in-out 3 alternate}
+#bkEmpty{color:#14232a;padding:30px;text-align:center}
+.bkside{background:rgba(255,255,255,.07);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.bkside h4{margin:0;font-size:14px;opacity:.85;color:#fff}
+#bkOnPage{display:flex;flex-wrap:wrap;gap:6px}
+#bkOnPage button,#bkList button{min-height:36px;font-size:14px;justify-content:flex-start;text-align:left;background:rgba(255,255,255,.1);border:0;color:#fff}
+#bkOnPage button{background:#ff5a4e}
+#bkList{display:flex;flex-direction:column;gap:4px}
+#bkList button.on,#bkOnPage button.on{outline:3px solid #ffd23f}
+#bkQ{font-size:16px;padding:10px;border-radius:10px;border:0}
+#bkPlayer{display:flex;align-items:center;gap:8px;background:#0b2a33;border-radius:12px;padding:8px}
+#bkPlayer[hidden]{display:none}#bkNow{color:#fff;font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bkStat{font-size:13px;color:#ffd23f;min-height:18px}
 .delsong{width:40px;min-height:40px;border-radius:50%;padding:0;justify-content:center;font-size:17px;background:rgba(255,255,255,.12);border:0}
 .delsong.arm{background:#ff5a4e;width:auto;padding:0 12px;border-radius:999px;font-size:14px;font-weight:800}
 .addsong{width:46px;min-height:46px;border-radius:50%;padding:0;justify-content:center;font-size:26px;font-weight:800;background:#1db954;color:#fff;border:0;box-shadow:0 4px 14px rgba(29,185,84,.4)}
@@ -323,7 +346,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 <body class="v-song">
 <header>
   <h1>Canto <b>'</b></h1>
-  <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
+  <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
 </header>
@@ -410,6 +433,27 @@ body:not(.hasSp) .spOnly{display:none!important}
   <div id="adRes" style="display:flex;flex-direction:column;gap:6px;margin-top:10px"></div>
   <button id="adManual" class="ghost" type="button" style="margin-top:12px">✎ Prefiero pegar la letra yo</button>
 </div></div>
+<section class="view" id="vBook">
+  <div class="vh"><h2>📖 Mi libro y sus audios</h2><p>Carga el libro (PDF) y los audios (ZIP) desde tu equipo una sola vez: quedan guardados solo en este dispositivo. En cada página, los audios que menciona aparecen como botones ▶.</p></div>
+  <div class="bkbar">
+    <label class="fb" id="bkPdfL">📄 Cargar libro (PDF)<input type="file" id="bkPdf" accept="application/pdf,.pdf" hidden></label>
+    <label class="fb" id="bkZipL">🎵 Cargar audios (ZIP)<input type="file" id="bkZip" accept=".zip,application/zip" hidden></label>
+    <span style="flex:1"></span>
+    <button id="bkPrev" class="ic" aria-label="Página anterior">◀</button>
+    <span>Página <input type="number" id="bkNum" min="1" value="1"> de <b id="bkTot">–</b></span>
+    <button id="bkNext" class="ic" aria-label="Página siguiente">▶</button>
+  </div>
+  <div class="bkwrap">
+    <div id="bkPageW"><div id="bkEmpty">Toca <b>📄 Cargar libro (PDF)</b> y elige «TECNICA VOCAL COMPLETA.pdf» (descárgalo antes desde tu Drive).</div><canvas id="bkCanvas" hidden></canvas><div id="bkHot"></div></div>
+    <aside class="bkside">
+      <div id="bkStat"></div>
+      <div id="bkPlayer" hidden><button id="bkPP" class="ic" aria-label="Pausa">❚❚</button><span id="bkNow"></span></div>
+      <h4>Audios de esta página</h4><div id="bkOnPage"><small style="opacity:.7">—</small></div>
+      <h4>Todos los audios</h4><input id="bkQ" placeholder="Buscar audio (número o nombre)…" autocomplete="off">
+      <div id="bkList"><small style="opacity:.7">Carga el ZIP de audios (CVT_Soundlibrary.zip).</small></div>
+    </aside>
+  </div>
+</section>
 <section class="view" id="vBreath">
   <div class="vh"><h2>Respirar: 20% a 80%</h2>
     <p>Tu profe: llena los pulmones <b>hasta el 80%</b> y no los vacíes <b>más allá del 20%</b>. Nunca al 100% ni hasta quedar sin aire.</p></div>
@@ -450,7 +494,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 28 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 29 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -862,20 +906,20 @@ $('fRes').onchange=async e=>{
 
 /* ---------- vistas ---------- */
 function show(v){
-  document.body.classList.remove('v-song','v-class','v-breath','v-spot');document.body.classList.add('v-'+v);
-  ['song','class','breath','spot'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
+  document.body.classList.remove('v-song','v-class','v-breath','v-spot','v-book');document.body.classList.add('v-'+v);
+  ['song','class','breath','spot','book'].forEach(x=>$('n'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===v));
   try{localStorage.setItem(LS+'.view',v)}catch(e){}
-  if(v==='class')renderClasses();if(v==='spot')spView();if(v==='song'){fit();track()}else $('counter').hidden=true;
+  if(v==='class')renderClasses();if(v==='spot')spView();if(v==='book')bkInit();if(v==='song'){fit();track()}else $('counter').hidden=true;
   if(v!=='breath')stopBreath();if(v!=='song'){setAuto(false);if(voiceOn)setVoice(false);if(!$('dock').hidden)back()}scrollTo(0,0);
 }
 addEventListener('resize',()=>{if(!$('dock').hidden)drawTrace()});
-$('nSpot').onclick=()=>show('spot');$('nSong').onclick=()=>show('song');$('nClass').onclick=()=>show('class');$('nBreath').onclick=()=>show('breath');
+$('nSpot').onclick=()=>show('spot');$('nBook').onclick=()=>show('book');$('nSong').onclick=()=>show('song');$('nClass').onclick=()=>show('class');$('nBreath').onclick=()=>show('breath');
 
 /* ---------- mis clases ---------- */
 const LC='canto.clases';let cls=null;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid2=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function seedClasses(){return{updated:Date.now(),list:[{id:'clase1',date:'2026-12-17',title:'Clase 1',
+function seedClasses(){return migClasses({updated:Date.now(),list:[{id:'clase1',date:'2026-12-03',title:'Clase 1',
   summary:'Primera clase. Trabajamos con el método Técnica Vocal Completa (CVT). Canté "Ya me enteré" de Reik, que será mi primera canción. Ejercicio de respiración: llenar los pulmones entre 20% y 80%, nunca más.',
   doubts:'',
   tasks:[
@@ -884,8 +928,18 @@ function seedClasses(){return{updated:Date.now(),list:[{id:'clase1',date:'2026-1
     {id:'t3',text:'Enviar por correo a los 2 correos del profe una lista de 5 a 15 canciones simples (artista, nombre y link de YouTube), antes de la próxima clase.',due:'',done:false},
     {id:'t4',text:'Marcar con \' dónde respiro en "Ya me enteré": siempre ANTES de comenzar la frase.',due:'',done:false},
     {id:'t5',text:'Practicar el ejercicio de respiración entre 20% y 80% (pestaña Respirar).',due:'',done:false}
-  ]}]}}
-function loadClasses(){try{const r=localStorage.getItem(LC);cls=r?JSON.parse(r):seedClasses();if(!r)saveClasses()}catch(e){cls=seedClasses()}if(!Array.isArray(cls.list))cls.list=[]}
+  ]}]})}
+const CL2={id:'clase2',date:'2026-12-10',title:'Clase 2',
+  summary:'Segunda clase. Desafío: estudiar «Ya me enteré» (Reik) con tonos bajitos (buscar en el libro cómo se llama este ejercicio).',doubts:'',
+  tasks:[{id:'c2t1',text:'Estudiar «Ya me enteré» (Reik) en tonos bajos.',due:'',done:false},
+    {id:'c2t2',text:'Buscar en el libro el nombre de este ejercicio y anotarlo aquí.',due:'',done:false}]};
+const CL3={id:'clase3',date:'2026-12-17',title:'Clase 3',summary:'',doubts:'',tasks:[]};
+function migClasses(c){if(!c||!Array.isArray(c.list))return c;if(c.mig>=2)return c;
+  const c1=c.list.find(x=>x.id==='clase1');if(c1){if(c1.date==='2026-12-17')c1.date='2026-12-03';if(c1.summary&&!/audios/.test(c1.summary))c1.summary+=' El profe compartió sus audios (notas de voz), el libro y la librería de sonidos (carpeta Canto en Drive).'}
+  if(!c.list.some(x=>x.id==='clase2'))c.list.push(JSON.parse(JSON.stringify(CL2)));
+  if(!c.list.some(x=>x.id==='clase3'))c.list.push(JSON.parse(JSON.stringify(CL3)));
+  c.list.sort((a,b)=>String(a.date).localeCompare(String(b.date)));c.mig=2;return c}
+function loadClasses(){try{const r=localStorage.getItem(LC);cls=r?JSON.parse(r):seedClasses();if(!Array.isArray(cls.list))cls.list=[];const was=cls.mig;migClasses(cls);if(!r||was!==cls.mig)saveClasses()}catch(e){cls=seedClasses()}if(!Array.isArray(cls.list))cls.list=[]}
 function saveClasses(){cls.updated=Date.now();try{localStorage.setItem(LC,JSON.stringify(cls));status('Guardado ✓ '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))}catch(e){status('⚠ No se pudo guardar')}}
 addEventListener('storage',e=>{if(e.key===LC&&!document.activeElement.closest('#nbPage')){loadClasses();if(document.body.classList.contains('v-class'))renderClasses()}});
 const fmtDate=d=>{if(!d)return'';const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('es',{day:'numeric',month:'short'})};
@@ -1011,7 +1065,7 @@ drawLevel(20);
 
 /* ---------- música: audio propio guardado en el dispositivo ---------- */
 const aud=$('aud');let objUrl=null;
-function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('canto',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('canto',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('audio'))d.createObjectStore('audio');if(!d.objectStoreNames.contains('files'))d.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 async function idbDo(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('audio',mode),st=t.objectStore('audio'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
 const fmtT=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
 async function loadAudio(){
@@ -1532,6 +1586,87 @@ $('spBGo').onclick=spBSearch;$('spBQ').addEventListener('keydown',e=>{if(e.key==
 (function(){const ua=navigator.userAgent;const inApp=/Electron|Claude/i.test(ua)||(!SP_MOBILE&&!SR);if(!ON_PAGES){$('needChrome').hidden=false;$('needChrome').replaceChildren(el('b',{textContent:'Estás en la versión dentro de Claude.'}),document.createTextNode(' Aquí no funcionan Spotify ni el oído propio de la app. La versión completa está en Chrome:'),el('a',{href:'https://eduardo-yanez-c.github.io/desafios-canto/',target:'_blank',rel:'noopener',textContent:'Abrir la app completa ↗',style:'background:#14232a;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700'}))}
   else if(inApp)$('needChrome').hidden=false;
   if($('ncCopy'))$('ncCopy').onclick=async()=>{try{await navigator.clipboard.writeText('https://eduardo-yanez-c.github.io/desafios-canto/');toast('Enlace copiado ✓ Pégalo en Google Chrome')}catch(e){toast('Escribe en Chrome: eduardo-yanez-c.github.io/desafios-canto')}}})();
+/* ---------- 📖 Libro: PDF + audios del ZIP, todo guardado solo en este dispositivo ---------- */
+const BK={pdf:null,doc:null,page:1,zip:null,tracks:[],aud:new Audio(),cur:null,ocr:null,ocrBusy:false,inited:false};
+function libLoad(src){return new Promise((ok,no)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return ok();const sc=document.createElement('script');sc.src=src;sc.dataset.lib=src;sc.onload=ok;sc.onerror=()=>no(new Error('no se pudo cargar '+src));document.head.append(sc)})}
+const fput=(k,v)=>idbDo('readwrite',st=>st.put(v,k)),fget=k=>idbDo('readonly',st=>st.get(k));
+async function filesStore(mode,fn){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('files',mode),st=t.objectStore('files'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
+const bkSet=(k,v)=>filesStore('readwrite',st=>st.put(v,k)),bkGet=k=>filesStore('readonly',st=>st.get(k));
+function bkStat(t){$('bkStat').textContent=t||''}
+async function bkInit(){if(BK.inited)return;BK.inited=true;
+  try{BK.page=+localStorage.getItem('canto.book.page')||1}catch(e){}
+  try{const z=await bkGet('soundlib');if(z)await bkOpenZip(z,true)}catch(e){}
+  try{const b=await bkGet('book');if(b)await bkOpenPdf(b,true)}catch(e){bkStat('⚠ '+e.message)}}
+$('bkPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;bkStat('Guardando el libro en este dispositivo…');try{await bkSet('book',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}await bkOpenPdf(f)};
+$('bkZip').onchange=async e=>{const f=e.target.files[0];if(!f)return;bkStat('Guardando los audios en este dispositivo…');try{await bkSet('soundlib',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}await bkOpenZip(f)};
+async function bkOpenPdf(blob,quiet){
+  bkStat('Abriendo el libro…');
+  try{await libLoad('lib/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js'}catch(e){bkStat('⚠ El lector de PDF solo funciona en la app completa (Chrome).');return}
+  BK.doc=await pdfjsLib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;BK.pdf=blob;
+  $('bkTot').textContent=BK.doc.numPages;$('bkNum').max=BK.doc.numPages;$('bkPdfL').classList.add('ok');$('bkPdfL').firstChild.textContent='📄 Libro cargado ✓ ';
+  $('bkEmpty').hidden=true;$('bkCanvas').hidden=false;bkStat('');await bkShow(Math.min(BK.page,BK.doc.numPages))}
+let bkRender=null;
+async function bkShow(n){if(!BK.doc)return;n=Math.max(1,Math.min(BK.doc.numPages,n|0));BK.page=n;$('bkNum').value=n;try{localStorage.setItem('canto.book.page',n)}catch(e){}
+  const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),w=$('bkPageW').clientWidth||800,vp0=pg.getViewport({scale:1}),sc=Math.min(3,(w*(devicePixelRatio||1))/vp0.width),vp=pg.getViewport({scale:sc});
+  cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);if(bkRender)try{bkRender.cancel()}catch(e){}
+  bkRender=pg.render({canvasContext:cv.getContext('2d'),viewport:vp});try{await bkRender.promise}catch(e){return}
+  $('bkHot').replaceChildren();bkOnPage([]);bkScan(n)}
+$('bkPrev').onclick=()=>bkShow(BK.page-1);$('bkNext').onclick=()=>bkShow(BK.page+1);$('bkNum').onchange=()=>bkShow(+$('bkNum').value);
+addEventListener('keydown',e=>{if(!document.body.classList.contains('v-book')||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')bkShow(BK.page+1);if(e.key==='ArrowLeft')bkShow(BK.page-1)});
+/* lector de ZIP liviano: solo lee el índice y descomprime el audio que tocas */
+async function zipIndex(blob){
+  const tail=new DataView(await blob.slice(Math.max(0,blob.size-70000)).arrayBuffer());let eo=-1;
+  for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){eo=i;break}if(eo<0)throw new Error('ese archivo no parece un ZIP');
+  let n=tail.getUint16(eo+10,true),cdSize=tail.getUint32(eo+12,true),cdOff=tail.getUint32(eo+16,true);
+  const cd=new DataView(await blob.slice(cdOff,cdOff+cdSize).arrayBuffer());const out=[];let p=0;const td=new TextDecoder('utf-8');
+  for(let k=0;k<n&&p+46<=cd.byteLength;k++){if(cd.getUint32(p,true)!==0x02014b50)break;
+    const method=cd.getUint16(p+10,true),csize=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),el2=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),off=cd.getUint32(p+42,true);
+    const name=td.decode(new Uint8Array(cd.buffer,cd.byteOffset+p+46,nl));out.push({name,method,csize,off});p+=46+nl+el2+cl}
+  return out}
+async function zipGet(blob,e){const h=new DataView(await blob.slice(e.off,e.off+30).arrayBuffer());const start=e.off+30+h.getUint16(26,true)+h.getUint16(28,true);
+  const raw=blob.slice(start,start+e.csize);if(e.method===0)return raw;
+  if(e.method===8)return await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();throw new Error('formato no soportado')}
+function trackNum(name){const base=name.split('/').pop();const m=base.match(/(\d{1,4})/);return m?+m[1]:null}
+async function bkOpenZip(blob,quiet){
+  bkStat('Leyendo la lista de audios…');
+  try{const all=await zipIndex(blob);BK.zip=blob;
+    BK.tracks=all.filter(e=>/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name)).map(e=>({...e,num:trackNum(e.name),title:e.name.split('/').pop().replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' '),folder:e.name.split('/').slice(-2,-1)[0]||''}));
+    BK.tracks.sort((a,b)=>a.name.localeCompare(b.name,'es',{numeric:true}));
+    $('bkZipL').classList.add('ok');$('bkZipL').firstChild.textContent='🎵 '+BK.tracks.length+' audios ✓ ';bkStat('');bkListRender();if(BK.doc)bkScan(BK.page)}
+  catch(e){bkStat('⚠ '+e.message)}}
+function bkBtn(t,label){const b=el('button',{type:'button',textContent:label||('▶ '+(t.folder?t.folder+' · ':'')+t.title)});b.onclick=()=>bkPlay(t);b.dataset.n=t.name;return b}
+function bkListRender(){const q=norm($('bkQ').value||''),L=$('bkList');L.replaceChildren();
+  const list=BK.tracks.filter(t=>!q||norm(t.name).includes(q)||String(t.num)===q).slice(0,300);list.forEach(t=>L.append(bkBtn(t)));
+  if(!list.length)L.append(el('small',{textContent:BK.tracks.length?'Nada con ese nombre':'Carga el ZIP de audios (CVT_Soundlibrary.zip).'}))}
+$('bkQ').oninput=bkListRender;
+async function bkPlay(t){try{bkStat('Abriendo audio…');const b=await zipGet(BK.zip,t);if(BK.cur)URL.revokeObjectURL(BK.cur);BK.cur=URL.createObjectURL(b);BK.aud.src=BK.cur;await BK.aud.play();
+    $('bkPlayer').hidden=false;$('bkNow').textContent='▶ '+t.title;$('bkPP').textContent='❚❚';bkStat('');document.querySelectorAll('#bkList button,#bkOnPage button').forEach(x=>x.classList.toggle('on',x.dataset.n===t.name))}
+  catch(e){bkStat('⚠ No pude abrir ese audio: '+e.message)}}
+$('bkPP').onclick=()=>{if(BK.aud.paused){BK.aud.play();$('bkPP').textContent='❚❚'}else{BK.aud.pause();$('bkPP').textContent='▶'}};
+BK.aud.onended=()=>{$('bkPP').textContent='▶'};
+function bkOnPage(list){const b=$('bkOnPage');b.replaceChildren();if(!list.length){b.append(el('small',{style:'opacity:.7',textContent:BK.ocrBusy?'Buscando…':'—'}));return}list.forEach(t=>b.append(bkBtn(t,'▶ '+(t.num!=null?t.num+' · ':'')+t.title)))}
+/* lee la página (OCR, el libro es escaneado) y convierte en botones las referencias a audios */
+async function bkOcrWorker(){if(BK.ocr)return BK.ocr;await libLoad('lib/tesseract/tesseract.min.js');
+  const base=new URL('lib/tesseract/',location.href).href;
+  BK.ocr=await Tesseract.createWorker('spa',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base+'lang',gzip:true,cacheMethod:'none'});return BK.ocr}
+const OCRK='canto.book.ocr.';
+async function bkScan(n){
+  if(!BK.doc)return;let words=null;try{words=JSON.parse(localStorage.getItem(OCRK+n)||'null')}catch(e){}
+  if(!words){if(BK.ocrBusy)return;BK.ocrBusy=true;bkOnPage([]);bkStat('🔎 Leyendo la página para encontrar audios…');
+    try{const w=await bkOcrWorker();const cv=$('bkCanvas');const r=await w.recognize(cv);
+      words=(r.data.words||[]).map(x=>({t:x.text,b:[x.bbox.x0/cv.width,x.bbox.y0/cv.height,x.bbox.x1/cv.width,x.bbox.y1/cv.height]}));try{localStorage.setItem(OCRK+n,JSON.stringify(words))}catch(e){}}
+    catch(e){bkStat('⚠ No pude leer la página: '+e.message);BK.ocrBusy=false;return}
+    BK.ocrBusy=false;bkStat('');if(n!==BK.page)return bkScan(BK.page)}
+  bkHot(words)}
+function bkHot(words){const hot=$('bkHot');hot.replaceChildren();const found=new Map();
+  const K=/^(audio|audios|ejemplo|ejemplos|ej|pista|pistas|track|tracks|cd|sonido|sonidos|ejercicio)$/i;
+  words.forEach((w,i)=>{const m=String(w.t).match(/^\(?(\d{1,3})[).,:;]?$/);if(!m)return;const num=+m[1];
+    const near=words.slice(Math.max(0,i-3),i).some(x=>K.test(norm(x.t)))||/[♪♫🎵]/.test((words[i-1]||{}).t||'');
+    const tr=BK.tracks.filter(t=>t.num===num);if(!near||!tr.length)return;
+    tr.forEach(t=>found.set(t.name,t));const b=el('button',{type:'button',textContent:'▶ '+num});b.style.left=(w.b[0]*100)+'%';b.style.top=(w.b[1]*100)+'%';b.onclick=()=>bkPlay(tr[0]);hot.append(b)});
+  bkOnPage([...found.values()]);
+  if(!BK.tracks.length&&words.length)bkStat('Carga el ZIP de audios para que aparezcan los botones ▶')}
+
 spStatus();spCallback().then(()=>{spLoadSdk();try{if(document.body.classList.contains('v-spot'))spView()}catch(e){}});
 
 /* ---------- afinador ---------- */

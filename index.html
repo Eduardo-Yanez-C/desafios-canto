@@ -156,7 +156,7 @@ body.bk-man #bkPageW{cursor:crosshair;outline:4px dashed #ffd23f;outline-offset:
 .bkside{display:none!important}
 .bkwrap{display:block!important}
 #bkPageW{max-width:none;margin:0 auto;min-height:0}
-#bkCanvas{width:100%!important;height:100%!important}
+#bkPageW{position:relative;overflow:hidden}#bkCanvas{position:absolute;max-width:none}
 body.v-book.bk-has{overflow:hidden}
 body.bk-has #vBook{padding-bottom:0}
 body.bk-full #bkPageW{margin-top:8px}
@@ -463,7 +463,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v42</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v43</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -634,7 +634,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 42 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 43 · 18 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1563,6 +1563,8 @@ function spLoadSdk(){
   const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';sc.onerror=()=>{spSdkLoading=false;spSdkErr='load';spDiag()};document.head.append(sc);
 }
 const spLocal=()=>!!(spPl&&spDev);
+async function spReconnect(){if(!spPl)return false;const old=spDev;spDev=null;try{spPl.disconnect()}catch(e){}await new Promise(r=>setTimeout(r,400));try{await spPl.connect()}catch(e){}return await spWaitDevice(8000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&spPl&&!spDev){try{spPl.connect()}catch(e){}}});
 let spSdkMsg='';
 function spDiagTxt(){
   if(!spOn())return '✗ Spotify no está conectado';
@@ -1604,11 +1606,15 @@ async function spPlay(at,uri){
     let okp=false,lastErr=null;
     for(let i=0;i<3&&!okp;i++){
       try{await spApi('/me/player/play?device_id='+encodeURIComponent(spDev),{method:'PUT',body:JSON.stringify(body)});okp=true}
-      catch(e){lastErr=e;if(e.status===401){spNeedPerm();return}if(e.status===403){spSdkMsg='Spotify: '+((e.j&&e.j.error&&e.j.error.message)||'403');spDiag();toast('Spotify no dejó reproducir: '+spSdkMsg);return}
+      catch(e){lastErr=e;if(e.status===404)break;if(e.status===401){spNeedPerm();return}if(e.status===403){spSdkMsg='Spotify: '+((e.j&&e.j.error&&e.j.error.message)||'403');spDiag();toast('Spotify no dejó reproducir: '+spSdkMsg);return}
         try{await spApi('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[spDev],play:false})})}catch(e2){}
         await new Promise(r=>setTimeout(r,700))}}
-    if(!okp){spSdkMsg='Spotify '+((lastErr&&lastErr.status)||'')+' '+((lastErr&&lastErr.j&&lastErr.j.error&&lastErr.j.error.message)||'');spDiag();toast('Spotify no respondió ('+spSdkMsg.trim()+'). Toca ▶ otra vez');return}
-    spSt={...spSt,playing:true,uri:U,name:s.sp.name,pos,at:performance.now(),dev:'esta app',local:true};spHold=performance.now()+1500;return;
+    /* 404 = Spotify "olvidó" el reproductor de la app (pasa tras un rato en segundo plano): se reconecta solo y reintenta */
+    if(!okp&&lastErr&&lastErr.status===404){spMsg='reconectando…';try{updUI()}catch(e){}
+      if(await spReconnect()){try{await spApi('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[spDev],play:false})})}catch(e){}await new Promise(r=>setTimeout(r,500));
+        try{await spApi('/me/player/play?device_id='+encodeURIComponent(spDev),{method:'PUT',body:JSON.stringify(body)});okp=true}catch(e){lastErr=e}}}
+    if(okp){spMsg='';setTimeout(()=>{try{updUI()}catch(e){}},50);spSt={...spSt,playing:true,uri:U,name:s.sp.name,pos,at:performance.now(),dev:'esta app',local:true};spHold=performance.now()+1500;return}
+    if(!SP_MOBILE){spSdkMsg='Spotify '+((lastErr&&lastErr.status)||'')+' '+((lastErr&&lastErr.j&&lastErr.j.error&&lastErr.j.error.message)||'');spDiag();toast('Spotify no respondió ('+spSdkMsg.trim()+'). Toca ▶ otra vez');return}
     }
     if(!SP_MOBILE)return;
   }
@@ -1770,20 +1776,28 @@ async function bkOpenPdf(blob,quiet){
   $('bkEmpty').hidden=true;$('bkCanvas').hidden=false;bkStat('');$('bkFab').classList.add('has');document.body.classList.add('bk-has');await bkShow(Math.min(BK.page,BK.doc.numPages));bkProg();bkBg()}
 let bkRender=null;
 async function bkShow(n){if(!BK.doc)return;n=Math.max(1,Math.min(BK.doc.numPages,n|0));BK.page=n;$('bkNum').value=n;bkFPg();try{localStorage.setItem('canto.book.page',n)}catch(e){}
-  /* la hoja entera cabe en la pantalla: se ajusta al alto y al ancho disponibles, sin scroll */
-  const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),PW=$('bkPageW'),vp0=pg.getViewport({scale:1});
+  const pg=await BK.doc.getPage(n),cv=$('bkCanvas'),PW=$('bkPageW'),HOT=$('bkHot'),vp0=pg.getViewport({scale:1});
+  /* copia en alta resolución (invisible): sirve para buscar parlantes y para recortar los bordes blancos */
+  if(BK.hiN!==n){try{const hs=Math.min(4,1700/vp0.width),hv=pg.getViewport({scale:hs}),hc=BK.hiCv||(BK.hiCv=document.createElement('canvas'));hc.width=Math.round(hv.width);hc.height=Math.round(hv.height);
+    const hx=hc.getContext('2d',{willReadFrequently:true});hx.fillStyle='#fff';hx.fillRect(0,0,hc.width,hc.height);await pg.render({canvasContext:hx,viewport:hv}).promise;BK.hiN=n}catch(e){BK.hiN=0}}
+  if(BK.page!==n)return;
+  /* recorte de márgenes: la hoja se agranda hasta usar todo el espacio, siempre entera y sin scroll */
+  BK.crop=BK.crop||{};if(!BK.crop[n]&&BK.hiN===n)BK.crop[n]=bkTrim(BK.hiCv);const C=BK.crop[n]||[0,0,1,1],cw=C[2]-C[0],ch=C[3]-C[1];
   const full=document.body.classList.contains('bk-full'),sheetW=document.body.classList.contains('bk-sheet')&&full?Math.min(412,innerWidth*.92):0;
   const availW=Math.max(200,(full?innerWidth-sheetW:(PW.parentElement.clientWidth||innerWidth))-(full?16:0));
   const top=full?8:Math.max(0,PW.getBoundingClientRect().top+scrollY),availH=Math.max(200,innerHeight-top-(full?8:14));
-  const css=Math.min(availW/vp0.width,availH/vp0.height),dpr=Math.max(2,devicePixelRatio||1),sc=Math.min(4,css*dpr),vp=pg.getViewport({scale:sc});
-  PW.style.width=Math.floor(vp0.width*css)+'px';PW.style.height=Math.floor(vp0.height*css)+'px';
+  const css=Math.min(availW/(vp0.width*cw),availH/(vp0.height*ch)),Wf=vp0.width*css,Hf=vp0.height*css;
+  let dpr=Math.max(2,devicePixelRatio||1);if(Hf*dpr>8000)dpr=8000/Hf;const vp=pg.getViewport({scale:css*dpr});
+  PW.style.width=Math.floor(Wf*cw)+'px';PW.style.height=Math.floor(Hf*ch)+'px';
+  for(const E of [cv,HOT]){E.style.left=(-C[0]*Wf)+'px';E.style.top=(-C[1]*Hf)+'px';E.style.width=Wf+'px';E.style.height=Hf+'px'}
   cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);if(bkRender)try{bkRender.cancel()}catch(e){}
   bkRender=pg.render({canvasContext:cv.getContext('2d'),viewport:vp});try{await bkRender.promise}catch(e){return}
-  $('bkHot').replaceChildren();bkOnPage([]);
-  /* copia en alta resolución (invisible) para buscar parlantes y números con precisión, aunque la hoja se vea chica */
-  if(BK.hiN!==n){try{const hs=Math.min(4,1700/vp0.width),hv=pg.getViewport({scale:hs}),hc=BK.hiCv||(BK.hiCv=document.createElement('canvas'));hc.width=Math.round(hv.width);hc.height=Math.round(hv.height);
-    const hx=hc.getContext('2d',{willReadFrequently:true});hx.fillStyle='#fff';hx.fillRect(0,0,hc.width,hc.height);await pg.render({canvasContext:hx,viewport:hv}).promise;BK.hiN=n}catch(e){BK.hiN=0}}
+  HOT.replaceChildren();bkOnPage([]);
   if(BK.page!==n)return;bkScan(n)}
+function bkTrim(c){try{const W=c.width,H=c.height,px=c.getContext('2d').getImageData(0,0,W,H).data,rows=new Uint32Array(H),cols=new Uint32Array(W);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(px[i]*.3+px[i+1]*.59+px[i+2]*.11<150){rows[y]++;cols[x]++}}
+    const tr=2+W*.002,tc=2+H*.002;let y0=0,y1=H-1,x0=0,x1=W-1;while(y0<H&&rows[y0]<=tr)y0++;while(y1>y0&&rows[y1]<=tr)y1--;while(x0<W&&cols[x0]<=tc)x0++;while(x1>x0&&cols[x1]<=tc)x1--;
+    if(y1-y0<H*.3||x1-x0<W*.3)return[0,0,1,1];const p=.02;return[Math.max(0,x0/W-p),Math.max(0,y0/H-p),Math.min(1,x1/W+p),Math.min(1,y1/H+p)]}catch(e){return[0,0,1,1]}}
 const bkHi=()=>BK.hiCv&&BK.hiN===BK.page?BK.hiCv:$('bkCanvas');
 let bkRsT=0;addEventListener('resize',()=>{clearTimeout(bkRsT);bkRsT=setTimeout(()=>{if(BK.doc&&document.body.classList.contains('v-book'))bkShow(BK.page)},250)});
 $('bkPrev').onclick=()=>bkShow(BK.page-1);$('bkNext').onclick=()=>bkShow(BK.page+1);$('bkNum').onchange=()=>bkShow(+$('bkNum').value);
@@ -1889,7 +1903,7 @@ function bkAudioRefs(d){const out=[];const W=(d.w||[]).map(x=>({t:String(x[0]),b
   const KWD=/^(audio|pista|track|cd|ejemplo|sonido)$/;
   const push=(n,box,...idx)=>{if(overOut(box))return false;out.push({n,b:box});idx.forEach(k=>used.add(k));return true};
   if(W.length){W.forEach((w,i)=>{if(used.has(i))return;const m=w.t.match(/^(.{0,4}?)(\d{1,3})([).,:;]?)$/u);if(!m||margin(w.b))return;const pre=m[1],n=+m[2];
-      if(pre&&((/^\p{L}+$/u.test(pre)&&(pre.length>2||/^(p|pg|n|no|nº|n°|v|vs|x)$/i.test(pre)))||/^[(\[]$/.test(pre)||/^[-–—=+#\/*.,:;'"`´%$&]+$/.test(pre)))return;
+      if(pre&&((/^\p{L}+$/u.test(pre)&&(pre.length>2||/^(p|pg|n|no|nº|n°|v|vs|x)$/i.test(pre)))||/^[(\[]$/.test(pre)||/^[-–—=+\/.,:;%$&]+$/.test(pre)))return;
       const next=W[i+1];
       /* un "número" pegado justo antes de otro número en la misma línea es el parlante mal leído: no es sonido */
       if(!pre&&m[3]&&next&&sameLine(w,next)&&/^\d{1,3}[).,:;]?$/.test(next.t)&&next.b[0]-w.b[2]<.02)return;
@@ -1902,9 +1916,11 @@ function bkAudioRefs(d){const out=[];const W=(d.w||[]).map(x=>({t:String(x[0]),b
       if(prev&&!used.has(i-1)&&!LET.test(prev.t)&&prev.t.length<=3&&sameLine(prev,w)&&w.b[0]-prev.b[2]<.03){if(push(n,[prev.b[0],Math.min(prev.b[1],w.b[1]),w.b[2],Math.max(prev.b[3],w.b[3])],i-1,i))out[out.length-1].ib=prev.b;return}
       /* el parlante leído como letras sueltas (p.ej. «má»): si su dibujo se parece al parlante aprendido, cuenta */
       if(BKTPL&&prev&&!used.has(i-1)&&prev.t.length<=3&&sameLine(prev,w)&&w.b[0]-prev.b[2]<.03&&bkIconCheck(prev.b,w.b)>=.6){if(push(n,[prev.b[0],Math.min(prev.b[1],w.b[1]),w.b[2],Math.max(prev.b[3],w.b[3])],i-1,i))out[out.length-1].ib=prev.b;return}
-      const dl=bkDarkLeft(w.b);if(dl&&dl.r>.07&&dl.r<.6&&!overlapAny(dl.box,w)){if(push(n,[dl.box[0],w.b[1],w.b[2],w.b[3]],i))out[out.length-1].ib=dl.box}})}
+      const dl=bkDarkLeft(w.b);if(dl&&dl.r>.07&&dl.r<.6&&!overlapAny(dl.box,w)){if(push(n,[dl.box[0],w.b[1],w.b[2],w.b[3]],i)){out[out.length-1].ib=dl.box;out[out.length-1].weak=1}}})}
   else (d.nums||[]).forEach(x=>{if(margin(x.b))return;const dl=bkDarkLeft(x.b);if(x.near||(dl&&dl.r>.07&&dl.r<.6))push(x.n,dl?[dl.box[0],x.b[1],x.b[2],x.b[3]]:x.b)});
-  return out.filter(o=>{if(!o.ib)return true;const sc=bkIconCheck(o.ib,o.b);o.sc=sc;return sc>=(BKTPL?.55:0)})}
+  /* forma de parlante siempre; parecido con el aprendido solo se exige a la pista más débil (dibujo suelto a la izquierda) */
+  if(!BKTPL){out.forEach(o=>{if(o.ib)o.sc=bkIconCheck(o.ib,o.b)});bkLearn(out.filter(o=>!o.weak&&o.sc>=0))}
+  return out.filter(o=>{if(!o.ib)return true;const sc=bkIconCheck(o.ib,o.b);o.sc=sc;return sc>=0&&(!BKTPL||sc>=(o.weak?.5:.3))})}
 /* revisa que lo que está a la izquierda del número tenga forma de parlante (y, si ya lo aprendió, que se parezca) */
 function bkBlob(g,w,h,gapMin){let first=-1,last=-1,empty=0;for(let x=0;x<w;x++){let d=false;for(let y=0;y<h;y++)if(g[y*w+x]>.45){d=true;break}
     if(d){if(first<0)first=x;last=x;empty=0}else if(first>=0&&++empty>=gapMin)break}
@@ -1913,7 +1929,7 @@ function bkBlob(g,w,h,gapMin){let first=-1,last=-1,empty=0;for(let x=0;x<w;x++){
 function bkIconCheck(ib,b){const cv=bkHi();if(!cv||!cv.width)return -1;const W=cv.width,H=cv.height,digitH=(b[3]-b[1])*H;
   const x0=Math.max(0,Math.floor(ib[0]*W)),y0=Math.max(0,Math.floor((b[1]-.006)*H)),x1=Math.min(W,Math.ceil(ib[2]*W)),y1=Math.min(H,Math.ceil((b[3]+.006)*H)),w=x1-x0,h=y1-y0;if(w<3||h<3)return -1;
   const g=bkGray(cv,x0,y0,w,h),bl=bkBlob(g,w,h,Math.max(3,Math.round(digitH*.18)));if(!bl)return -1;const{mx,Mx,my,My,dk}=bl;const tw0=Mx-mx+1,th0=My-my+1,asp=tw0/th0,fill=dk/(tw0*th0),hr=th0/Math.max(1,digitH);
-  if(asp<.5||asp>2.2||fill<.15||fill>.8||hr<.55||hr>1.8)return -1;
+  if(asp<.5||asp>2.2||fill<.15||fill>.72||hr<.55||hr>1.8)return -1;
   if(!BKTPL)return 1;const T=BKTPL,N=T.w*T.h;const v=new Float32Array(N);for(let y=0;y<T.h;y++)for(let x=0;x<T.w;x++){const sx=mx+Math.min(tw0-1,Math.floor(x*tw0/T.w)),sy=my+Math.min(th0-1,Math.floor(y*th0/T.h));v[y*T.w+x]=g[sy*w+sx]}
   let a=0,bm=0;for(let i=0;i<N;i++){a+=v[i];bm+=T.d[i]}a/=N;bm/=N;let c=0,na=0,nb=0;for(let i=0;i<N;i++){const p=v[i]-a,q=T.d[i]-bm;c+=p*q;na+=p*p;nb+=q*q}
   return na&&nb?c/Math.sqrt(na*nb):-1}
@@ -1968,7 +1984,12 @@ function bkHot(d){const hot=$('bkHot');hot.replaceChildren();const found=new Map
   const trOf=num=>BK.tracks.find(t=>t.num===num);
   (man.add||[]).forEach(r=>{const t=trOf(r.n);if(t)add(t,r.b,r.n,'',"man")});
   const refs=bkAudioRefs(d);bkLearn(refs);
-  const auto=refs.concat(d.tm&&BKTPL&&d.tm.v===BKTPL.v?d.tm.hits:[]);
+  const fresh=refs.concat(d.tm&&BKTPL&&d.tm.v===BKTPL.v?d.tm.hits:[]).map(r=>({n:r.n,b:r.b}));
+  /* lo que ya se encontró en esta hoja se conserva: una relectura solo puede SUMAR marcas, nunca borrar (borrar es solo tuyo, con toque largo) */
+  const KV=1,keep=(d.keep&&d.keep.v===KV?d.keep.hits:[]).slice();let grew=false;
+  fresh.forEach(r=>{if(!keep.some(k=>k.b[2]>r.b[0]&&k.b[0]<r.b[2]&&k.b[3]>r.b[1]&&k.b[1]<r.b[3])){keep.push(r);grew=true}});
+  if(grew){d.keep={v:KV,hits:keep};bkIdxSet(n,d).catch(()=>{})}
+  const auto=keep;
   auto.forEach(r=>{if((man.del||[]).includes(mkKey(r.b)))return;const t=trOf(r.n);if(t)add(t,r.b,r.n)});
   bkOnPage([...found.values()]);
   if(!BK.tracks.length&&refs.length)bkStat('Trae también los audios (ZIP) para que aparezcan los botones ▶');
@@ -1987,7 +2008,7 @@ $('bkPageW').addEventListener('click',e=>{if(!BK.manual||e.target.closest('.hs,.
   ok.onclick=ev=>{ev.stopPropagation();save()};no.onclick=ev=>{ev.stopPropagation();pk.remove()};inp.onkeydown=ev=>{if(ev.key==='Enter')save()};pk.onclick=ev=>ev.stopPropagation();
   pk.append(inp,ok,no);$('bkHot').append(pk);setTimeout(()=>inp.focus(),50)});
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 42)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 43)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2198,7 +2219,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=42;
+const APP_V=43;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

@@ -1524,7 +1524,7 @@ $('spBGo').onclick=spBSearch;$('spBQ').addEventListener('keydown',e=>{if(e.key==
 
 (function(){const ua=navigator.userAgent;const inApp=/Electron|Claude/i.test(ua)||(!SP_MOBILE&&!SR);if(!ON_PAGES){$('needChrome').hidden=false;$('needChrome').replaceChildren(el('b',{textContent:'Estás en la versión dentro de Claude.'}),document.createTextNode(' Aquí no funcionan Spotify ni el oído propio de la app. La versión completa está en Chrome:'),el('a',{href:'https://eduardo-yanez-c.github.io/desafios-canto/',target:'_blank',rel:'noopener',textContent:'Abrir la app completa ↗',style:'background:#14232a;color:#fff;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700'}))}
   else if(inApp)$('needChrome').hidden=false;
-  $('ncCopy').onclick=async()=>{try{await navigator.clipboard.writeText('https://eduardo-yanez-c.github.io/desafios-canto/');toast('Enlace copiado ✓ Pégalo en Google Chrome')}catch(e){toast('Escribe en Chrome: eduardo-yanez-c.github.io/desafios-canto')}}})();
+  if($('ncCopy'))$('ncCopy').onclick=async()=>{try{await navigator.clipboard.writeText('https://eduardo-yanez-c.github.io/desafios-canto/');toast('Enlace copiado ✓ Pégalo en Google Chrome')}catch(e){toast('Escribe en Chrome: eduardo-yanez-c.github.io/desafios-canto')}}})();
 spStatus();spCallback().then(()=>{spLoadSdk();try{if(document.body.classList.contains('v-spot'))spView()}catch(e){}});
 
 /* ---------- afinador ---------- */

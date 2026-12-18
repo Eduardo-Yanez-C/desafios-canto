@@ -222,6 +222,7 @@ body.docked main{padding-bottom:300px}
 body.docked #counter{bottom:236px}
 @media(max-width:700px){#dock .tune{flex-wrap:wrap}#trace{flex-basis:100%}}
 #pName{font-size:13px;opacity:.8;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pName{font-size:14px;color:#ffd23f;max-width:none;white-space:normal}
 #heard{max-width:1240px;margin:auto;font-size:14px;color:#ffd23f}
 #heard:empty{display:none}
 .piano{position:relative;height:190px;display:flex;user-select:none;-webkit-user-select:none;touch-action:none;margin-top:10px;overflow-x:auto}
@@ -334,7 +335,7 @@ body.docked #counter{bottom:236px}
   <button id="newSong">＋ Nueva canción o desafío</button>
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 10 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 11 · 18 dic</p>
 </div></div>
 <div id="ytBox" hidden><div class="bar"><span>Melodía desde YouTube</span><button id="ytX" class="xbig" style="min-height:40px">✕</button></div><div id="ytFrame"></div></div>
 <div id="dock" hidden>
@@ -358,7 +359,7 @@ body.docked #counter{bottom:236px}
     <input type="range" id="aSpeed" min="5" max="80" value="25" aria-label="Velocidad de avance" style="flex:0 1 110px">
     <button id="bPiano">🎹 Tonos</button>
     <button id="bYt" hidden>▶ Melodía (YouTube)</button>
-    <span id="pName">Sin audio</span>
+    <span id="pName"></span><button id="bAddYt" hidden>＋ Agregar YouTube</button>
   </div>
   <div id="heard" aria-live="polite"></div>
   <audio id="aud" preload="auto"></audio>
@@ -867,7 +868,7 @@ async function idbDo(mode,fn){const d=await idb();return new Promise((ok,no)=>{c
 const fmtT=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
 async function loadAudio(){
   aud.pause();if(objUrl){URL.revokeObjectURL(objUrl);objUrl=null}aud.removeAttribute('src');
-  $('aPlay').disabled=true;$('aSeek').disabled=true;$('pName').textContent='Sin audio';$('aPlay').textContent='▶';
+  $('aPlay').disabled=true;$('aSeek').disabled=true;$('pName').textContent=noAudioMsg();$('aPlay').textContent='▶';
   if(!cur)return;
   try{const v=await idbDo('readonly',st=>st.get(cur));if(v&&v.blob){objUrl=URL.createObjectURL(v.blob);aud.src=objUrl;$('pName').textContent=v.name||'Audio';$('aPlay').disabled=false;$('aSeek').disabled=false}}catch(e){}
 }
@@ -955,7 +956,9 @@ function setDock(on){
   if(on){openLayer(()=>setDock(false));ytSync();drawTrace()}else{ytClose();if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
 }
 $('dClose').onclick=()=>back();
-function ytSync(){const s=songs[cur];$('bYt').hidden=!(s&&s.yt);if(!(s&&s.yt))ytClose()}
+function ytSync(){const s=songs[cur];$('bYt').hidden=!(s&&s.yt);$('bAddYt').hidden=!!(s&&s.yt);if(!objUrl)$('pName').textContent=noAudioMsg();if(!(s&&s.yt))ytClose()}
+function noAudioMsg(){const s=songs[cur];return s&&s.yt?'Sin mp3: toca ▶ Melodía (YouTube) para escucharla, o ♪ Audio para cargar tu mp3 y usar el afinador.':'Sin audio todavía: toca ♪ Audio para elegir el mp3 de tu tablet, o ＋ Agregar YouTube para escucharla desde YouTube.'}
+$('bAddYt').onclick=()=>{back();setTimeout(()=>{openEdit(false);$('fQ').scrollIntoView({block:'center'})},50)};
 function ytClose(){$('ytBox').hidden=true;$('ytFrame').replaceChildren();$('bYt').classList.remove('on')}
 $('bYt').onclick=()=>{const s=songs[cur];if(!s||!s.yt)return;if(!$('ytBox').hidden){ytClose();return}
   const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.yt)+'?playsinline=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.title='YouTube';f.referrerPolicy='strict-origin-when-cross-origin';

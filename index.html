@@ -917,11 +917,18 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
 .scLive{margin:8px 0 0;font-weight:800;color:#e0364a}.scOut{margin-top:10px;overflow-x:auto;border-radius:12px;border:1px solid #e3ecee;background:#fff}.scSvg{display:block;max-width:100%;height:auto}.scEmpty{margin:0;padding:24px;text-align:center;color:#5d6f76}.scInfo{margin:8px 0;color:#5d6f76;font-size:13px}
 @media (max-width:760px){.gmGrid{grid-template-columns:1fr}.twGrid{grid-template-columns:1fr}.twHd{flex-direction:column;text-align:center}.twHear{align-self:center}.twRow{grid-template-columns:1fr 80px auto}}
 @media (prefers-reduced-motion:reduce){.twAv i,.twPoly{animation:none}}
+/* v90 · mapa: pinta la parte elegida y se desvanece */
+#lines .secFl{position:relative;overflow:visible!important;animation:secFade 2.4s ease-out forwards;border-radius:12px}
+@keyframes secFade{0%{background:color-mix(in srgb,var(--sc) 38%,transparent);box-shadow:inset 6px 0 0 var(--sc)}60%{background:color-mix(in srgb,var(--sc) 22%,transparent);box-shadow:inset 6px 0 0 var(--sc)}100%{background:transparent;box-shadow:inset 6px 0 0 transparent}}
+#lines .secTag{position:absolute;left:2px;text-indent:0;top:-13px;z-index:3;background:var(--sc);color:#fff;font:800 12px/1 Sora,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none;animation:secTagA 2.6s ease-out forwards}
+@keyframes secTagA{0%{opacity:0;transform:translateY(6px) scale(.9)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+#songMap span.secHit{animation:secHit .5s ease-out}@keyframes secHit{40%{transform:scale(1.12);filter:brightness(1.2)}}
+@media (prefers-reduced-motion:reduce){#lines .secFl{animation-duration:3s}}
 </style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v89 <small>202612201752</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v90 <small>202612201824</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1328,7 +1335,7 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 89 · 20 dic 17:52</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 90 · 20 dic 18:24</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -3308,7 +3315,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=89;
+const APP_V=90;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3671,7 +3678,13 @@ function songSections(s){const L=parse(s.text),T=times(),keys=L.map(ln=>ln.words
 function songMapUI(){const M=$('songMap'),s=songs[cur];if(!s)return;const secs=songSections(s);M.hidden=secs.length<2;M.replaceChildren();if(M.hidden)return;
   secs.forEach(x=>{const e=el('span',{textContent:x.n,title:x.n+(x.a>=0?' · versos '+(x.a+1)+'–'+(x.b+1):'')});e.style.setProperty('--c',SECC[x.t]);e.style.setProperty('--w',Math.max(1,x.dur));e.dataset.a=x.a;e.dataset.b=x.b;let lp=0;
     e.onpointerdown=()=>{lp=setTimeout(()=>{lp=0;const v=prompt('Nombre de esta parte:',x.n);if(v==null||x.a<0)return;s.sec=s.sec||{};if(v.trim())s.sec[x.a]=v.trim();else delete s.sec[x.a];touch(cur);songMapUI()},550)};e.onpointerup=e.onpointerleave=()=>{if(lp){clearTimeout(lp);lp=0}};e.oncontextmenu=ev=>ev.preventDefault();
-    e.onclick=()=>{if(x.a<0){if(!$('dock').hidden)seekSec(0);return}if(!$('dock').hidden&&times())goVerse(x.a);else{const row=$('lines').children[x.a];row&&row.scrollIntoView({behavior:'smooth',block:'center'})}};M.append(e)})}
+    e.onclick=()=>{try{secFlash(x,e)}catch(err){}if(x.a<0){if(!$('dock').hidden)seekSec(0);return}if(!$('dock').hidden&&times())goVerse(x.a);else{const row=$('lines').children[x.a];row&&row.scrollIntoView({behavior:'smooth',block:'center'})}};M.append(e)})}
+function secFlash(x,chip){const c=getComputedStyle(chip).getPropertyValue('--c').trim()||'#ff5a4e',L=$('lines');L.querySelectorAll('.secFl').forEach(r=>{r.classList.remove('secFl');r.querySelectorAll('.secTag').forEach(t=>t.remove())});
+  chip.classList.remove('secHit');void chip.offsetWidth;chip.classList.add('secHit');
+  const a=x.a<0?0:x.a,b=x.a<0?0:x.b,first=L.children[a];if(!first)return;const desc={coro:'la parte que se repite',verso:'cuenta la historia',puente:'cambia antes del final',final:'cierre de la canción',intro:'antes de que entres a cantar'}[x.t]||'';
+  for(let l=a;l<=b;l++){const r=L.children[l];if(!r)continue;r.style.setProperty('--sc',c);r.classList.remove('secFl');void r.offsetWidth;r.classList.add('secFl')}
+  const tag=el('span',{className:'secTag',textContent:x.n+(desc?' · '+desc:'')+(x.a>=0?(()=>{const P=parse(songs[cur].text),n=k=>P.slice(0,k+1).filter(q=>q.words.length).length,A=n(x.a),B=n(x.b);return A===B?' · verso '+A:' · versos '+A+'–'+B})():'')});tag.style.setProperty('--sc',c);first.prepend(tag);
+  first.scrollIntoView({behavior:'smooth',block:'center'});clearTimeout(secFlash.t);secFlash.t=setTimeout(()=>{L.querySelectorAll('.secFl').forEach(r=>r.classList.remove('secFl'));L.querySelectorAll('.secTag').forEach(t=>t.remove())},2600)}
 function songMapMark(l){document.querySelectorAll('#songMap span').forEach(e=>e.classList.toggle('on',+e.dataset.a<=l&&l<=+e.dataset.b))}
 /* ===== 🧑‍🏫 entrenador que escucha: qué pasó en la grabación ===== */
 function coachFeedback(dur){const s=songs[cur];if(!s)return null;const items=[],L=parse(s.text);let good=0;

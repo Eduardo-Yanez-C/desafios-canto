@@ -533,9 +533,9 @@ body:not(.hasSp) .spOnly{display:none!important}
 #dock .dtool em{font-style:normal}#dock .dtool b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#ff5a4e;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px}#dock .dtool b:empty{display:none}
 #dock #bRec.on{background:#e0364a!important;animation:micPulse 1.2s infinite}#dock #bLoop.on{background:#8e5bd6!important;color:#fff}
 @media(max-width:1180px){#dock .dtool em{display:none}#dock .dtool{padding:0 10px}}
-#lines .ln.loopL{box-shadow:inset 4px 0 0 #8e5bd6;background:rgba(142,91,214,.08)}body.pickloop #lines .ln:not(.blank){cursor:pointer;outline:2px dashed rgba(142,91,214,.45);outline-offset:2px}
+#lines .ln.loopL{box-shadow:inset 4px 0 0 #8e5bd6;background:rgba(142,91,214,.08)}body.pickloop #lines .ln:not(.blank){cursor:pointer;outline:2px dashed rgba(142,91,214,.45);outline-offset:2px}body.pickloop #lines .ln.loopL{background:rgba(142,91,214,.18);outline:2px solid #8e5bd6}
 #loopBar{position:fixed;z-index:62;left:50%;top:76px;transform:translateX(-50%);background:#8e5bd6;color:#fff;border-radius:999px;padding:8px 10px 8px 16px;font-weight:800;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#loopBar[hidden]{display:none}#loopBar button{min-height:34px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;padding:0 12px}
+#loopBar[hidden]{display:none}#loopBar button[hidden]{display:none}#loopBar .go{background:#fff!important;color:#5b2fa8!important}#loopBar .go:disabled{opacity:.5}#loopBar button{min-height:34px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;padding:0 12px}
 #pRecs>div{max-width:620px}.recRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 .recRow .ti{flex:1 1 200px}.recRow .ti small{display:block;color:#5d6f76}#pRecs .recRow button{width:auto;margin:0;min-height:40px;padding:0 12px;background:#eef3f5;color:#20313a;font-weight:800;justify-content:center}
 #pRecs .recRow button.pl{background:#1db97a;color:#fff}#pRecs .recRow button.pf.on{background:#ffd23f}#pRecs .recRow button.dl{background:#ffe1e5;color:#b81d33}
@@ -572,6 +572,21 @@ body:not(.hasSp) .spOnly{display:none!important}
 #micLvl i{position:absolute;left:0;right:0;bottom:0;height:0;background:#fff;border-radius:4px;transition:height .08s}
 #dOpts{max-width:1240px;margin:6px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
 #dOpts[hidden]{display:none!important}
+/* v64: barra de herramientas de Practicar */
+#dock .dtools{display:flex;gap:8px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px}#dock .dtools::-webkit-scrollbar{display:none}
+#dock .tl{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:84px;height:62px;min-height:62px;padding:5px 4px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#e8f2f5;font-weight:700;font-size:11.5px;line-height:1.1;box-shadow:none;transition:transform .12s,background .2s,border-color .2s}
+#dock .tl em{font-style:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#dock .tl .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--c);box-shadow:0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+#dock .tl:hover{border-color:rgba(255,255,255,.3)}#dock .tl:active{transform:scale(.94)}
+#dock .tl.on{background:var(--c)!important;border-color:transparent;color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.18)!important}#dock .tl.on .ti{background:rgba(255,255,255,.22);box-shadow:none}
+#dock .tl b{position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;border-radius:10px;background:#ff5a4e;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #0d2f39}#dock .tl b:empty{display:none}
+#dock .tl .recDot{width:12px;height:12px;border-radius:50%;background:#fff;display:block}#dock #bRec.on .recDot{border-radius:3px}
+#dock #bRec.on{animation:micPulse 1.2s infinite}
+#dock .dsing{align-items:center}#dock #bSing{min-height:62px;border-radius:16px;padding:0 18px}
+#dock .tbox{flex:0 0 auto}#dock #trace{flex:1 1 0;min-width:120px}
+@media(max-width:1499px){#dock .tbox{display:none}}
+@media(max-width:900px){#dock .dtools{flex-basis:100%;order:3}#dock #bSing{flex:1 1 auto;justify-content:center}#trace{flex:1 1 100%}}
+
 .ogrp{background:rgba(255,255,255,.06);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start}
 .ogrp h5{flex-basis:100%;margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
 .nudge{display:inline-flex;align-items:center;gap:6px}#offLbl{font-size:13px;min-width:104px;text-align:center}
@@ -596,7 +611,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v63</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v64</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -818,7 +833,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 63 · 19 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 64 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -828,13 +843,20 @@ body:not(.hasSp) .spOnly{display:none!important}
     <button id="bSpPick" class="spOnly" hidden type="button">🎧 Escuchar con Spotify</button>
     <button id="aPlay" class="ic bigplay" disabled aria-label="Reproducir">▶</button>
     <div class="seekw"><input type="range" id="aSeek" min="0" max="1000" value="0" aria-label="Posición" disabled><span class="tm" id="aTime">0:00 / 0:00</span></div>
-    <button id="bRec" class="dtool" type="button" title="Grabarme cantando"><span>⏺</span><em>Grabarme</em></button><button id="bLoop" class="dtool" type="button" title="Repetir un trozo"><span>🔁</span><em>Repetir trozo</em></button><button id="bPitchRep" class="dtool" type="button" title="Mi afinación por verso"><span>📊</span><em>Afinación</em></button><button id="bRecs" class="dtool" type="button" title="Mis grabaciones"><span>🎙</span><em>Grabaciones</em><b id="recN"></b></button>
     <button id="bOpts" class="ghostd" aria-expanded="false">⚙ Opciones</button>
     <button id="dClose" class="xbig" aria-label="Cerrar práctica">✕</button>
   </div>
   <div class="drow dsing">
     <button id="bSing" type="button"><span class="mic">🎤</span><span id="singTxt">Cantar conmigo</span><span id="micLvl"><i></i></span></button>
-    <button id="bBreathP" type="button" aria-pressed="false" title="En cada marca ' la música se detiene para que respires"><span style="font-size:17px">🫁</span><span id="bpTxt">Pausas para respirar</span></button><button id="bNoVox" type="button" title="Bajar la voz del cantante"><span style="font-size:17px">🔇</span><span id="voxTxt" style="display:inline-block;width:76px;text-align:left">Quitar voz</span></button><button id="bKarPick" type="button" class="spOnly" title="Elegir la versión karaoke">🎚 Versión</button>
+    <div class="dtools">
+      <button id="bLoop" class="tl" style="--c:#8e5bd6" type="button" title="Elige versos de la letra y se repiten"><span class="ti">🔁</span><em>Repetir trozo</em></button>
+      <button id="bRec" class="tl" style="--c:#e0364a" type="button" title="Grabarme cantando"><span class="ti"><i class="recDot"></i></span><em>Grabarme</em></button>
+      <button id="bRecs" class="tl" style="--c:#14a38b" type="button" title="Mis grabaciones"><span class="ti">🎧</span><em>Grabaciones</em><b id="recN"></b></button>
+      <button id="bBreathP" class="tl" style="--c:#2fa8e0" type="button" aria-pressed="false" title="En cada marca ' la música se detiene para que respires"><span class="ti">🫁</span><em id="bpTxt">Respirar</em></button>
+      <button id="bNoVox" class="tl" style="--c:#6d5cff" type="button" title="Bajar la voz del cantante"><span class="ti">🔇</span><em id="voxTxt">Quitar voz</em></button>
+      <button id="bKarPick" class="tl spOnly" style="--c:#5d7480" type="button" title="Elegir la versión karaoke"><span class="ti">🎚</span><em>Versión</em></button>
+      <button id="bPitchRep" class="tl" style="--c:#f29d12" type="button" title="Mi afinación por verso"><span class="ti">📈</span><em>Afinación</em></button>
+    </div>
     <div class="tbox"><small>Tú cantas</small><b id="tYou">–</b><span id="tCents"></span></div>
     <div class="tbox"><small id="tSongL">La canción</small><b id="tSong">–</b><span id="tMsg"></span></div>
     <canvas id="trace" aria-label="Gráfico de tu nota y la de la canción"></canvas>
@@ -1083,7 +1105,7 @@ function btPick(g,l,i){$('btPick')?.remove();const s=songs[cur],k=l+':'+i,curT=(
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!P.contains(ev.target)){P.remove();document.removeEventListener('pointerdown',f,true)}},true),0)}
 let bpOn=false;try{bpOn=localStorage.getItem('canto.bp')==='1'}catch(e){}
 const brDone=new Set();let brT=0,brBusy=null,brLastT=0;
-function bpUI(){const b=$('bBreathP');if(!b)return;b.classList.toggle('on',bpOn);b.setAttribute('aria-pressed',bpOn);b.querySelector('#bpTxt').textContent=bpOn?'Pausas: sí':'Pausas para respirar'}
+function bpUI(){const b=$('bBreathP');if(!b)return;b.classList.toggle('on',bpOn);b.setAttribute('aria-pressed',bpOn);b.querySelector('#bpTxt').textContent=bpOn?'Respirar ✓':'Respirar'}
 function brMarksBetween(l0,i0,l,i){const s=songs[cur];if(!s)return null;const L=parse(s.text);
   /* marcas que el cursor acaba de pasar: desde la palabra siguiente a la anterior hasta la actual */
   let from=(l0===l&&i0>=0)?i0+1:0;if(l0===l&&i<i0)return null;for(let k=from;k<=i;k++)if(L[l]&&L[l].marks.has(k))return{l,i:k,t:(s.bt&&s.bt[l+':'+k])||'normal'};return null}
@@ -1773,6 +1795,7 @@ $('bMore').onclick=()=>openPop('pMore');
 
 /* ---------- panel practicar ---------- */
 function setDock(on){
+  if(on){if(srcSel==='yt')srcSel='sp';spAutoLink()}
   $('dock').hidden=!on;document.body.classList.toggle('docked',on);$('bMusic').classList.toggle('on',on);$('bMusic').setAttribute('aria-pressed',on);
   if(on){openLayer(()=>setDock(false));ytSync();updUI();drawTrace();clearInterval(uiT);uiT=setInterval(()=>{const k=srcNow();if(k==='sp'&&Date.now()-spLastPoll>(spSt.playing?900:2500))spPoll();if(k==='yt'||k==='sp')updUI()},300)}else{ytClose();setOpts(false);if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
 }
@@ -1926,6 +1949,12 @@ $('spTest').onclick=async()=>{const s=songs[cur];if(!s||!s.sp){toast('Primero el
 function showSpSel(){const b=$('spSel');b.replaceChildren();b.hidden=!spPick;if(!spPick)return;
   if(spPick.img){const im=new Image();im.src=spPick.img;im.alt='';b.append(im)}
   const t=el('div',{},el('b',{textContent:'🎧 '+spPick.name}),el('span',{textContent:spPick.artist+' · se escuchará desde Spotify'}));const x=el('button',{className:'ic',textContent:'✕',title:'Quitar Spotify'});x.onclick=()=>{spPick=null;showSpSel()};t.style.flex='1';b.append(t,x)}
+
+/* Spotify primero: si la canción no tiene Spotify, la busco sola por su nombre (una vez) */
+async function spAutoLink(){const SP_AUTO=spAutoLink.done||(spAutoLink.done=new Set()),s=songs[cur];if(!s||s.sp||!spOn()||SP_AUTO.has(cur)||!s.title)return;SP_AUTO.add(cur);const id=cur;
+  try{const q=(s.title+' '+(s.artist||'')).trim(),j=await spApi('/search?'+new URLSearchParams({q,type:'track',limit:'1'})),it=j&&j.tracks&&j.tracks.items&&j.tracks.items[0];if(!it||cur!==id||songs[id].sp)return;
+    const c=spClean({uri:it.uri,name:it.name,artist:(it.artists||[]).map(a=>a.name).join(', '),dur:(it.duration_ms||0)/1000,img:((it.album&&it.album.images)||[]).slice(-1)[0]?.url||''});if(!c)return;
+    songs[id].sp=c;touch(id);if(!isPlaying())srcSel='sp';updUI();toast('🎧 Sonará con Spotify: '+c.name+' — '+c.artist+' (si no es, cámbiala en ⚙ Opciones)')}catch(e){console.warn('spAuto',e)}}
 async function spSearch(q,box,onPick){
   box.replaceChildren(el('p',{textContent:'Buscando…'}));
   try{const j=await spApi('/search?'+new URLSearchParams({q,type:'track',limit:'10'}));box.replaceChildren();
@@ -2415,7 +2444,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 63)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 64)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2640,7 +2669,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=63;
+const APP_V=64;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2712,7 +2741,7 @@ let syLoading=null;
 function syLoad(){return syLoading||(syLoading=(async()=>{for(const f of['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await libLoad(FBV+f);
   if(!firebase.apps.length)firebase.initializeApp(FB_CFG);SY.db=firebase.firestore();
   firebase.auth().onAuthStateChanged(u=>{SY.unsub.forEach(f=>{try{f()}catch(e){}});SY.unsub=[];SY.user=u||null;SY.err='';
-    if(u){try{SY.pushed=JSON.parse(localStorage.getItem('canto.sync.p.'+u.uid)||'{}')}catch(e){SY.pushed={}}SY.first=localStorage.getItem('canto.sync.uid')!==u.uid;syListen()}
+    if(u){try{SY.pushed=JSON.parse(localStorage.getItem('canto.sync.p.'+u.uid)||'{}')}catch(e){SY.pushed={}}SY.first=localStorage.getItem('canto.sync.uid')!==u.uid;syListen();rcListen()}
     syUI()});
   try{await firebase.auth().getRedirectResult()}catch(e){}})())}
 {const N=$('nav');N.addEventListener('wheel',e=>{if(N.scrollWidth>N.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){N.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -2816,46 +2845,89 @@ const REC={mr:null,stream:null,chunks:[],t0:0,mt0:null,timer:0,on:false};
 function seekSec(t){const k=srcNow();t=Math.max(0,t);if(k==='mp3')aud.currentTime=t;else if(k==='yt'&&ytOk())yt.seekTo(t,true);else if(k==='sp')spSeek(t)}
 async function recStart(){try{REC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('⚠ Necesito permiso del micrófono para grabarte');return}
   const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
-  try{REC.mr=new MediaRecorder(REC.stream,mt?{mimeType:mt}:undefined)}catch(e){toast('⚠ Este navegador no puede grabar');REC.stream.getTracks().forEach(t=>t.stop());return}
+  try{REC.mr=new MediaRecorder(REC.stream,mt?{mimeType:mt,audioBitsPerSecond:64000}:{audioBitsPerSecond:64000})}catch(e){toast('⚠ Este navegador no puede grabar');REC.stream.getTracks().forEach(t=>t.stop());return}
   REC.chunks=[];REC.mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};REC.mr.onstop=recDone;REC.mr.start(1000);
   REC.on=true;REC.t0=Date.now();REC.mt0=isPlaying()?mediaTime():null;$('bRec').classList.add('on');
-  const tick=()=>{$('bRec').querySelector('em').textContent='Parar '+fmtT((Date.now()-REC.t0)/1000);$('bRec').querySelector('span').textContent='⏹'};tick();REC.timer=setInterval(tick,500);
+  const tick=()=>{$('bRec').querySelector('em').textContent='Parar '+fmtT((Date.now()-REC.t0)/1000)};tick();REC.timer=setInterval(tick,500);
   toast(isPlaying()?'⏺ Grabando… canta con la canción (mejor con audífonos)':'⏺ Grabando… tip: pon la música con ▶ para luego compararte')}
-function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.timer);try{REC.mr.stop()}catch(e){}REC.stream&&REC.stream.getTracks().forEach(t=>t.stop());$('bRec').classList.remove('on');$('bRec').querySelector('em').textContent='Grabarme';$('bRec').querySelector('span').textContent='⏺'}
+function recStop(){if(!REC.on)return;REC.on=false;clearInterval(REC.timer);try{REC.mr.stop()}catch(e){}REC.stream&&REC.stream.getTracks().forEach(t=>t.stop());$('bRec').classList.remove('on');$('bRec').querySelector('em').textContent='Grabarme'}
 async function recDone(){const blob=new Blob(REC.chunks,{type:(REC.mr&&REC.mr.mimeType)||'audio/webm'});const dur=(Date.now()-REC.t0)/1000;if(dur<1.2||!blob.size){toast('Grabación muy corta, no la guardé');return}
   const id='r'+Date.now().toString(36),sg=songs[cur];try{await fput('rec.'+id,blob)}catch(e){toast('⚠ No pude guardar la grabación');return}
-  RECS.unshift({id,song:cur,title:(sg&&sg.title)||'Práctica libre',t:Date.now(),dur,mt0:REC.mt0,src:srcNow(),prof:false});recSave();toast('✓ Grabación guardada · mírala en 🎙 Grabaciones');}
+  RECS.unshift({id,song:cur,title:(sg&&sg.title)||'Práctica libre',t:Date.now(),dur,mt0:REC.mt0,src:srcNow(),prof:false});recSave();toast(SY.user?'✓ Grabación guardada · ☁ subiéndola a tu cuenta':'✓ Grabación guardada · mírala en 🎙 Grabaciones');rcSync()}
 $('bRec').onclick=()=>REC.on?recStop():recStart();
 let recAud=null;function recStopPlay(){if(recAud){recAud.pause();URL.revokeObjectURL(recAud.src);recAud=null}}
-async function recPlay(r,withSong){recStopPlay();const b=await fget('rec.'+r.id);if(!b){toast('No encontré el audio de esta grabación');return}recAud=new Audio(URL.createObjectURL(b));
+async function recPlay(r,withSong){recStopPlay();const b=await recGet(r);if(!b)return;if(!b){toast('No encontré el audio de esta grabación');return}recAud=new Audio(URL.createObjectURL(b));
   if(withSong){if(r.song!==cur&&songs[r.song]){cur=r.song;render()}if(r.mt0==null||!srcNow()){toast('Esta grabación no tiene la canción guardada: suena solo tu voz')}else{seekSec(r.mt0);if(!isPlaying())$('aPlay').click()}}
   else if(isPlaying())$('aPlay').click();
   const me=recAud;recAud.play().catch(()=>{});recAud.onended=()=>{if(recAud!==me)return;if(withSong&&isPlaying()&&!LOOP.on)$('aPlay').click();recRender()};recRender()}
 function recRender(){const L=$('recList');L.replaceChildren();if(!RECS.length){L.append(el('p',{textContent:'Aún no tienes grabaciones. En 🎤 Practicar toca ⏺ Grabarme.'}));return}
   RECS.forEach(r=>{const row=el('div',{className:'recRow'}),d=new Date(r.t);
-    row.append(el('div',{className:'ti'},el('b',{textContent:r.title}),el('small',{textContent:d.toLocaleDateString('es',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+' · '+fmtT(r.dur)})));
+    row.append(el('div',{className:'ti'},el('b',{textContent:r.title}),el('small',{textContent:d.toLocaleDateString('es',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+' · '+fmtT(r.dur)+rcTag(r)})));
     const b1=el('button',{type:'button',className:'pl',textContent:'▶ Mi voz'});b1.onclick=()=>recPlay(r,false);
     const b2=el('button',{type:'button',className:'pl',textContent:'▶ Con la canción'});b2.onclick=()=>recPlay(r,true);b2.hidden=r.mt0==null;
-    const b3=el('button',{type:'button',className:'pf'+(r.prof?' on':''),textContent:r.prof?'⭐ Para el profe':'☆ Para el profe'});b3.onclick=()=>{r.prof=!r.prof;recSave();recRender();if(r.prof)toast('⭐ Quedó en tu lista para el profe')};
-    const b4=el('button',{type:'button',textContent:'⤓'});b4.title='Descargar';b4.onclick=async()=>{const b=await fget('rec.'+r.id);if(!b)return;const a=el('a',{href:URL.createObjectURL(b),download:r.title.replace(/[^\wáéíóúñ ]/gi,'')+' '+new Date(r.t).toISOString().slice(0,10)+(b.type.includes('mp4')?'.m4a':'.webm')});document.body.append(a);a.click();a.remove()};
+    const b3=el('button',{type:'button',className:'pf'+(r.prof?' on':''),textContent:r.prof?'⭐ Para el profe':'☆ Para el profe'});b3.onclick=()=>{r.prof=!r.prof;recSave();rcMetaPush(r);recRender();if(r.prof)toast('⭐ Quedó en tu lista para el profe')};
+    const b4=el('button',{type:'button',textContent:'⤓'});b4.title='Descargar';b4.onclick=async()=>{const b=await recGet(r);if(!b)return;const a=el('a',{href:URL.createObjectURL(b),download:r.title.replace(/[^\wáéíóúñ ]/gi,'')+' '+new Date(r.t).toISOString().slice(0,10)+(b.type.includes('mp4')?'.m4a':'.webm')});document.body.append(a);a.click();a.remove()};
     const b5=el('button',{type:'button',className:'dl',textContent:'🗑'});let arm=0;b5.onclick=async()=>{if(Date.now()-arm>3000){arm=Date.now();b5.textContent='¿Borrar?';setTimeout(()=>b5.textContent='🗑',3000);return}
-      RECS=RECS.filter(x=>x!==r);recSave();try{await idbDo('readwrite',st=>st.delete('rec.'+r.id))}catch(e){}recRender()};
+      RECS=RECS.filter(x=>x!==r);recSave();try{await idbDo('readwrite',st=>st.delete('rec.'+r.id))}catch(e){}rcGone(r);recRender()};
     row.append(b1,b2,b3,b4,b5);L.append(row)})}
 $('bRecs').onclick=()=>{recRender();openPop('pRecs')};recSave();
-/* 🔁 repetir trozo */
-const LOOP={on:false,pick:0,l1:-1,l2:-1,a:0,b:0,n:0};
-function loopBar(){let b=$('loopBar');if(!b){b=el('div',{id:'loopBar'});b.append(el('span'),el('button',{type:'button',textContent:'✕ Salir',onclick:()=>loopOff()}));document.body.append(b)}return b}
-function loopMark(){document.querySelectorAll('#lines .ln.loopL').forEach(x=>x.classList.remove('loopL'));if(LOOP.l1<0)return;const rows=$('lines').children,lo=Math.min(LOOP.l1,LOOP.l2<0?LOOP.l1:LOOP.l2),hi=Math.max(LOOP.l1,LOOP.l2<0?LOOP.l1:LOOP.l2);for(let k=lo;k<=hi;k++)rows[k]&&rows[k].classList.add('loopL')}
-function loopOff(){LOOP.on=false;LOOP.pick=0;LOOP.l1=LOOP.l2=-1;document.body.classList.remove('pickloop');$('bLoop').classList.remove('on');loopMark();const b=$('loopBar');if(b)b.hidden=true}
-$('bLoop').onclick=()=>{if(LOOP.on||LOOP.pick){loopOff();return}const T=times();if(!T){toast('Primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola');return}
-  LOOP.pick=1;document.body.classList.add('pickloop');$('bLoop').classList.add('on');const b=loopBar();b.hidden=false;b.firstChild.textContent='🔁 Toca el verso donde EMPIEZA el trozo'};
-$('lines').addEventListener('click',e=>{if(!LOOP.pick)return;const ln=e.target.closest('.ln');if(!ln||ln.classList.contains('blank'))return;e.stopImmediatePropagation();e.preventDefault();
-  const l=[...$('lines').children].indexOf(ln);if(LOOP.pick===1){LOOP.l1=l;LOOP.pick=2;loopMark();loopBar().firstChild.textContent='🔁 Ahora toca el verso donde TERMINA';return}
-  LOOP.l2=l;if(LOOP.l2<LOOP.l1)[LOOP.l1,LOOP.l2]=[LOOP.l2,LOOP.l1];LOOP.pick=0;document.body.classList.remove('pickloop');loopMark();
-  const T=times(),off=+songs[cur].off||0,sh=altShift();let a=null;for(let k=LOOP.l1;k>=0&&a==null;k--)a=T[k];a=a==null?0:a;let b=null;for(let k=LOOP.l2+1;k<T.length&&b==null;k++)b=T[k];if(b==null)b=(T[LOOP.l2]??a)+7;
-  LOOP.a=Math.max(0,a-off+sh-.4);LOOP.b=b-off+sh-.1;LOOP.n=0;LOOP.on=true;loopBar().firstChild.textContent='🔁 Versos '+(LOOP.l1+1)+(LOOP.l2>LOOP.l1?'–'+(LOOP.l2+1):'')+' · repitiendo';
-  recStopPlay();brDone.clear();seekSec(LOOP.a);if(!isPlaying())$('aPlay').click();toast('🔁 Repito este trozo hasta que toques ✕ Salir. Para más lento: ⚙ Opciones → velocidad (mp3 o YouTube)')},true);
-setInterval(()=>{if(!LOOP.on||!isPlaying())return;const t=mediaTime();if(t>=LOOP.b||t<LOOP.a-2){LOOP.n++;brDone.clear();seekSec(LOOP.a);loopBar().firstChild.textContent='🔁 Versos '+(LOOP.l1+1)+(LOOP.l2>LOOP.l1?'–'+(LOOP.l2+1):'')+' · vuelta '+(LOOP.n+1)}},120);
+
+/* ===== ☁ Grabaciones en tu cuenta (Firestore, en trozos de 700 KB; sin costo en el plan gratis) ===== */
+const RC_CH=700000,RC={busy:false,warn:0};
+function rcCol(){return syBase().collection('recs')}
+function rcMeta(r){const {id,song,title,t,dur,mt0,src,prof,mime,size,n}=r;return JSON.stringify({id,song,title,t,dur,mt0,src,prof,mime,size,n})}
+function rcTag(r){if(r.upg!=null)return' · ⏳ subiendo '+Math.round(r.upg*100)+'%';if(r.up)return' · ☁ en tu cuenta';return SY.user?' · ⏳ por subir':' · 📱 solo en este equipo'}
+function rcPaint(){if($('pRecs').classList.contains('open'))recRender()}
+async function rcUp(r){const b=await fget('rec.'+r.id);if(!b)return;const u8=new Uint8Array(await b.arrayBuffer()),n=Math.max(1,Math.ceil(u8.length/RC_CH)),ref=rcCol().doc(r.id);
+  r.upg=0;rcPaint();try{for(let i=0;i<n;i++){await ref.collection('c').doc(String(i)).set({b:firebase.firestore.Blob.fromUint8Array(u8.slice(i*RC_CH,(i+1)*RC_CH))});r.upg=(i+1)/n;rcPaint()}
+    r.mime=b.type;r.size=u8.length;r.n=n;r.mu=Date.now();await ref.set({m:rcMeta(r),n,u:r.mu});r.up=true}finally{delete r.upg}recSave();rcPaint()}
+async function rcSync(){if(RC.busy||!SY.user||!SY.db)return;if(!navigator.onLine)return;RC.busy=true;
+  try{for(const r of [...RECS].reverse()){if(r.up||!RECS.includes(r))continue;await rcUp(r)}}
+  catch(e){console.warn('rc',e);if(Date.now()-RC.warn>60000){RC.warn=Date.now();toast('⚠ No pude subir una grabación a tu cuenta. Reintento después.')}setTimeout(rcSync,30000)}
+  finally{RC.busy=false;rcPaint()}}
+async function rcMetaPush(r){if(!r.up||!SY.user)return;r.mu=Date.now();recSave();try{await rcCol().doc(r.id).set({m:rcMeta(r),n:r.n||1,u:r.mu})}catch(e){console.warn('rc meta',e)}}
+async function rcGone(r){if(!r.up||!SY.user)return;try{await rcCol().doc(r.id).set({gone:true,u:Date.now()});for(let i=0;i<(r.n||1);i++)await rcCol().doc(r.id).collection('c').doc(String(i)).delete()}catch(e){console.warn('rc gone',e)}}
+async function recGet(r){let b=null;try{b=await fget('rec.'+r.id)}catch(e){}if(b)return b;
+  if(!r.up){toast('No encontré el audio de esta grabación');return null}
+  if(!SY.user){toast('☁ Esta grabación está en tu cuenta: entra con ☁ para escucharla');return null}
+  toast('☁ Trayendo tu grabación desde tu cuenta…');
+  try{const ref=rcCol().doc(r.id),parts=[];for(let i=0;i<(r.n||1);i++){const d=await ref.collection('c').doc(String(i)).get();if(!d.exists)throw new Error('falta la parte '+i);parts.push(d.data().b.toUint8Array())}
+    b=new Blob(parts,{type:r.mime||'audio/webm'});try{await fput('rec.'+r.id,b)}catch(e){}return b}
+  catch(e){console.warn('rc down',e);toast(navigator.onLine?'⚠ No pude traer la grabación de tu cuenta':'Sin internet: esta grabación está en tu cuenta y aún no en este equipo');return null}}
+function rcListen(){let first=true;SY.unsub.push(rcCol().onSnapshot(snap=>{let ch=false;
+  snap.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const id=c.doc.id,x=c.doc.data()||{},i=RECS.findIndex(r=>r.id===id);
+    if(x.gone){if(i>=0){RECS.splice(i,1);ch=true;idbDo('readwrite',st=>st.delete('rec.'+id)).catch(()=>{})}return}
+    let m;try{m=JSON.parse(x.m)}catch(e){return}m.up=true;m.n=x.n||m.n||1;m.mu=x.u||0;
+    if(i<0){RECS.push(m);ch=true}else{const r=RECS[i];if(!r.up){r.up=true;r.n=m.n;r.mime=m.mime;ch=true}if((x.u||0)>(r.mu||0)){Object.assign(r,m);ch=true}}});
+  if(ch){RECS.sort((a,b)=>b.t-a.t);recSave();rcPaint()}if(first){first=false;rcSync()}},e=>console.warn('rc listen',e)))}
+addEventListener('online',()=>{if(SY.user)rcSync()});
+/* 🔁 repetir trozo: tocas uno o varios versos (pueden estar separados) y se repiten en orden */
+const LOOP={on:false,pick:false,sel:new Set(),segs:[],i:0,n:0,skip:0};
+function loopBar(){let b=$('loopBar');if(!b){b=el('div',{id:'loopBar'});const go=el('button',{type:'button',className:'go',id:'lpGo',textContent:'▶ Repetir'}),ed=el('button',{type:'button',id:'lpEd',textContent:'✏ Cambiar'}),x=el('button',{type:'button',textContent:'✕ Salir'});
+    go.onclick=()=>loopStart();ed.onclick=()=>loopPick();x.onclick=()=>loopOff();b.append(el('span'),go,ed,x);document.body.append(b)}return b}
+function loopTxt(t){const b=loopBar();b.hidden=false;b.firstChild.textContent=t;$('lpGo').hidden=!LOOP.pick;$('lpGo').disabled=!LOOP.sel.size;$('lpEd').hidden=LOOP.pick}
+function loopMark(){const rows=$('lines').children;[...rows].forEach((r,k)=>r.classList.toggle('loopL',LOOP.sel.has(k)))}
+function loopOff(){LOOP.on=false;LOOP.pick=false;LOOP.sel.clear();document.body.classList.remove('pickloop');$('bLoop').classList.remove('on');loopMark();const b=$('loopBar');if(b)b.hidden=true}
+function loopPick(first){if(!times()){toast('Para repetir un trozo, primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola');return}
+  LOOP.on=false;LOOP.pick=true;if(first!=null)LOOP.sel.add(first);document.body.classList.add('pickloop');$('bLoop').classList.add('on');loopMark();loopSelTxt()}
+function loopSelTxt(){const n=LOOP.sel.size;loopTxt(n?'🔁 '+n+(n>1?' versos elegidos':' verso elegido')+' · puedes tocar más':'🔁 Toca en la letra los versos que quieres repetir')}
+function loopName(){const L=[...LOOP.segs].map(g=>g.l1===g.l2?String(g.l1+1):(g.l1+1)+'–'+(g.l2+1));return (L.length>1||LOOP.segs[0].l2>LOOP.segs[0].l1?'Versos ':'Verso ')+L.join(', ')}
+function loopStart(){const T=times();if(!T||!LOOP.sel.size)return;const rows=$('lines').children,blank=k=>rows[k]&&rows[k].classList.contains('blank'),ks=[...LOOP.sel].sort((x,y)=>x-y),segs=[];
+  ks.forEach(k=>{const g=segs[segs.length-1];let near=g&&k>g.l2;if(near)for(let j=g.l2+1;j<k;j++)if(!blank(j)){near=false;break}if(near)g.l2=k;else segs.push({l1:k,l2:k})});
+  const off=+songs[cur].off||0,sh=altShift();segs.forEach(g=>{let a=null;for(let k=g.l1;k>=0&&a==null;k--)a=T[k];a=a==null?0:a;let b=null;for(let k=g.l2+1;k<T.length&&b==null;k++)b=T[k];if(b==null)b=(T[g.l2]??a)+7;g.a=Math.max(0,a-off+sh-.4);g.b=b-off+sh-.1});
+  LOOP.segs=segs;LOOP.i=0;LOOP.n=0;LOOP.pick=false;LOOP.on=true;document.body.classList.remove('pickloop');loopTxt('🔁 '+loopName()+' · repitiendo');
+  recStopPlay();brDone.clear();seekSec(segs[0].a);if(!isPlaying())$('aPlay').click();toast('🔁 Se repite hasta que toques ✕ Salir. Más lento: ⚙ Opciones → velocidad (mp3 o YouTube)')}
+$('bLoop').onclick=()=>{if(LOOP.on||LOOP.pick){loopOff();return}loopPick()};
+$('lines').addEventListener('click',e=>{if(Date.now()-LOOP.skip<350){LOOP.skip=0;e.stopImmediatePropagation();e.preventDefault();return}if(!LOOP.pick)return;const ln=e.target.closest('.ln');if(!ln||ln.classList.contains('blank'))return;e.stopImmediatePropagation();e.preventDefault();
+  const l=[...$('lines').children].indexOf(ln);if(LOOP.sel.has(l))LOOP.sel.delete(l);else LOOP.sel.add(l);loopMark();loopSelTxt()},true);
+/* atajo: con Practicar abierto, mantén presionado un verso para empezar a elegir */
+{let lt=0,lx=0,ly=0;const L=$('lines'),cancel=()=>{clearTimeout(lt);lt=0};
+  L.addEventListener('pointerdown',e=>{if($('dock').hidden||LOOP.pick||e.pointerType==='pen'&&e.buttons>1)return;const ln=e.target.closest('.ln');if(!ln||ln.classList.contains('blank'))return;lx=e.clientX;ly=e.clientY;cancel();
+    lt=setTimeout(()=>{lt=0;LOOP.lp=1;if(navigator.vibrate)navigator.vibrate(25);if(LOOP.on){LOOP.sel.clear()}loopPick([...L.children].indexOf(ln))},550)});
+  L.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>12)cancel()});['pointerup','pointercancel','pointerleave'].forEach(t=>L.addEventListener(t,()=>{cancel();if(LOOP.lp){LOOP.lp=0;LOOP.skip=Date.now()}}));
+  L.addEventListener('contextmenu',e=>{if(!$('dock').hidden&&e.target.closest('.ln'))e.preventDefault()})}
+setInterval(()=>{if(!LOOP.on||!isPlaying()||!LOOP.segs.length)return;const g=LOOP.segs[LOOP.i],t=mediaTime();if(t>=g.b||t<g.a-2){LOOP.i=(LOOP.i+1)%LOOP.segs.length;if(!LOOP.i)LOOP.n++;brDone.clear();seekSec(LOOP.segs[LOOP.i].a);
+  loopTxt('🔁 '+loopName()+' · vuelta '+(LOOP.n+1)+(LOOP.segs.length>1?' · trozo '+(LOOP.i+1)+' de '+LOOP.segs.length:''))}},120);
 
 /* ===== 🎒 Lista para el profe: dudas del cuaderno y del libro + grabaciones marcadas ===== */
 let PFD={};try{PFD=JSON.parse(localStorage.getItem('canto.pfdone')||'{}')}catch(e){}

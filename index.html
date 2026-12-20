@@ -575,7 +575,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 /* v64: barra de herramientas de Practicar */
 #dock .dtools{display:flex;gap:8px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px}#dock .dtools::-webkit-scrollbar{display:none}
 #dock .tl{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:84px;height:62px;min-height:62px;padding:5px 4px;border-radius:16px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#e8f2f5;font-weight:700;font-size:11.5px;line-height:1.1;box-shadow:none;transition:transform .12s,background .2s,border-color .2s}
-#dock .tl em{font-style:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#dock .tl[hidden]{display:none}#dock .tl em{font-style:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #dock .tl .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--c);box-shadow:0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
 #dock .tl:hover{border-color:rgba(255,255,255,.3)}#dock .tl:active{transform:scale(.94)}
 #dock .tl.on{background:var(--c)!important;border-color:transparent;color:#fff!important;box-shadow:0 0 0 3px rgba(255,255,255,.18)!important}#dock .tl.on .ti{background:rgba(255,255,255,.22);box-shadow:none}
@@ -611,7 +611,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v64</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v65</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -833,7 +833,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 64 · 20 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 65 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -849,7 +849,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <div class="drow dsing">
     <button id="bSing" type="button"><span class="mic">🎤</span><span id="singTxt">Cantar conmigo</span><span id="micLvl"><i></i></span></button>
     <div class="dtools">
-      <button id="bLoop" class="tl" style="--c:#8e5bd6" type="button" title="Elige versos de la letra y se repiten"><span class="ti">🔁</span><em>Repetir trozo</em></button>
+      <button id="bLoop" class="tl" hidden style="--c:#8e5bd6" type="button" title="Elige versos de la letra y se repiten"><span class="ti">🔁</span><em>Repetir trozo</em></button>
       <button id="bRec" class="tl" style="--c:#e0364a" type="button" title="Grabarme cantando"><span class="ti"><i class="recDot"></i></span><em>Grabarme</em></button>
       <button id="bRecs" class="tl" style="--c:#14a38b" type="button" title="Mis grabaciones"><span class="ti">🎧</span><em>Grabaciones</em><b id="recN"></b></button>
       <button id="bBreathP" class="tl" style="--c:#2fa8e0" type="button" aria-pressed="false" title="En cada marca ' la música se detiene para que respires"><span class="ti">🫁</span><em id="bpTxt">Respirar</em></button>
@@ -1795,7 +1795,7 @@ $('bMore').onclick=()=>openPop('pMore');
 
 /* ---------- panel practicar ---------- */
 function setDock(on){
-  if(on){if(srcSel==='yt')srcSel='sp';spAutoLink()}
+  if(on){if(srcSel==='yt')srcSel='sp';spAutoLink();if(!localStorage.getItem('canto.tipSel')){try{localStorage.setItem('canto.tipSel','1')}catch(e){}setTimeout(()=>toast('💡 Tip: mantén presionado un verso de la letra para practicar solo esa parte'),900)}}
   $('dock').hidden=!on;document.body.classList.toggle('docked',on);$('bMusic').classList.toggle('on',on);$('bMusic').setAttribute('aria-pressed',on);
   if(on){openLayer(()=>setDock(false));ytSync();updUI();drawTrace();clearInterval(uiT);uiT=setInterval(()=>{const k=srcNow();if(k==='sp'&&Date.now()-spLastPoll>(spSt.playing?900:2500))spPoll();if(k==='yt'||k==='sp')updUI()},300)}else{ytClose();setOpts(false);if(tOn)setTune(false);if(voiceOn)setVoice(false);if(autoOn)setAuto(false)}
 }
@@ -2444,7 +2444,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 64)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 65)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2669,7 +2669,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=64;
+const APP_V=65;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2903,23 +2903,23 @@ function rcListen(){let first=true;SY.unsub.push(rcCol().onSnapshot(snap=>{let c
 addEventListener('online',()=>{if(SY.user)rcSync()});
 /* 🔁 repetir trozo: tocas uno o varios versos (pueden estar separados) y se repiten en orden */
 const LOOP={on:false,pick:false,sel:new Set(),segs:[],i:0,n:0,skip:0};
-function loopBar(){let b=$('loopBar');if(!b){b=el('div',{id:'loopBar'});const go=el('button',{type:'button',className:'go',id:'lpGo',textContent:'▶ Repetir'}),ed=el('button',{type:'button',id:'lpEd',textContent:'✏ Cambiar'}),x=el('button',{type:'button',textContent:'✕ Salir'});
+function loopBar(){let b=$('loopBar');if(!b){b=el('div',{id:'loopBar'});const go=el('button',{type:'button',className:'go',id:'lpGo',textContent:'🔁 Repetir'}),ed=el('button',{type:'button',id:'lpEd',textContent:'✏ Cambiar'}),x=el('button',{type:'button',textContent:'✕ Salir'});
     go.onclick=()=>loopStart();ed.onclick=()=>loopPick();x.onclick=()=>loopOff();b.append(el('span'),go,ed,x);document.body.append(b)}return b}
 function loopTxt(t){const b=loopBar();b.hidden=false;b.firstChild.textContent=t;$('lpGo').hidden=!LOOP.pick;$('lpGo').disabled=!LOOP.sel.size;$('lpEd').hidden=LOOP.pick}
 function loopMark(){const rows=$('lines').children;[...rows].forEach((r,k)=>r.classList.toggle('loopL',LOOP.sel.has(k)))}
 function loopOff(){LOOP.on=false;LOOP.pick=false;LOOP.sel.clear();document.body.classList.remove('pickloop');$('bLoop').classList.remove('on');loopMark();const b=$('loopBar');if(b)b.hidden=true}
-function loopPick(first){if(!times()){toast('Para repetir un trozo, primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola');return}
+function loopPick(first){
   LOOP.on=false;LOOP.pick=true;if(first!=null)LOOP.sel.add(first);document.body.classList.add('pickloop');$('bLoop').classList.add('on');loopMark();loopSelTxt()}
-function loopSelTxt(){const n=LOOP.sel.size;loopTxt(n?'🔁 '+n+(n>1?' versos elegidos':' verso elegido')+' · puedes tocar más':'🔁 Toca en la letra los versos que quieres repetir')}
+function loopSelTxt(){const n=LOOP.sel.size;loopTxt(n?'✓ '+n+(n>1?' versos elegidos':' verso elegido')+' · toca más si quieres':'Toca en la letra los versos que quieres practicar')}
 function loopName(){const L=[...LOOP.segs].map(g=>g.l1===g.l2?String(g.l1+1):(g.l1+1)+'–'+(g.l2+1));return (L.length>1||LOOP.segs[0].l2>LOOP.segs[0].l1?'Versos ':'Verso ')+L.join(', ')}
-function loopStart(){const T=times();if(!T||!LOOP.sel.size)return;const rows=$('lines').children,blank=k=>rows[k]&&rows[k].classList.contains('blank'),ks=[...LOOP.sel].sort((x,y)=>x-y),segs=[];
+function loopStart(){const T=times();if(!LOOP.sel.size)return;if(!T){toast('Para repetir, primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola');return}const rows=$('lines').children,blank=k=>rows[k]&&rows[k].classList.contains('blank'),ks=[...LOOP.sel].sort((x,y)=>x-y),segs=[];
   ks.forEach(k=>{const g=segs[segs.length-1];let near=g&&k>g.l2;if(near)for(let j=g.l2+1;j<k;j++)if(!blank(j)){near=false;break}if(near)g.l2=k;else segs.push({l1:k,l2:k})});
   const off=+songs[cur].off||0,sh=altShift();segs.forEach(g=>{let a=null;for(let k=g.l1;k>=0&&a==null;k--)a=T[k];a=a==null?0:a;let b=null;for(let k=g.l2+1;k<T.length&&b==null;k++)b=T[k];if(b==null)b=(T[g.l2]??a)+7;g.a=Math.max(0,a-off+sh-.4);g.b=b-off+sh-.1});
   LOOP.segs=segs;LOOP.i=0;LOOP.n=0;LOOP.pick=false;LOOP.on=true;document.body.classList.remove('pickloop');loopTxt('🔁 '+loopName()+' · repitiendo');
   recStopPlay();brDone.clear();seekSec(segs[0].a);if(!isPlaying())$('aPlay').click();toast('🔁 Se repite hasta que toques ✕ Salir. Más lento: ⚙ Opciones → velocidad (mp3 o YouTube)')}
 $('bLoop').onclick=()=>{if(LOOP.on||LOOP.pick){loopOff();return}loopPick()};
 $('lines').addEventListener('click',e=>{if(Date.now()-LOOP.skip<350){LOOP.skip=0;e.stopImmediatePropagation();e.preventDefault();return}if(!LOOP.pick)return;const ln=e.target.closest('.ln');if(!ln||ln.classList.contains('blank'))return;e.stopImmediatePropagation();e.preventDefault();
-  const l=[...$('lines').children].indexOf(ln);if(LOOP.sel.has(l))LOOP.sel.delete(l);else LOOP.sel.add(l);loopMark();loopSelTxt()},true);
+  const l=[...$('lines').children].indexOf(ln);if(LOOP.sel.has(l))LOOP.sel.delete(l);else LOOP.sel.add(l);if(!LOOP.sel.size){loopOff();return}loopMark();loopSelTxt()},true);
 /* atajo: con Practicar abierto, mantén presionado un verso para empezar a elegir */
 {let lt=0,lx=0,ly=0;const L=$('lines'),cancel=()=>{clearTimeout(lt);lt=0};
   L.addEventListener('pointerdown',e=>{if($('dock').hidden||LOOP.pick||e.pointerType==='pen'&&e.buttons>1)return;const ln=e.target.closest('.ln');if(!ln||ln.classList.contains('blank'))return;lx=e.clientX;ly=e.clientY;cancel();

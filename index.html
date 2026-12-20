@@ -843,11 +843,35 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
 @media (prefers-reduced-motion:reduce){.mtAv,.pthN.cur .pthC{animation:none}}
 .sgC button{margin-top:auto}.sgC small{margin-bottom:6px}
 @media (max-width:600px){.hmTask{display:grid;grid-template-columns:26px 1fr;column-gap:10px}.hmTask input{flex:none}.hmTask small{grid-column:2}}
+/* v87 · estudio, portafolio, TV */
+.mxInfo{margin:0 0 10px;background:#eef6f7;border-radius:12px;padding:10px 12px;font-size:14px;color:#20313a}
+.mxSec b{display:block;font-size:14px;margin-bottom:6px}.mxRooms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pop .bx .mxRooms button{width:auto;margin:0;min-height:38px;background:#eef3f5;color:#20313a;font-weight:800;border-radius:999px;justify-content:center}.pop .bx .mxRooms button.on{background:#14232a;color:#fff}
+.mxSl{display:grid;grid-template-columns:minmax(120px,40%) 1fr;align-items:center;gap:10px;font-size:14px;font-weight:700;margin:6px 0}.mxSl[hidden],.mxChk[hidden]{display:none}.mxSl input{width:100%;accent-color:#ff5a4e}.mxSl span{font-weight:400;color:#5d6f76}
+.mxChk{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}.mxChk input{width:20px;height:20px}
+.mxPlayW{display:flex;gap:10px;align-items:center;margin:10px 0}.pop .bx .mxPlayW button{width:auto;margin:0;background:#14232a;color:#fff;font-weight:800;border-radius:999px;flex:none}
+.mxTrack{flex:1;height:8px;border-radius:4px;background:#e6eef0;overflow:hidden}.mxTrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a4e,#ffb347);border-radius:4px}
+.pop .bx .mxMain{background:linear-gradient(135deg,#ff5a4e,#ff8a3d);color:#fff;font-weight:800;justify-content:center;min-height:50px;font-size:17px;border-radius:14px}
+.mxProg{margin:8px 0}.mxProg div{height:8px;border-radius:4px;background:#e6eef0;overflow:hidden}.mxProg i{display:block;height:100%;width:0;background:#1db97a;transition:width .3s}.mxProg small{color:#5d6f76}
+.mxOut{margin-top:10px;background:#f4faf8;border:2px solid #bfe8d6;border-radius:14px;padding:10px}.mxOut audio{width:100%}.mxOut small{color:#5d6f76;font-size:12px}
+.mxBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pop .bx .mxBtns button{width:auto;flex:1 1 140px;margin:0;justify-content:center;background:#14232a;color:#fff;font-weight:800;border-radius:12px}
+.pop .bx .mxBtns button.mxMain{background:linear-gradient(135deg,#ff5a4e,#ff8a3d)}
+.mxNote{margin:10px 0 0;font-size:12px;color:#5d6f76}
+.recRow .mxB{background:#fff1e8;color:#b5470f;font-weight:800}
+.ptC{border:2px solid #e3ecee;border-left:8px solid var(--c);border-radius:16px;padding:10px 14px;margin-bottom:10px}.ptC h4{margin:0;font:800 17px Sora,sans-serif}.ptC>small{color:#5d6f76;font-size:13px}
+.ptCh{display:block;width:100%;max-width:420px;height:70px;color:var(--c);margin:6px 0}
+.ptRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.pop .bx .ptRow button{width:auto;margin:0;min-height:38px;background:#14232a;color:#fff;font-weight:700;border-radius:999px;font-size:14px}.pop .bx .ptRow button.alt{background:#fff1e8;color:#b5470f}
+.tvSteps{margin:0 0 12px;padding-left:20px;line-height:1.5}.tvSteps li{margin-bottom:6px}
+.pop .bx .rmBig{width:100%;min-height:72px;font-size:22px;font-weight:800;justify-content:center;background:#1db97a;color:#fff;border-radius:18px}
+.rmGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pop .bx .rmGrid button{margin:0;min-height:56px;justify-content:center;background:#14232a;color:#fff;font-weight:800;border-radius:14px;white-space:normal;text-align:center;line-height:1.2}
+.pop .bx .rmGrid button:last-child{grid-column:1/3;background:#8e5bd6}
+.rmSongs{display:flex;flex-direction:column;gap:6px}.pop .bx .rmSongs button{margin:0;background:#eef3f5;color:#20313a;font-weight:700;white-space:normal;text-align:left}
+@media (max-width:600px){.mxSl{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v86 <small>202612201726</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v87 <small>202612201736</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1188,6 +1212,41 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <p style="margin:0 0 10px;color:#5d6f76">5 niveles, del aire a la canción completa. Cada misión se marca sola cuando la haces en la app.</p>
   <div id="pathBody"></div>
 </div></div>
+<div class="pop" id="pStudio"><div class="bx" style="max-width:600px">
+  <div class="phead"><h3 id="mxTitle">🎚 Estudio</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p id="mxInfo" class="mxInfo"></p>
+  <div class="mxSec"><b>Sala (eco)</b><div class="mxRooms" id="mxRooms"></div></div>
+  <label class="mxSl">🎤 Tu voz<input type="range" id="mxVv" min="0" max="1.6" step=".05"></label>
+  <label class="mxSl muOnly">🎵 Pista<input type="range" id="mxMv" min="0" max="1.4" step=".05"></label>
+  <label class="mxSl">🌫 Cuánto eco<input type="range" id="mxWet" min="0" max=".8" step=".02"></label>
+  <label class="mxSl">✨ Brillo de la voz<input type="range" id="mxBri" min="-6" max="9" step="1"></label>
+  <label class="mxSl muOnly">⏱ Ajustar voz con la pista <span id="mxOffV"></span><input type="range" id="mxOff" min="-400" max="400" step="10"></label>
+  <label class="mxChk muOnly"><input type="checkbox" id="mxKar"> 🔇 Bajar la voz del cantante original (karaoke)</label>
+  <div class="mxPlayW"><button id="mxPlay" type="button">▶ Escuchar la mezcla</button><div class="mxTrack"><i id="mxBar"></i></div></div>
+  <button id="mxMix" class="mxMain" type="button">🎚 Crear mi cover</button>
+  <div id="mxProg" class="mxProg" hidden><div><i id="mxPBar"></i></div><small id="mxPt"></small></div>
+  <div id="mxOut" class="mxOut" hidden><audio controls></audio><small id="mxSz"></small>
+    <div class="mxBtns"><button id="mxDl" type="button">⤓ Descargar</button><button id="mxShare" type="button">📤 Compartir</button><button id="mxKeep" type="button">💾 Guardar en grabaciones</button><button id="mxClip" type="button">🎬 Hacer video</button></div></div>
+  <p class="mxNote">Todo se hace en tu equipo. El cover es para ti y tu profe: no lo subas a redes si usa la pista original (derechos de autor).</p>
+</div></div>
+<div class="pop" id="pPort"><div class="bx" style="max-width:680px">
+  <div class="phead"><h3>📁 Mi portafolio</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p style="margin:0 0 10px;color:#5d6f76">Tu avance canción por canción: la primera vez, la mejor y la última. Escúchalas seguidas y nota la diferencia.</p>
+  <div id="portBody"></div>
+</div></div>
+<div class="pop" id="pTv"><div class="bx" style="max-width:560px">
+  <div class="phead"><h3>📺 Karaoke en la TV</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <ol class="tvSteps"><li>En la <b>tablet</b>, manda la pantalla a la TV (Android: <b>Transmitir pantalla</b> o <b>Smart View</b>) y toca abajo <b>Esta pantalla es la TV</b>.</li><li>En tu <b>celular</b>, con la misma cuenta, abre esta misma ventana y toca <b>Control remoto</b>.</li><li>Desde el celular eliges la canción, pausas, repites o pasas de verso. La letra se ve grande en la TV.</li></ol>
+  <div class="mxBtns"><button id="tvGo" type="button" class="mxMain">📺 Esta pantalla es la TV</button><button id="tvRm" type="button">📱 Control remoto</button></div>
+  <p class="mxNote">Necesita tu cuenta (☁ Entrar) en los dos equipos e internet. El sonido sale por la TV o por la tablet.</p>
+</div></div>
+<div class="pop" id="pRemote"><div class="bx" style="max-width:440px">
+  <div class="phead"><h3>📱 Control remoto</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p id="rmNow" class="mxInfo">Conectando…</p>
+  <button id="rmPlay" type="button" class="rmBig">▶ Reproducir</button>
+  <div class="rmGrid"><button data-cmd="anterior" type="button">⏮ Verso anterior</button><button data-cmd="siguiente" type="button">⏭ Verso siguiente</button><button data-cmd="repetir" type="button">🔁 Repetir verso</button><button data-cmd="desde el principio" type="button">⏪ Desde el inicio</button><button data-cmd="mas lento" type="button">🐢 Más lento</button><button data-cmd="normal" type="button">▶ Velocidad normal</button><button data-cmd="escenario" type="button">🎭 Letra grande sí/no</button></div>
+  <b style="display:block;margin:12px 0 6px">🎵 Elegir canción</b><div id="rmSongs" class="rmSongs"></div>
+</div></div>
 <div class="pop" id="pMore"><div style="max-width:660px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <h4 class="mgH">🎵 Esta canción</h4><div class="mgrid">
@@ -1201,6 +1260,8 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <button id="bHelpC">🙋 Pedir ayuda a Claude</button>
   <button id="bCamM">📷 Cámara espejo (postura)</button>
   <button id="bExam">📝 Examen del libro</button>
+  <button id="bPort">📁 Mi portafolio y covers</button>
+  <button id="bTv">📺 Karaoke en la TV</button>
   </div><h4 class="mgH">⚙ La app</h4><div class="mgrid">
   <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
   <button id="bWalk">🚶 Modo caminata (solo audio y botones grandes)</button>
@@ -1210,7 +1271,7 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 86 · 20 dic 17:26</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 87 · 20 dic 17:36</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2305,7 +2366,7 @@ function closeTop(){const c=layers.pop();if(c)c()}
 function back(){if(layers.length&&history.state&&history.state.canto){history.back()}else closeTop()}
 addEventListener('popstate',()=>{if(layers.length)closeTop()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&layers.length){e.preventDefault();back()}});
-function openPop(id){const p=$(id);if(p.classList.contains('open'))return;if(p.parentNode===document.body&&document.querySelector('.pop.open'))document.body.append(p);/* la ventana nueva queda siempre encima */p.classList.add('open');openLayer(()=>p.classList.remove('open'))}
+function openPop(id){const p=$(id);if(p.classList.contains('open'))return;if(p.parentNode===document.body&&document.querySelector('.pop.open'))document.body.append(p);/* la ventana nueva queda siempre encima */p.classList.add('open');{const tc=document.getElementById('tipCard');if(tc)tc.hidden=true}openLayer(()=>p.classList.remove('open'))}
 document.querySelectorAll('.pop').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-close]'))back()})});
 $('bMore').onclick=()=>openPop('pMore');
 ['bEdit','newSong','bExport','bHelp'].forEach(id=>$(id).addEventListener('click',()=>{if($('pMore').classList.contains('open')){layers.pop();$('pMore').classList.remove('open');try{history.replaceState(null,'')}catch(e){}}},true));
@@ -3190,7 +3251,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=86;
+const APP_V=87;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -4570,6 +4631,92 @@ function sugUI(){const B=$('hmSug');if(!B)return;B.replaceChildren();const have=
 {const _h=homeUI;homeUI=function(){const r=_h.apply(this,arguments);try{mentorUI()}catch(e){console.warn('mentor',e)}try{pathUI()}catch(e){console.warn('path',e)}try{sugUI()}catch(e){console.warn('sug',e)}return r}}
 $('pathBtn').onclick=()=>pathOpen(pathCur(pathState()));
 try{mentorUI();pathUI();sugUI()}catch(e){console.warn('v86',e)}
+
+/* ===== v87 ===== */
+/* ===== v87 · Universo etapa 2: estudio (cover con eco, exportar mp3/video, portafolio, karaoke en la TV) ===== */
+let STS={vv:1,mv:.7,room:'estudio',wet:.28,bri:3,off:0,kar:false};try{Object.assign(STS,JSON.parse(localStorage.getItem('canto.stu')||'{}'))}catch(e){}
+const ROOMS={seco:['Sin eco',0,0],sala:['Sala',1,3.2],estudio:['Estudio',1.8,2.6],escenario:['Escenario',2.6,2.3],iglesia:['Iglesia',4,2]};
+const STU={r:null,v:null,m:null,live:null,ir:{},blob:null};
+function mxIR(A,room){const [,sec,dec]=ROOMS[room]||ROOMS.estudio;if(!sec)return null;const n=Math.floor(A.sampleRate*sec),b=A.createBuffer(2,n,A.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,dec)*(i<A.sampleRate*.012?i/(A.sampleRate*.012):1)}return b}
+function mxGraph(A,t0){const S=STS,out=A.createGain();out.gain.value=.9;out.connect(A.destination);const srcs=[];
+  const v=A.createBufferSource();v.buffer=STU.v;const hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;const cp=A.createDynamicsCompressor();cp.threshold.value=-22;cp.ratio.value=3.5;cp.attack.value=.006;cp.release.value=.18;
+  const sh=A.createBiquadFilter();sh.type='highshelf';sh.frequency.value=3200;sh.gain.value=S.bri;const gv=A.createGain();gv.gain.value=S.vv*1.4;v.connect(hp);hp.connect(cp);cp.connect(sh);sh.connect(gv);gv.connect(out);
+  const ir=mxIR(A,S.room);if(ir&&S.wet>0){const cv=A.createConvolver();cv.buffer=ir;const gw=A.createGain();gw.gain.value=S.wet*1.6;gv.connect(cv);cv.connect(gw);gw.connect(out)}
+  const off=S.off/1000;v.start(t0+Math.max(0,off));srcs.push(v);
+  if(STU.m&&S.mv>0){const m=A.createBufferSource();m.buffer=STU.m;const gm=A.createGain();gm.gain.value=S.mv;
+    if(S.kar&&STU.m.numberOfChannels>1){const sp=A.createChannelSplitter(2),mg=A.createChannelMerger(2),gl=A.createGain(),gr=A.createGain();gr.gain.value=-1;m.connect(sp);sp.connect(gl,0);sp.connect(gr,1);[gl,gr].forEach(g=>{g.connect(mg,0,0);g.connect(mg,0,1)});mg.connect(gm)}else m.connect(gm);
+    gm.connect(out);m.start(t0+Math.max(0,-off));srcs.push(m)}
+  return{srcs,out}}
+function mxDur(){return Math.max(STU.v?STU.v.duration+Math.max(0,STS.off/1000):0,STU.m?STU.m.duration:0)}
+function mxSave(){try{localStorage.setItem('canto.stu',JSON.stringify(STS))}catch(e){}}
+function mxStop(){if(STU.live){try{STU.live.srcs.forEach(s=>s.stop())}catch(e){}try{STU.live.out.disconnect()}catch(e){}STU.live=null}cancelAnimationFrame(STU.raf);$('mxPlay').textContent='▶ Escuchar la mezcla';$('mxBar').style.width='0%'}
+function mxPlay(){if(STU.live){mxStop();return}if(!STU.v)return;const A=ac2(),t0=A.currentTime+.08;STU.live=mxGraph(A,t0);STU.t0=t0;$('mxPlay').textContent='⏹ Parar';const D=mxDur();
+  const tick=()=>{if(!STU.live)return;const e=A.currentTime-STU.t0;$('mxBar').style.width=Math.min(100,e/D*100)+'%';if(e>=D){mxStop();return}STU.raf=requestAnimationFrame(tick)};tick();STU.live.srcs[0].onended=()=>{if(!STU.m)mxStop()}}
+async function mxOpen(r){mxStop();STU.r=r;STU.v=STU.m=null;STU.blob=null;$('mxOut').hidden=true;$('mxTitle').textContent='🎚 Estudio: '+String(r.title||'').replace(/^[⏺🎚]\s*/,'');$('mxInfo').textContent='Cargando tu voz…';openPop('pStudio');mxUI();
+  try{const b=await recGet(r);if(!b)throw 0;STU.v=await ac2().decodeAudioData(await b.arrayBuffer())}catch(e){$('mxInfo').textContent='⚠ No pude leer esta grabación.';return}
+  let why='';if(r.mt0!=null&&r.src==='mp3'){try{const v=await idbDo('readonly',st=>st.get(r.song));if(v&&v.blob){$('mxInfo').textContent='Cargando la canción…';const full=await ac2().decodeAudioData(await v.blob.arrayBuffer()),sr=full.sampleRate,a=Math.max(0,Math.floor(r.mt0*sr)),n=Math.min(full.length-a,Math.ceil((STU.v.duration+.6)*sr));
+      if(n>0){const seg=ac2().createBuffer(full.numberOfChannels,n,sr);for(let c=0;c<full.numberOfChannels;c++)seg.getChannelData(c).set(full.getChannelData(c).subarray(a,a+n));STU.m=seg}}else why='No encontré el mp3 de la canción en este equipo.'}catch(e){why='No pude leer el mp3 de la canción.'}}
+  else why=r.src==='sp'?'Esta grabación se hizo con Spotify: Spotify no deja mezclar su audio, así que queda solo tu voz con efectos. Para un cover con pista, grábate con tu mp3.':r.src==='yt'?'Con YouTube no se puede mezclar la pista: queda solo tu voz con efectos. Usa tu mp3 para el cover con pista.':'Esta grabación no tiene la canción guardada: queda solo tu voz con efectos.';
+  $('mxInfo').textContent=STU.m?'✓ Tu voz + la pista de la canción ('+fmtT(STU.v.duration)+'). Ajusta y toca Escuchar.':'🎤 Solo tu voz ('+fmtT(STU.v.duration)+'). '+why;mxUI()}
+function mxUI(){const R=$('mxRooms');R.replaceChildren();Object.entries(ROOMS).forEach(([k,[n]])=>{const b=el('button',{type:'button',className:STS.room===k?'on':'',textContent:n});b.onclick=()=>{STS.room=k;mxSave();mxUI();mxRe()};R.append(b)});
+  [['mxVv','vv'],['mxMv','mv'],['mxWet','wet'],['mxBri','bri'],['mxOff','off']].forEach(([id,k])=>{$(id).value=STS[k]});$('mxOffV').textContent=(STS.off>0?'+':'')+STS.off+' ms';$('mxKar').checked=!!STS.kar;
+  document.querySelectorAll('#pStudio .muOnly').forEach(x=>x.hidden=!STU.m)}
+function mxRe(){if(STU.live){mxStop();mxPlay()}}
+[['mxVv','vv'],['mxMv','mv'],['mxWet','wet'],['mxBri','bri'],['mxOff','off']].forEach(([id,k])=>{$(id).addEventListener('input',()=>{STS[k]=+$(id).value;if(k==='off')$('mxOffV').textContent=(STS.off>0?'+':'')+STS.off+' ms'});$(id).addEventListener('change',()=>{mxSave();mxRe()})});
+$('mxKar').onchange=()=>{STS.kar=$('mxKar').checked;mxSave();mxRe()};$('mxPlay').onclick=mxPlay;
+let LAME=null;function lameLoad(){if(window.lamejs)return Promise.resolve(window.lamejs);if(LAME)return LAME;LAME=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='lib/lamejs-1.2.1/lame.min.js';s.onload=()=>window.lamejs?ok(window.lamejs):ko();s.onerror=()=>{LAME=null;ko()};document.head.append(s)});return LAME}
+function wavOf(buf){const ch=buf.numberOfChannels,n=buf.length,sr=buf.sampleRate,dv=new DataView(new ArrayBuffer(44+n*ch*2));const w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');dv.setUint32(4,36+n*ch*2,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*ch*2,true);
+  const cs=[...Array(ch)].map((_,c)=>buf.getChannelData(c));let o=44;for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,cs[c][i]));dv.setInt16(o,v<0?v*32768:v*32767,true);o+=2}return new Blob([dv],{type:'audio/wav'})}
+async function mp3Of(buf,prog){const L=await lameLoad(),sr=buf.sampleRate,enc=new L.Mp3Encoder(2,sr,128),a=buf.getChannelData(0),b=buf.numberOfChannels>1?buf.getChannelData(1):a,N=buf.length,K=1152,out=[];const l16=new Int16Array(K),r16=new Int16Array(K);
+  for(let i=0;i<N;i+=K){const m=Math.min(K,N-i);for(let j=0;j<m;j++){const x=Math.max(-1,Math.min(1,a[i+j])),y=Math.max(-1,Math.min(1,b[i+j]));l16[j]=x<0?x*32768:x*32767;r16[j]=y<0?y*32768:y*32767}
+    const d=enc.encodeBuffer(m<K?l16.subarray(0,m):l16,m<K?r16.subarray(0,m):r16);if(d.length)out.push(new Uint8Array(d));if((i/K)%200===0){prog&&prog(i/N);await new Promise(r=>setTimeout(r,0))}}
+  const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return new Blob(out,{type:'audio/mpeg'})}
+async function mxRender(){if(!STU.v||STU.busy)return null;STU.busy=true;mxStop();const pr=$('mxProg');pr.hidden=false;const bar=$('mxPBar'),pt=$('mxPt');bar.style.width='5%';pt.textContent='Mezclando…';
+  try{const sr=44100,D=mxDur()+(ROOMS[STS.room][1]?Math.min(2,ROOMS[STS.room][1]):0),O=new OfflineAudioContext(2,Math.ceil(D*sr),sr);mxGraph(O,0);const buf=await O.startRendering();
+    let pk=0;for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i+=4)pk=Math.max(pk,Math.abs(d[i]))}if(pk>.98){const g=.97/pk;for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=g}}
+    pt.textContent='Creando el mp3…';let blob;try{blob=await mp3Of(buf,f=>{bar.style.width=(10+f*88)+'%'})}catch(e){pt.textContent='Creando el archivo…';blob=wavOf(buf)}bar.style.width='100%';STU.blob=blob;STU.dur=buf.duration;return blob}
+  catch(e){console.warn('stu',e);toast('⚠ No pude crear la mezcla');return null}finally{STU.busy=false;setTimeout(()=>pr.hidden=true,600)}}
+const mxName=()=>String(STU.r.title||'Mi cover').replace(/^[⏺🎚]\s*/,'').replace(/[^\wáéíóúñü \-]/gi,'').trim()||'Mi cover';
+$('mxMix').onclick=async()=>{const b=await mxRender();if(!b)return;const O=$('mxOut');O.hidden=false;const ext=b.type.includes('mpeg')?'.mp3':'.wav';O.querySelector('audio').src=URL.createObjectURL(b);$('mxSz').textContent=(b.size/1048576).toFixed(1)+' MB · '+ext.slice(1).toUpperCase();toast('🎚 ¡Tu cover está listo!')};
+$('mxDl').onclick=()=>{const b=STU.blob;if(!b)return;const a=el('a',{href:URL.createObjectURL(b),download:'Cover '+mxName()+(b.type.includes('mpeg')?'.mp3':'.wav')});document.body.append(a);a.click();a.remove()};
+$('mxShare').onclick=async()=>{const b=STU.blob;if(!b)return;const f=new File([b],'Cover '+mxName()+(b.type.includes('mpeg')?'.mp3':'.wav'),{type:b.type});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Mi cover'});return}}catch(e){if(e&&e.name==='AbortError')return}$('mxDl').click()};
+$('mxKeep').onclick=async()=>{const b=STU.blob,r=STU.r;if(!b)return;const id='r'+Date.now().toString(36);try{await fput('rec.'+id,b)}catch(e){toast('⚠ No pude guardarla');return}
+  RECS.unshift({id,song:r.song,title:'🎚 Cover · '+mxName(),t:Date.now(),dur:Math.round(STU.dur||r.dur),mt0:null,src:'mix',prof:false,cover:1,pit:r.pit});recSave();try{rcSync()}catch(e){}try{recRender()}catch(e){}toast('💾 Guardado en tus grabaciones y en tu portafolio')};
+{const _rg=recGet;recGet=async function(r){if(r&&r._mix)return r._mix;return _rg.apply(this,arguments)}}
+$('mxClip').onclick=()=>{const b=STU.blob,r=STU.r;if(!b)return;back();setTimeout(()=>clipOpen(Object.assign({},r,{id:'mix',title:'🎚 '+mxName(),_mix:b})),80)};
+/* botón 🎚 Estudio en cada grabación */
+{const _rr=recRender;recRender=function(){const x=_rr.apply(this,arguments);try{const rows=[...document.querySelectorAll('#recList .recRow')];RECS.forEach((r,i)=>{const row=rows[i];if(!row||row.querySelector('.mxB'))return;const b=el('button',{type:'button',className:'mxB',textContent:'🎚 Estudio'});b.title='Cover con eco y pista, exportar mp3 o video';b.onclick=()=>mxOpen(r);const ref=row.querySelector('.pf');ref?row.insertBefore(b,ref):row.append(b)})}catch(e){}return x}}
+/* 📁 portafolio: tu avance canción por canción */
+function portUI(){const B=$('portBody');B.replaceChildren();const by={};RECS.forEach(r=>{(by[r.song||'_']=by[r.song||'_']||[]).push(r)});const ids=Object.keys(by);
+  if(!ids.length){B.append(el('p',{textContent:'Aún no tienes grabaciones. Grábate en 🎤 Practicar y aquí verás tu avance.'}));return}
+  ids.sort((a,b)=>Math.max(...by[b].map(r=>r.t))-Math.max(...by[a].map(r=>r.t))).forEach(id=>{const L=by[id].slice().sort((a,b)=>a.t-b.t),s=songs[id],C=el('div',{className:'ptC'});C.style.setProperty('--c',(s&&s.cov)||'#ff5a4e');
+    const P=L.filter(r=>r.pit!=null),best=P.reduce((a,r)=>!a||r.pit>a.pit?r:a,null),covers=L.filter(r=>r.cover),days=Math.round((L[L.length-1].t-L[0].t)/864e5);
+    C.append(el('h4',{textContent:(s?(KINDS[kindOf(s)]||['🎵'])[0]+' '+(s.title||'Sin título'):'Práctica libre')}),el('small',{textContent:L.length+(L.length>1?' grabaciones':' grabación')+(days?' en '+days+' día'+(days>1?'s':''):'')+(P.length>1?' · afinación '+P[0].pit+'% → '+P[P.length-1].pit+'%':'')+(covers.length?' · 🎚 '+covers.length+' cover'+(covers.length>1?'s':''):'')}));
+    if(P.length>1){const W=300,H=70,mn=Math.min(...P.map(r=>r.pit))-5,mx=Math.max(...P.map(r=>r.pit))+5,X=i=>8+i/(P.length-1)*(W-16),Y=v=>H-6-(v-mn)/Math.max(1,mx-mn)*(H-14);
+      const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.setAttribute('class','ptCh');sv.innerHTML='<polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" points="'+P.map((r,i)=>X(i)+','+Y(r.pit)).join(' ')+'"/>'+P.map((r,i)=>'<circle cx="'+X(i)+'" cy="'+Y(r.pit)+'" r="4" fill="currentColor"/>').join('');C.append(sv)}
+    const row=el('div',{className:'ptRow'});const add=(lab,r)=>{if(!r)return;const b=el('button',{type:'button',textContent:lab});b.onclick=()=>recPlay(r,false);row.append(b)};
+    add('▶ La primera',L[0]);if(best&&best!==L[0]&&best!==L[L.length-1])add('🏆 La mejor ('+best.pit+'%)',best);if(L.length>1)add('▶ La última',L[L.length-1]);covers.slice(-2).forEach(r=>add('🎚 '+new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'}),r));
+    const st=el('button',{type:'button',className:'alt',textContent:'🎚 Hacer cover'});st.onclick=()=>mxOpen(L.filter(r=>!r.cover).slice(-1)[0]||L[L.length-1]);row.append(st);C.append(row);B.append(C)})}
+function portOpen(){portUI();openPop('pPort')}
+/* 📺 karaoke en la TV + celular como control remoto (misma cuenta) */
+const TV={on:false,unsub:null,lastT:0,stT:0};
+function tvDoc(n){return syBase().collection('live').doc(n)}
+function tvNeed(){if(!SY_OK||!SY.user||!SY.db){toast('Entra con tu cuenta (☁ Entrar) en los dos equipos');return false}return true}
+function tvState(){if(!TV.on||!SY.user)return;const s=songs[cur],now=Date.now();if(now-TV.stT<1200)return;TV.stT=now;try{tvDoc('state').set({song:cur||'',title:(s&&s.title)||'',playing:!!isPlaying(),line:typeof curL==='number'?curL:-1,t:now,from:DEV})}catch(e){}}
+function tvStart(){if(!tvNeed())return;TV.on=true;TV.lastT=Date.now();back();goSing();setTimeout(()=>{try{setStage(true)}catch(e){}},500);
+  TV.unsub=tvDoc('cmd').onSnapshot(d=>{const x=d.data();if(!x||x.from===DEV||!(x.t>TV.lastT))return;TV.lastT=x.t;
+    if(x.song&&songs[x.song]&&x.song!==cur){cur=x.song;render();try{loadAudio()}catch(e){}setTimeout(()=>{setDock(true);setStage(true)},300);toast('📺 '+(songs[cur].title||''))}else if(x.cmd==='escenario'){setStage(!stageOn)}else if(x.cmd){try{cmdRun(x.cmd)}catch(e){}}setTimeout(()=>{TV.stT=0;tvState()},400)});
+  TV.iv=setInterval(tvState,1500);toast('📺 Modo TV listo: en tu celular abre ☰ Más → 📺 Karaoke en la TV → Control remoto');tvUI()}
+function tvStop(){TV.on=false;if(TV.unsub){TV.unsub();TV.unsub=null}clearInterval(TV.iv);tvUI()}
+function tvUI(){$('tvGo').textContent=TV.on?'⏹ Salir del modo TV':'📺 Esta pantalla es la TV'}
+const RM={unsub:null};
+function rmOpen(){if(!tvNeed())return;back();setTimeout(()=>{openPop('pRemote');const G=$('rmSongs');G.replaceChildren();Object.keys(songs).forEach(id=>{const b=el('button',{type:'button',textContent:(songs[id].title||'Sin título')});b.onclick=()=>rmSend({song:id});G.append(b)});
+  if(RM.unsub)RM.unsub();RM.unsub=tvDoc('state').onSnapshot(d=>{const x=d.data();const old=!x||Date.now()-x.t>15000;$('rmNow').textContent=old?'Esperando a la TV… (en la tablet: ☰ Más → 📺 Karaoke en la TV → Esta pantalla es la TV)':(x.playing?'▶ Sonando: ':'❚❚ En pausa: ')+x.title+(x.line>=0?' · verso '+(x.line+1):'');$('rmPlay').textContent=x&&x.playing&&!old?'❚❚ Pausa':'▶ Reproducir';RM.playing=!!(x&&x.playing)})},80)}
+function rmSend(o){try{tvDoc('cmd').set(Object.assign({t:Date.now(),from:DEV},o));if(navigator.vibrate)navigator.vibrate(18)}catch(e){toast('⚠ No pude enviar')}}
+document.querySelectorAll('#pRemote [data-cmd]').forEach(b=>b.onclick=()=>rmSend({cmd:b.dataset.cmd}));$('rmPlay').onclick=()=>rmSend({cmd:RM.playing?'pausa':'reproducir'});
+$('tvGo').onclick=()=>TV.on?tvStop():tvStart();$('tvRm').onclick=rmOpen;
+$('bTv').onclick=()=>{back();setTimeout(()=>{tvUI();openPop('pTv')},60)};$('bPort').onclick=()=>{back();setTimeout(portOpen,60)};
+{const bp=el('button',{className:'pgBtn alt',type:'button',textContent:'📁 Mi portafolio'});bp.onclick=portOpen;const r=$('bAB')&&$('bAB').parentNode;r&&r.append(bp)}
 
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 

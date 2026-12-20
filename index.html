@@ -27,16 +27,16 @@ h1{font:700 26px/1.05 Sora,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
 h1 b{color:var(--pink)}
 select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--paper);color:var(--ink);max-width:260px}
 #status{font-size:13px;opacity:.8}
-#acct{font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;display:flex;align-items:center;gap:6px}
-#acct img{width:24px;height:24px;border-radius:50%}#acct.ok{background:rgba(29,185,122,.25)}#acct.warn{background:rgba(255,90,78,.3)}
+#acct{flex:none;white-space:nowrap;font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;display:flex;align-items:center;gap:6px}
+#acct img{width:28px;height:28px;border-radius:50%;display:block}#acct.me{padding:0;width:36px;min-width:36px;justify-content:center;background:transparent;box-shadow:0 0 0 2px #1db97a}#acct.me.warn{box-shadow:0 0 0 2px #ff5a4e}#acct.me.busy{box-shadow:0 0 0 2px #ffd23f}#acct.me img{width:32px;height:32px}#acct.ok{background:rgba(29,185,122,.25)}#acct.warn{background:rgba(255,90,78,.3)}
 #acct:not([hidden])+#awake{margin-left:0}
 #pAcct .who{display:flex;align-items:center;gap:12px;margin:6px 0 12px}#pAcct .who img{width:48px;height:48px;border-radius:50%}
 #pAcct .big{width:100%;min-height:54px;font-size:17px;font-weight:800;border-radius:14px;border:0;margin:6px 0;justify-content:center}
 #pAcct .g{background:#fff;color:#20313a;box-shadow:0 1px 4px rgba(0,0,0,.2)}#pAcct .sy{background:#1db97a;color:#fff}#pAcct .out{background:#eef3f5;color:#20313a}
 #pAcct p{line-height:1.45}#pAcct small{color:#5d6f76}
-#awake{font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,210,63,.18);color:#ffd23f;font-weight:700}
+#awake{white-space:nowrap;flex:none;font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,210,63,.18);color:#ffd23f;font-weight:700}
 #awake[aria-pressed=false]{background:rgba(255,255,255,.1);color:#cfdde1}
-header>#status{flex:1 1 auto}
+header>#status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tools{position:sticky;top:0;z-index:5;background:var(--bar);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 #tools>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;max-width:1240px;margin:auto;align-items:center}
 .sep{width:1px;height:30px;background:rgba(255,255,255,.2);margin:0 4px}
@@ -519,6 +519,9 @@ body:not(.hasSp) .spOnly{display:none!important}
 .piano .k.b{position:absolute;width:26px;height:115px;background:#14232a;border-color:#14232a;z-index:2;flex:none;color:#fff;font-size:10px}
 .piano .k.hit{background:#ff5a4e!important;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* tablet/PC medianos: todo en una sola línea */
+@media (min-width:601px){header{flex-wrap:nowrap}header>#nav{flex:none;flex-wrap:nowrap}#nav button{white-space:nowrap}header>select{flex:0 1 260px;min-width:120px}header>h1{flex:none}}
+@media (min-width:601px) and (max-width:1279px){header{gap:8px;padding:10px 10px 4px}#nav button{padding:0 10px}header>#status{display:none}#awake{width:40px;min-width:40px;padding:0;justify-content:center;font-size:18px}#awake .lb{display:none}}
 /* celular vertical: cabecera compacta, pestañas en una fila deslizable */
 @media (max-width:600px){header{gap:6px;padding:8px 10px 2px}header h1{font-size:26px;margin:0}
   #nav{order:5;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:14px}#nav::-webkit-scrollbar{display:none}
@@ -529,7 +532,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v56</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v57</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -713,7 +716,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 56 · 19 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 57 · 19 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2274,7 +2277,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 56)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 57)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2477,7 +2480,7 @@ $('bSing').onclick=async()=>{if(tOn||voiceOn){if(voiceOn)setVoice(false);if(tOn)
 /* ---------- pantalla siempre encendida ---------- */
 let wl=null,wlPending=false;
 let awakeOn=true;try{awakeOn=localStorage.getItem('canto.awake')!=='0'}catch(e){}
-function awakeUI(){const b=$('awake');b.setAttribute('aria-pressed',awakeOn);b.textContent=awakeOn?(wl?'☀ Pantalla siempre encendida':'☀ Pantalla encendida'):'🌙 Pantalla normal'}
+function awakeUI(){const b=$('awake');b.setAttribute('aria-pressed',awakeOn);b.replaceChildren(el('span',{textContent:awakeOn?'☀':'🌙'}),el('span',{className:'lb',textContent:awakeOn?' Pantalla encendida':' Pantalla normal'}));b.title=awakeOn?(wl?'La pantalla no se apagará mientras practicas':'Pantalla encendida'):'La pantalla se apaga normal'}
 async function keepAwake(){
   if(!awakeOn){awakeUI();return}
   try{if('wakeLock' in navigator&&document.visibilityState==='visible'&&!wl&&!wlPending){wlPending=true;const L=await navigator.wakeLock.request('screen');wlPending=false;
@@ -2499,7 +2502,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=56;
+const APP_V=57;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2559,7 +2562,8 @@ let syDoneT=0;function syDone(){clearTimeout(syDoneT);syDoneT=setTimeout(()=>{if
   SY.last=Date.now();if(syQ.size){clearTimeout(syTm);syTm=setTimeout(syFlush,400)}syUI()},600)}
 function syUI(msg){const A=$('acct');if(!A)return;A.hidden=!SY_OK;$('bAcct').hidden=!SY_OK;if(!SY_OK)return;const u=SY.user;
   A.classList.toggle('ok',!!u&&!SY.err);A.classList.toggle('warn',!!SY.err);A.replaceChildren();
-  if(u){if(u.photoURL){const im=el('img',{alt:'',src:u.photoURL,referrerPolicy:'no-referrer'});A.append(im)}A.append(document.createTextNode(SY.err?'⚠':(syQ.size?'⏳':'☁ ✓')))}else A.append(document.createTextNode('☁ Entrar'));
+  A.classList.toggle('me',!!(u&&u.photoURL));A.classList.toggle('busy',!!u&&syQ.size>0);A.title=u?((u.displayName||'Mi cuenta')+(SY.err?' · problema al sincronizar':syQ.size?' · guardando…':' · sincronizado ✓')):'Entrar con Google';
+  if(u){if(u.photoURL){const im=el('img',{alt:'',src:u.photoURL,referrerPolicy:'no-referrer'});A.append(im)}else A.append(document.createTextNode(SY.err?'⚠':(syQ.size?'⏳':'☁ ✓')))}else A.append(document.createTextNode('☁ Entrar'));
   $('acOut').hidden=!!u;$('acIn2').hidden=!u;if(u){$('acName').textContent=u.displayName||'';$('acMail').textContent=u.email||'';$('acPic').hidden=!u.photoURL;if(u.photoURL){$('acPic').referrerPolicy='no-referrer';$('acPic').src=u.photoURL}
     $('acSt').textContent=msg||(SY.err?'⚠ Hubo un problema: '+SY.err:(SY.last?'Sincronizado ✓ '+new Date(SY.last).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'Conectando…'))}}
 let syLoading=null;

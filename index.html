@@ -652,7 +652,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v70</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v71</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -896,7 +896,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 70 · 20 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 71 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1648,7 +1648,16 @@ $('aSeek').addEventListener('pointerdown',()=>{seeking=true});
 let seekLast=0;$('aSeek').oninput=()=>{seeking=true;const v=$('aSeek').value/1000,d=mediaDur();$('aTime').textContent=fmtT(d*v)+' / '+fmtT(d);const n=performance.now();if(srcNow()==='mp3'&&n-seekLast>150){seekLast=n;seekTo(v,false)}karaPreview(d*v)};
 $('aSeek').onchange=()=>{seekTo($('aSeek').value/1000,true);setTimeout(()=>{seeking=false},250)};
 addEventListener('pointerup',()=>{if(seeking)setTimeout(()=>{seeking=false},400)});
-$('aRate').onchange=()=>{if(srcNow()==='sp'){$('aRate').value='1';toast('Spotify no permite cambiar la velocidad. Para practicar lento: ⚙ Opciones → ♪ Mi mp3 (o YouTube) y elige «Lento».');return}const r=+$('aRate').value;aud.playbackRate=r;aud.preservesPitch=true;if(ytOk())yt.setPlaybackRate(r)};
+/* 🐢 lento con Spotify: cambia sola a tu mp3 o a YouTube en el mismo punto, y vuelve a Spotify al quitar lo lento */
+let RATE_FROM=null;const slowAlt=()=>avail().find(k=>k==='mp3')||avail().find(k=>k==='yt')||null;
+async function srcSwitch(k){const t=mediaTime(),play=isPlaying();pauseAll();srcSel=k;updUI();if(k==='yt')ytSync();
+  for(let i=0;i<60;i++){if(k!=='yt'||ytOk())break;await new Promise(z=>setTimeout(z,100))}
+  try{LOOP.seekT=performance.now()}catch(e){}seekSec(t);if(play&&!isPlaying())$('aPlay').click();updUI()}
+$('aRate').onchange=async()=>{const r=+$('aRate').value;
+  if(srcNow()==='sp'&&r!==1){const alt=slowAlt();if(!alt){$('aRate').value='1';toast('Spotify no deja cambiar la velocidad. Para ir más lento, agrega el YouTube de esta canción: ⚙ Opciones → ＋ Agregar YouTube (o tu mp3).');return}
+    RATE_FROM='sp';toast('🐢 Para ir más lento pasé a '+(alt==='yt'?'YouTube':'tu mp3')+' en el mismo punto. Al volver a Normal regresa a Spotify.');await srcSwitch(alt)}
+  aud.playbackRate=r;aud.preservesPitch=true;if(ytOk())yt.setPlaybackRate(r);
+  if(r===1&&RATE_FROM==='sp'){RATE_FROM=null;if(srcNow()!=='sp'&&avail().includes('sp')){await srcSwitch('sp');toast('🎧 De vuelta en Spotify')}}};
 $('bMusic').onclick=()=>{if($('dock').hidden)setDock(true);else back()};
 
 /* ---------- tonos de referencia (piano) ---------- */
@@ -2530,7 +2539,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 70)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 71)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2755,7 +2764,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=70;
+const APP_V=71;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3022,7 +3031,7 @@ function hDrag(h,k){h.addEventListener('pointerdown',e=>{e.preventDefault();e.st
     h.classList.add('drag');const mv=ev=>{const cx=ev.clientX,cy=ev.clientY-24;selFrame(()=>{const p=wordAt(cx,cy);if(!p)return;if(k===0)selSet(x,p,x.b);else selSet(x,x.a,p)})};
     const up=()=>{h.classList.remove('drag');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
 function loopSelTxt(){selShow('✓ '+selName()+(LOOP.r.length>1?' · '+LOOP.r.length+' trozos':''))}
-function setRate(r){if(srcNow()==='sp'){if(r!==1)toast('Con Spotify no se puede ir más lento: usa tu mp3 o YouTube (⚙ Opciones)');return false}$('aRate').value=String(r);$('aRate').onchange();LOOP.slowSet=r!==1;return true}
+function setRate(r){if(srcNow()==='sp'&&r!==1&&!slowAlt()){toast('Spotify no deja ir más lento. Agrega el YouTube de esta canción: ⚙ Opciones → ＋ Agregar YouTube (o tu mp3)');return false}$('aRate').value=String(r);$('aRate').onchange();LOOP.slowSet=r!==1;return true}
 function loopOff(){LOOP.on=false;LOOP.pick=false;LOOP.once=null;LOOP.cmp=false;LOOP.r=[];LOOP.drag=null;selSync();document.body.classList.remove('pickloop');loopMark();const b=$('selBar');if(b)b.hidden=true;
   if(LOOP.slowSet){LOOP.slowSet=false;setRate(1)}if(LOOP.soloSet){LOOP.soloSet=false;if(noVox)$('bNoVox').click()}if(REC.on&&REC.part)recStop()}
 function loopPick(p){LOOP.on=false;LOOP.once=null;LOOP.cmp=false;LOOP.pick=true;if(p)LOOP.r.push({a:{...p},b:{...p}});selSync();document.body.classList.add('pickloop');loopMark();loopSelTxt()}
@@ -3041,7 +3050,7 @@ function loopRunUI(){selShow('🔁 '+selName()+(LOOP.n?' · vuelta '+(LOOP.n+1):
 function loopEdit(){LOOP.on=false;LOOP.once=null;LOOP.cmp=false;if(isPlaying())$('aPlay').click();if(LOOP.slowSet){LOOP.slowSet=false;setRate(1)}loopPick()}
 async function selAct(k){if(!LOOP.r.length){toast('Primero selecciona texto en la letra');return}
   if(k==='rep'){if(loopPlay())loopRunUI();return}
-  if(k==='slow'){LOOP.slow=!LOOP.slow;if(LOOP.slow&&srcNow()==='sp'){toast('Con Spotify no se puede ir más lento: usa tu mp3 o YouTube (⚙ Opciones)');LOOP.slow=false}loopSelTxt();return}
+  if(k==='slow'){LOOP.slow=!LOOP.slow;if(LOOP.slow&&srcNow()==='sp'&&!slowAlt()){toast('Spotify no deja ir más lento. Agrega el YouTube de esta canción: ⚙ Opciones → ＋ Agregar YouTube (o tu mp3)');LOOP.slow=false}else if(LOOP.slow&&srcNow()==='sp')toast('🐢 Al repetir pasaré a '+(slowAlt()==='yt'?'YouTube':'tu mp3')+' para ir más lento');loopSelTxt();return}
   if(k==='solo'){if(!loopSegs()){needSync();return}if(!noVox){LOOP.soloSet=true;$('bNoVox').click()}if(loopPlay()){loopRunUI();toast('🎤 Bajé la voz del cantante: ¡ahora cantas tú!')}return}
   if(k==='copy')return selCopy();if(k==='hl')return selHl();
   if(k==='rec')return partRec();if(k==='pitch')return partPitch();if(k==='note')return noteOpen(selLines()[0],selLines());if(k==='hard')return partHard();if(k==='br')return partBreath()}

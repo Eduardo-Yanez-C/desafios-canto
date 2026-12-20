@@ -730,6 +730,19 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   #nav button{flex:none;min-height:40px;padding:0 12px;font-size:15px}
   #status{display:none}#acct{min-height:36px;padding:0 10px;font-size:12px}#awake{margin-left:auto;min-height:36px;padding:0 10px;font-size:12px}
   #nbTabs .add{white-space:nowrap}.nbHead .nbMic,.nbHead .nbTidy{min-height:36px;padding:0 11px;font-size:14px}}
+/* v85 · pasada de diseño */
+#pMore .mgH{margin:16px 2px 2px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#5d6f76;font-weight:800}
+#pMore .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pMore .mgrid button{margin-top:0;white-space:normal;text-align:left;line-height:1.25;padding:10px 14px;min-height:52px;border-radius:14px;transition:transform .12s,filter .12s}
+#pMore .mgrid button:active{transform:scale(.97)}
+@media (hover:hover){#pMore .mgrid button:hover{filter:brightness(1.18)}}
+@media (max-width:600px){#pMore .mgrid{grid-template-columns:1fr}#pMore .mgrid button{min-height:46px}
+  #appVer small{display:none}
+  #prog,#acct,#awake{order:1}#song,#bAddSong,#bDelSong{order:2}
+  #awake{width:38px;min-width:38px;padding:0;justify-content:center;font-size:17px;margin-left:0}#awake .lb{display:none}
+  #prog{margin-left:auto}
+  #tools>div{gap:5px;padding:6px 10px}#tools .seg button{padding:0 10px}#tools .ic{width:40px;min-width:40px;padding:0;justify-content:center}}
+.pop .bx,.pop>div{scrollbar-width:thin}
 #appVer small{font-size:10px;opacity:.75;font-weight:700;margin-left:4px;letter-spacing:.02em}
 /* v82 · modo profe, acceso del profe, clip */
 #mProf{font-size:18px}#mProf.on{background:#12a150;color:#fff;box-shadow:0 0 0 3px rgba(18,161,80,.3)}
@@ -797,7 +810,7 @@ html[data-theme=dark] .exO button,html[data-theme=concert] .exO button,html[data
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v84 <small>202612201716</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v85 <small>202612201720</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1128,17 +1141,20 @@ html[data-theme=dark] .exO button,html[data-theme=concert] .exO button,html[data
   <div class="phead"><h3>📝 Examen del libro</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <div id="exBody"></div>
 </div></div>
-<div class="pop" id="pMore"><div style="max-width:420px">
+<div class="pop" id="pMore"><div style="max-width:660px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <h4 class="mgH">🎵 Esta canción</h4><div class="mgrid">
   <button id="bEdit">✏️ Editar la letra o el título</button>
   <button id="newSong">＋ Nueva canción o desafío</button>
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
+  </div><h4 class="mgH">👨‍🏫 Profe y estudio</h4><div class="mgrid">
   <button id="bProf">🎒 Lista para el profe</button>
   <button id="bShare">👨‍🏫 Mi profe en la app</button>
+  <button id="bStu" hidden>👨‍🏫 Mis alumnos</button>
   <button id="bHelpC">🙋 Pedir ayuda a Claude</button>
   <button id="bCamM">📷 Cámara espejo (postura)</button>
   <button id="bExam">📝 Examen del libro</button>
-  <button id="bStu" hidden>👨‍🏫 Mis alumnos</button>
+  </div><h4 class="mgH">⚙ La app</h4><div class="mgrid">
   <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
   <button id="bWalk">🚶 Modo caminata (solo audio y botones grandes)</button>
   <button id="bTour">🧭 Paseo por la app (1 min)</button>
@@ -1147,7 +1163,7 @@ html[data-theme=dark] .exO button,html[data-theme=concert] .exO button,html[data
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 84 · 20 dic 17:16</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 85 · 20 dic 17:20</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -3127,7 +3143,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=84;
+const APP_V=85;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

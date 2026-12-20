@@ -557,13 +557,22 @@ body:not(.hasSp) .spOnly{display:none!important}
 .bsRow{display:grid;grid-template-columns:150px 1fr 64px auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.08);border-left:6px solid var(--c)}
 .bsRow b{font-size:15px}.bsRow input{width:100%;accent-color:var(--c)}.bsRow output{font:800 18px Sora,sans-serif;text-align:right}#pBrSet .bsRow button{background:#eef3f5;color:#20313a;font-weight:800;min-height:40px;padding:0 12px}
 @media(max-width:520px){.bsRow{grid-template-columns:1fr 64px auto}.bsRow b{grid-column:1/-1}}
+
+#tapPad{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:16;width:min(620px,calc(100vw - 20px));background:#14232a;color:#fff;border-radius:22px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);animation:sbIn .2s ease-out}
+#tapPad[hidden]{display:none}#tapPad .tw{font:800 30px Sora,sans-serif;text-align:center;margin:4px 0 2px}#tapPad .tn{text-align:center;opacity:.75;font-size:14px;margin-bottom:10px}
+#tapPad .pad{display:flex;align-items:center;justify-content:center;height:120px;border-radius:18px;background:linear-gradient(135deg,#ff7a45,#ff5a4e);font:800 20px Sora,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .08s,filter .08s;cursor:pointer}
+#tapPad .pad.on{transform:scale(.97);filter:brightness(1.25);box-shadow:0 0 0 6px rgba(255,122,69,.35)}#tapPad .row{display:flex;gap:8px;justify-content:center;margin-top:10px}#tapPad .row button{min-height:40px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:0 16px}
+#tapPad .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:8px}#tapPad .bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .15s}
+.w.tapNow{outline:3px dashed #ff7a45;outline-offset:3px;border-radius:6px}
+/* ✕ siempre centrada en su círculo */
+button.xc{aspect-ratio:1/1;min-width:0;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:1!important;text-indent:0!important;text-align:center!important}
 /* v66: menú de versos elegidos */
 #selBar{position:fixed;z-index:15;left:50%;top:72px;transform:translateX(-50%);width:min(760px,calc(100vw - 16px));background:linear-gradient(135deg,#7a46d0,#5b2fa8);color:#fff;border-radius:20px;padding:10px 12px 12px;box-shadow:0 14px 34px rgba(40,10,90,.45);animation:sbIn .22s ease-out}
 @keyframes sbIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 #selBar[hidden]{display:none}#selBar [hidden]{display:none!important}
 #selBar .sbH{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;padding:0 2px 8px}#selBar .sbH span{flex:1;min-width:0}
 #selBar .sbX{width:34px;height:34px;min-height:34px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:0;font-weight:800;flex:none;padding:0}
-#selBar .sbA{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#selBar .sbA{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}@media(max-width:620px){#selBar .sbA{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #selBar .sbB{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:7px 2px;border-radius:14px;border:0;background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:11px;line-height:1.1;transition:transform .12s,background .2s}
 #selBar .sbB:hover{background:rgba(255,255,255,.22)}#selBar .sbB:active{transform:scale(.94)}
 #selBar .sbB .ti{width:30px;height:30px;border-radius:10px;background:var(--c);display:grid;place-items:center;font-size:16px;box-shadow:0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -652,7 +661,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v72</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v73</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -896,7 +905,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 72 · 20 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 73 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1739,6 +1748,14 @@ let kLast={l:-1,x:0,t:0};function selBusy(){try{return !!(LOOP.pick||LOOP.drag)}
 function kSmooth(l,i,wf,f){const row=$('lines').children[l];if(!row)return;row.style.setProperty('--lp',f.toFixed(3));const w=row.querySelector('.w[data-i="'+i+'"]');if(!w)return;w.style.setProperty('--wp',(wf*100).toFixed(1)+'%');
   const b=$('ball'),sr=$('sheet').getBoundingClientRect(),r=w.getBoundingClientRect();const x=(r.left+r.width*(.15+.7*wf)-sr.left)/scale,now=performance.now(),jump=l!==kLast.l&&Math.abs(l-kLast.l)>1||(l===kLast.l&&x<kLast.x-40);b.classList.toggle('glide',!jump);if(jump){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.style.left=x+'px';kLast={l,x,t:now}}
 function karaPreview(t){if(karaOn&&times())karaAt(t)}
+/* inicio y fin de cada palabra de un verso (en tiempo de la letra). Si le enseñaste el ritmo (👆), usa eso. */
+function wordTimes(T,L,l){const a=T[l];if(a==null||!L[l])return null;const ws=L[l].words;if(!ws.length)return null;let nx=null;for(let k=l+1;k<T.length;k++)if(T[k]!=null){nx=T[k];break}
+  const s=songs[cur],wt=s&&s.wt;if(wt&&ws.every((w,i)=>wt[l+':'+i])){return{st:ws.map((w,i)=>wt[l+':'+i][0]),en:ws.map((w,i)=>wt[l+':'+i][1]),a,nx}}
+  const chars=ws.reduce((x,w)=>x+w.length+1,0),span=Math.min((nx??(a+6))-a,8),sing=Math.max(.8,Math.min(span*.92,chars*.085+.5)),tot=ws.reduce((x,w)=>x+w.length+2,0);
+  const st=[],en=[];let acc=0;ws.forEach((w,i)=>{st.push(a+sing*acc/tot);acc+=w.length+2;en.push(a+sing*acc/tot)});
+  /* la última palabra del verso suele alargarse: dura hasta poco antes del verso siguiente (máx. 4 s) */
+  const z=ws.length-1;en[z]=Math.max(en[z],Math.min((nx??(a+span))-.35,st[z]+4));
+  if(wt)ws.forEach((w,i)=>{const q=wt[l+':'+i];if(q){st[i]=q[0];en[i]=q[1]}});return{st,en,a,nx}}
 function karaLoop(){
   kRaf=requestAnimationFrame(karaLoop);
   if(seeking)return;
@@ -1748,9 +1765,9 @@ function karaLoop(){
   if(l<0){if(curL!==-1)clearCursor();return}
   let nx=null;for(let k=l+1;k<T.length;k++)if(T[k]!=null){nx=T[k];break}
   const words=L[l].words;if(!words.length)return;
-  const chars=words.reduce((a,w)=>a+w.length+1,0),span=Math.min((nx??(T[l]+6))-T[l],8),sing=Math.max(.8,Math.min(span*.92,chars*.085+.5)),f=Math.min(.999,(t-T[l])/sing);
-  const tot=words.reduce((a,w)=>a+w.length+2,0);let acc=0,i=0,prev=0;for(;i<words.length;i++){prev=acc;acc+=words[i].length+2;if(acc/tot>f)break}
-  i=Math.min(i,words.length-1);setCursor(l,i,'kara');kSmooth(l,i,Math.max(0,Math.min(1,(f*tot-prev)/Math.max(1,acc-prev))),f);
+  const W=wordTimes(T,L,l);if(!W)return;let i=0;for(let j=0;j<words.length;j++)if(W.st[j]<=t)i=j;
+  const z=words.length-1,f=Math.max(0,Math.min(.999,(t-W.a)/Math.max(.3,W.en[z]-W.a))),wf=Math.max(0,Math.min(1,(t-W.st[i])/Math.max(.15,W.en[i]-W.st[i])));
+  setCursor(l,i,'kara');kSmooth(l,i,wf,f);
 }
 requestAnimationFrame(karaLoop);
 /* ---------- sincronizar sola: tiempos públicos de LRCLIB, alineados con TU letra ---------- */
@@ -2541,7 +2558,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 72)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 73)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2766,7 +2783,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=72;
+const APP_V=73;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3012,7 +3029,7 @@ function selName(ks){if(ks){const s=songs[cur],L=s?parse(s.text):[];return (ks.l
 function selWords(ks){const s=songs[cur];if(!s)return'';if(!ks)return selText(' / ');const L=parse(s.text),t=ks.map(k=>L[k]?L[k].words.join(' '):'').filter(Boolean).join(' / ');return t.length>90?t.slice(0,88)+'…':t}
 function selBar(){let b=$('selBar');if(b)return b;b=el('div',{id:'selBar'});b.onpointerdown=e=>e.stopPropagation();
   b.append(el('div',{className:'sbH'},el('span',{id:'sbTxt'}),el('button',{type:'button',className:'sbX',textContent:'✕',title:'Quitar selección',onclick:()=>loopOff()})));
-  const A=el('div',{className:'sbA',id:'sbActs'});[['rep','🔁','Repetir','#8e5bd6'],['slow','🐢','Más lento','#2f9e6b'],['rec','⏺','Grabarme','#e0364a'],['solo','🎤','Solo yo','#6d5cff'],['pitch','📈','Afinación','#f29d12'],['note','📝','Nota o duda','#2fa8e0'],['hard','⭐','Difícil','#d4a106'],['br','🫁','Respiraciones','#14a38b'],['hl','🖍','Resaltar','#e8b400'],['copy','📋','Copiar','#5d7480']].forEach(([k,i,t,c])=>{
+  const A=el('div',{className:'sbA',id:'sbActs'});[['rep','🔁','Repetir','#8e5bd6'],['slow','🐢','Más lento','#2f9e6b'],['rec','⏺','Grabarme','#e0364a'],['solo','🎤','Solo yo','#6d5cff'],['pitch','📈','Afinación','#f29d12'],['note','📝','Nota o duda','#2fa8e0'],['hard','⭐','Difícil','#d4a106'],['br','🫁','Respiraciones','#14a38b'],['hl','🖍','Resaltar','#e8b400'],['copy','📋','Copiar','#5d7480'],['tap','👆','Ritmo','#ff7a45']].forEach(([k,i,t,c])=>{
     const x=el('button',{type:'button',className:'sbB',id:'sb_'+k},el('span',{className:'ti',textContent:i}),el('em',{textContent:t}));x.style.setProperty('--c',c);x.onclick=e=>{e.stopPropagation();selAct(k)};A.append(x)});
   b.append(A,el('div',{className:'sbR',id:'sbRun'}));document.body.append(b);return b}
 function selShow(txt,btns){const b=selBar();b.hidden=false;$('sbTxt').textContent=txt;$('sbActs').hidden=!!btns;const R=$('sbRun');R.hidden=!btns;R.replaceChildren();
@@ -3040,7 +3057,7 @@ function loopPick(p){LOOP.on=false;LOOP.once=null;LOOP.cmp=false;LOOP.pick=true;
 function selLinesSet(ks){LOOP.r=ks.filter(l=>nwords(l)).map(l=>({a:{l,i:0},b:{l,i:nwords(l)-1}}));selSync()}
 /* tiempos con precisión de palabra (mismo reparto que la bolita del karaoke) */
 function wordT(T,L,l,i,end){let a=T[l],k0=l;while(a==null&&k0>0){k0--;a=T[k0]}if(a==null)a=0;if(k0!==l){i=0;end=false}let nx=null;for(let k=l+1;k<T.length;k++)if(T[k]!=null){nx=T[k];break}
-  const ws=L[l].words;if(end&&i>=ws.length-1)return nx??(a+7);const chars=ws.reduce((s,w)=>s+w.length+1,0),span=Math.max(.8,Math.min(Math.min((nx??a+6)-a,8)*.92,chars*.085+.5)),tot=ws.reduce((s,w)=>s+w.length+2,0);let acc=0;for(let j=0;j<i;j++)acc+=ws[j].length+2;if(end)acc+=ws[i].length+2;return a+span*acc/Math.max(1,tot)}
+  const ws=L[l].words;if(end&&i>=ws.length-1&&!(songs[cur].wt&&songs[cur].wt[l+':'+i]))return nx??(a+7);const W=wordTimes(T,L,l);if(!W)return a;return end?W.en[i]:W.st[i]}
 function loopSegs(){const T=times();if(!T||!LOOP.r.length)return null;const s=songs[cur],L=parse(s.text),off=+s.off||0,sh=altShift(),out=[];
   [...LOOP.r].sort((x,y)=>wcmp(x.a,y.a)).forEach(x=>{const lastW=x.b.i>=L[x.b.l].words.length-1,a=wordT(T,L,x.a.l,x.a.i,false),b=wordT(T,L,x.b.l,x.b.i,true),g={l1:x.a.l,l2:x.b.l,a:Math.max(0,a-off+sh-.35),b:b-off+sh-(lastW?.3:.12)};const p=out[out.length-1];if(p&&g.a<=p.b+.45){p.b=Math.max(p.b,g.b);p.l2=g.l2}else out.push(g)});return out}
 function needSync(){toast('Para esto, primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola')}
@@ -3054,7 +3071,7 @@ async function selAct(k){if(!LOOP.r.length){toast('Primero selecciona texto en l
   if(k==='rep'){if(loopPlay())loopRunUI();return}
   if(k==='slow'){LOOP.slow=!LOOP.slow;if(LOOP.slow&&srcNow()==='sp'&&!slowAlt()){toast('Spotify no deja ir más lento. Agrega el YouTube de esta canción: ⚙ Opciones → ＋ Agregar YouTube (o tu mp3)');LOOP.slow=false}else if(LOOP.slow&&srcNow()==='sp')toast('🐢 Al repetir pasaré a '+(slowAlt()==='yt'?'YouTube':'tu mp3')+' para ir más lento');loopSelTxt();return}
   if(k==='solo'){if(!loopSegs()){needSync();return}if(!noVox){LOOP.soloSet=true;$('bNoVox').click()}if(loopPlay()){loopRunUI();toast('🎤 Bajé la voz del cantante: ¡ahora cantas tú!')}return}
-  if(k==='copy')return selCopy();if(k==='hl')return selHl();
+  if(k==='copy')return selCopy();if(k==='tap')return tapStart();if(k==='hl')return selHl();
   if(k==='rec')return partRec();if(k==='pitch')return partPitch();if(k==='note')return noteOpen(selLines()[0],selLines());if(k==='hard')return partHard();if(k==='br')return partBreath()}
 /* 📋 copiar */
 async function selCopy(){const t=selText('\n');try{await navigator.clipboard.writeText(t)}catch(e){const ta=el('textarea',{value:t});ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(x){}ta.remove()}toast('📋 Copiado: '+(t.length>50?t.slice(0,48)+'…':t))}
@@ -3123,6 +3140,30 @@ addEventListener('resize',()=>{if(LOOP.pick)selHandles()});addEventListener('scr
 setInterval(()=>{if(!LOOP.on||!isPlaying()||!LOOP.segs.length||performance.now()-LOOP.seekT<800)return;const g=LOOP.segs[LOOP.i],t=mediaTime(),lag={sp:.3,yt:.15,mp3:.03}[srcNow()]??.1;if(t>=g.b-lag||t<g.a-2){
   if(LOOP.once&&LOOP.i===LOOP.segs.length-1){const f=LOOP.once;LOOP.once=null;f();return}
   LOOP.i=(LOOP.i+1)%LOOP.segs.length;if(!LOOP.i)LOOP.n++;brDone.clear();LOOP.seekT=performance.now();seekSec(LOOP.segs[LOOP.i].a);if(!LOOP.once&&!LOOP.cmp)loopRunUI()}},30);
+
+/* 👆 Ritmo: enseñas cuánto dura cada palabra (mantén presionado mientras se canta, suelta cuando termina) */
+const TAP={on:false,words:[],k:0,res:{},down:0};
+function tapWordsSel(){const out=[];[...LOOP.r].sort((x,y)=>wcmp(x.a,y.a)).forEach(x=>{for(let l=x.a.l;l<=x.b.l;l++){const n=nwords(l);if(!n)continue;const i0=l===x.a.l?x.a.i:0,i1=l===x.b.l?x.b.i:n-1;for(let i=i0;i<=i1;i++)out.push({l,i})}});return out}
+function tapPad(){let P=$('tapPad');if(P)return P;P=el('div',{id:'tapPad'});const pad=el('div',{className:'pad',textContent:'Mantén presionado mientras se canta'});
+  P.append(el('div',{className:'tn',id:'tapN'}),el('div',{className:'tw',id:'tapW'}),pad,el('div',{className:'bar'},el('i',{id:'tapBar'})));
+  const row=el('div',{className:'row'});const redo=el('button',{type:'button',textContent:'↺ Empezar de nuevo'}),cancel=el('button',{type:'button',textContent:'✕ Cancelar'});redo.onclick=()=>{tapStop(false);tapStart()};cancel.onclick=()=>tapStop(false);row.append(redo,cancel);P.append(row);
+  const tNow=()=>lyrT()+(+songs[cur].off||0);
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();if(!TAP.on||!isPlaying())return;pad.setPointerCapture(e.pointerId);pad.classList.add('on');TAP.down=tNow()});
+  const up=()=>{if(!pad.classList.contains('on'))return;pad.classList.remove('on');if(!TAP.on)return;const w=TAP.words[TAP.k];if(!w)return;const t1=tNow();TAP.res[w.l+':'+w.i]=[+TAP.down.toFixed(2),+Math.max(TAP.down+.12,t1).toFixed(2)];TAP.k++;tapShow();if(TAP.k>=TAP.words.length)tapStop(true)};
+  pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);document.body.append(P);return P}
+function tapShow(){const w=TAP.words[TAP.k],s=songs[cur],L=parse(s.text);document.querySelectorAll('#lines .tapNow').forEach(x=>x.classList.remove('tapNow'));
+  $('tapN').textContent='Palabra '+Math.min(TAP.k+1,TAP.words.length)+' de '+TAP.words.length+' · mantén presionado mientras la canta y suelta cuando termine';
+  $('tapW').textContent=w?(L[w.l].words[w.i]):'✓';$('tapBar').style.width=(100*TAP.k/TAP.words.length)+'%';
+  if(w){const e=$('lines').children[w.l]?.querySelector('.w[data-i="'+w.i+'"]');if(e)e.classList.add('tapNow')}}
+function tapStart(){const segs=loopSegs();if(!segs){needSync();return}TAP.words=tapWordsSel();if(!TAP.words.length)return;TAP.k=0;TAP.res={};TAP.on=true;
+  const keep=JSON.parse(JSON.stringify(LOOP.r));tapPad().hidden=false;tapShow();$('selBar').hidden=true;
+  LOOP.r=keep;selSync();if(!loopPlay(()=>{if(TAP.on)tapStop(TAP.k>0)})){tapStop(false);return}LOOP.segs[0].a=Math.max(0,LOOP.segs[0].a-1.2);LOOP.seekT=performance.now();seekSec(LOOP.segs[0].a);
+  toast(LOOP.slow?'👆 Va más lento: más fácil seguir cada palabra':'👆 Tip: activa 🐢 Más lento antes, si la parte es rápida')}
+function tapStop(save){TAP.on=false;document.querySelectorAll('#lines .tapNow').forEach(x=>x.classList.remove('tapNow'));const P=$('tapPad');if(P)P.hidden=true;if(LOOP.on&&isPlaying())$('aPlay').click();LOOP.on=false;LOOP.once=null;
+  if(save){const s=songs[cur];s.wt=s.wt||{};Object.assign(s.wt,TAP.res);touch(cur);try{brMk.k=''}catch(e){}toast('✓ Ritmo guardado ('+Object.keys(TAP.res).length+' palabras): la barrita y la bolita seguirán ese tiempo')}
+  loopPick()}
+/* ✕ centradas: marca los botones que solo tienen una ✕ */
+{const tag=()=>document.querySelectorAll('button:not(.xc)').forEach(b=>{if(b.textContent.trim()==='✕')b.classList.add('xc')});let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;tag()},250)}).observe(document.body,{childList:true,subtree:true});tag()}
 $('bLoop').onclick=()=>{if(LOOP.on||LOOP.pick){loopOff();return}toast('Mantén presionada una palabra de la letra para seleccionar')};
 hardUI();
 

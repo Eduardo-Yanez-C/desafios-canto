@@ -175,6 +175,16 @@ body.bk-has .bkbar{display:none!important}
 #bkPins .pin.c{background:#ffd23f}#bkPins .pin.q{background:#b48cff}
 #bkPenBtn{position:absolute;z-index:7;top:8px;left:8px;width:40px;height:40px;border-radius:12px;border:0;min-height:0;padding:0;font-size:19px;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 6px rgba(0,0,0,.12);opacity:.6}
 #bkPenBtn.on{opacity:1;background:#ffd23f}
+#bkRibBtn{position:absolute;z-index:7;top:8px;left:56px;width:40px;height:40px;border-radius:12px;border:0;min-height:0;padding:0;font-size:19px;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 6px rgba(0,0,0,.12);opacity:.6}
+#bkRibBtn b{position:absolute;right:-6px;bottom:-6px;min-width:20px;height:20px;border-radius:10px;background:#e0364a;color:#fff;font:800 11px system-ui,sans-serif;display:none;align-items:center;justify-content:center;padding:0 4px}
+#bkRibBtn.has b{display:flex}#bkRibBtn.here{opacity:1;background:#ffe1e5}
+body:not(.bk-has) #bkRibBtn,body:not(.bk-has) #bkRib{display:none}
+#bkRib{position:absolute;z-index:6;top:0;right:62px;width:34px;height:118px;pointer-events:none;background:linear-gradient(90deg,#b81d33,#e0364a 45%,#c4233a);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);box-shadow:0 3px 8px rgba(0,0,0,.3);transform-origin:top;animation:ribDrop .6s cubic-bezier(.3,1.5,.5,1)}
+#bkRib span{position:absolute;top:14px;left:50%;transform:translateX(-50%) rotate(90deg);transform-origin:center;white-space:nowrap;color:#fff;font:800 11px system-ui,sans-serif;letter-spacing:.5px;margin-top:30px}
+@keyframes ribDrop{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ribAsk{position:absolute;z-index:9;top:54px;left:56px;display:flex;flex-direction:column;gap:6px;background:#14232a;padding:8px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:shPop .25s}
+.ribAsk button{min-height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;padding:0 14px;text-align:left;justify-content:flex-start}
+.ribAsk button.main{background:#e0364a}
 body:not(.bk-has) #bkPenBtn{display:none}
 #bkTools{position:absolute;z-index:8;top:54px;left:8px;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:16px;background:rgba(20,35,42,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.3);animation:shPop .25s}
 #bkTools[hidden]{display:none}
@@ -496,7 +506,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v48</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v49</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -603,7 +613,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 <li>Entra a la carpeta <b>Canto</b>.</li>
 <li><b>Mantén presionado</b> «TECNICA VOCAL COMPLETA.pdf» y luego toca también «CVT_Soundlibrary.zip» (quedan los dos marcados).</li>
 <li>Toca <b>Seleccionar</b> (o Abrir). Espera: los audios pesan 290 MB y pueden tardar unos minutos.</li></ol>
-<p style="opacity:.75;margin:10px 0 0">Después la app prepara el libro sola (lee todas las páginas). No hay que volver a hacerlo.</p></div><button id="bkZoomR" type="button" hidden>↺ Tamaño normal</button><div id="bkPgPill" role="button" tabindex="0" aria-label="Ir a la página"></div><button id="bkFsBtn" type="button" aria-label="Pantalla completa">⛶</button><button id="bkPenBtn" type="button" aria-label="Lápiz">✏️</button>
+<p style="opacity:.75;margin:10px 0 0">Después la app prepara el libro sola (lee todas las páginas). No hay que volver a hacerlo.</p></div><button id="bkZoomR" type="button" hidden>↺ Tamaño normal</button><div id="bkPgPill" role="button" tabindex="0" aria-label="Ir a la página"></div><button id="bkFsBtn" type="button" aria-label="Pantalla completa">⛶</button><button id="bkPenBtn" type="button" aria-label="Lápiz">✏️</button><button id="bkRibBtn" type="button" aria-label="Cinta de lectura">🔖<b></b></button><div id="bkRib" hidden><span>Aquí voy</span></div>
 <div id="bkTools" hidden><button data-t="hl" type="button" title="Destacar">🖍<small>Destacar</small></button><button data-t="ul" type="button" title="Subrayar">✍️<small>Subrayar</small></button><button data-t="c" type="button" title="Comentario">💬<small>Comentar</small></button><button data-t="q" type="button" title="Pregunta para el profe">❓<small>Pregunta</small></button><button data-t="er" type="button" title="Borrar">🧽<small>Borrar</small></button><button data-a="undo" type="button" title="Deshacer">↶<small>Deshacer</small></button><button data-a="done" type="button" title="Listo">✓<small>Listo</small></button></div><div id="bkZoom"><canvas id="bkCanvas" hidden></canvas><svg id="bkInk" xmlns="http://www.w3.org/2000/svg"></svg><div id="bkPins"></div><div id="bkHot"></div></div></div>
     <aside class="bkside">
       <div id="bkStat"></div>
@@ -668,7 +678,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 48 · 18 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 49 · 19 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2054,23 +2064,36 @@ function bkPicker(fx,fy){document.querySelectorAll('.hsPick').forEach(x=>x.remov
 let bkTapBusy=false;
 async function bkTapAt(fx,fy,manual){if(fx<0||fx>1||fy<0||fy>1||!BK.doc)return;if(bkTapBusy){if(manual)toast('Un momento, estoy leyendo…');return}
   const ring=el('div',{id:'bkTapRing'});ring.dataset.pg=BK.page;ring.style.left=(fx*100)+'%';ring.style.top=(fy*100)+'%';document.getElementById('bkTapRing')?.remove();$('bkHot').append(ring);
-  let hit=null;try{hit=await bkReadAt(fx,fy)}catch(e){console.warn('bkReadAt',e)}
+  let hit=null;try{hit=await bkReadAt(fx,fy,!!manual)}catch(e){console.warn('bkReadAt',e)}
   document.getElementById('bkTapRing')?.remove();
   if(hit){const t=BK.tracks.find(x=>x.num===hit.n);if(t){manOf(BK.page).add.push({n:hit.n,b:hit.b});manSave();if(BK.curD)bkHot(BK.curD);bkManualOn(false);BK.curK=null;bkPlay(t);toast('Encontré el audio '+hit.n+' ✓ Quedó marcado');return}}
   if(manual){bkPicker(fx,fy);toast(hit?'No hay un audio '+hit.n+' en el ZIP: escribe el número':'No pude leer el número: escríbelo aquí 👇')}}
-async function bkReadAt(fx,fy){const hc=bkHi();if(!hc||!hc.width)return null;bkTapBusy=true;bkStat('🔎 Leyendo el número…');
+/* leer el número del parlante que tocaste: 1) lo que la app ya leyó de la hoja (instantáneo) 2) lectura ampliada solo de esa zona con un lector aparte (no espera a la preparación del libro) */
+async function bkTapWorker(){if(BK.ocrTap)return BK.ocrTap;await libLoad('lib/tesseract/tesseract.min.js');const base=new URL('lib/tesseract/',location.href).href;
+  BK.ocrTap=await Tesseract.createWorker('spa',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base+'lang',gzip:true,cacheMethod:'none'});return BK.ocrTap}
+async function bkReadAt(fx,fy,loose){const hc=bkHi();if(!hc||!hc.width)return null;bkTapBusy=true;bkStat('🔎 Leyendo el número…');
   try{const W=hc.width,H=hc.height,d=BK.curD||{},hs=(d.w||[]).filter(x=>/^\d{1,3}$/.test(x[0])).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b),al=(d.w||[]).map(x=>(x[4]-x[2])*H).sort((a,b)=>a-b);
     const dh=Math.max(10,hs.length?hs[hs.length>>1]:(al.length?al[al.length>>1]:H*.015));
-    const R={left:Math.max(0,Math.round(fx*W-2.4*dh)),top:Math.max(0,Math.round(fy*H-1.2*dh))};R.width=Math.min(W-R.left,Math.round(6*dh));R.height=Math.min(H-R.top,Math.round(2.4*dh));
-    const w=await bkOcrWorker();let words=[];
-    await (bkLock=bkLock.then(async()=>{try{await w.setParameters({tessedit_pageseg_mode:'7'});const r=await w.recognize(hc,{rectangle:R});words=r.data.words||[]}catch(e){}try{await w.setParameters({tessedit_pageseg_mode:'3'})}catch(e){}}).catch(()=>{}));
-    /* el número más cercano al dedo; el parlante (dibujo o símbolo raro) debe estar a su izquierda */
-    let best=null;for(const x of words){const m=String(x.text).match(/(\d{1,3})[).,:;]?$/);if(!m)continue;const cx=(x.bbox.x0+x.bbox.x1)/2/W,dist=Math.abs(cx-fx);if(!best||dist<best.dist)best={n:+m[1],x,dist,pre:String(x.text).slice(0,String(x.text).length-m[0].length)}}
-    if(!best||!BK.tracks.some(t=>t.num===best.n))return null;
-    const nb=[best.x.bbox.x0/W,best.x.bbox.y0/H,best.x.bbox.x1/W,best.x.bbox.y1/H];
-    let ok=!!best.pre&&!/^\p{L}{3,}$/u.test(best.pre);
-    if(!ok){const ib=[Math.max(0,nb[0]-1.9*(nb[3]-nb[1])*H/W),nb[1],nb[0],nb[3]];ok=bkIconCheck(ib,nb)>=(BKTPL?.25:0)}
-    if(!ok)return null;const h=nb[3]-nb[1];return{n:best.n,b:[Math.max(0,nb[0]-(best.pre?0:1.5*h*H/W)),nb[1]-.003,nb[2]+.003,nb[3]+.003]}}
+    const has=n=>BK.tracks.some(t=>t.num===n);
+    /* el número suele estar justo a la derecha del parlante: medimos la distancia a ese punto */
+    const tx=fx*W+.8*dh,ty=fy*H;
+    const judge=(cands)=>{let best=null;for(const c of cands){const m=String(c.t).match(/(\d{1,3})[).,:;]?$/);if(!m||!has(+m[1]))continue;
+        const cx=(c.b[0]+c.b[2])/2*W,cy=(c.b[1]+c.b[3])/2*H;if(Math.abs(cy-ty)>1.6*dh||cx<fx*W-3.5*dh||cx>fx*W+7*dh)continue;
+        const dist=Math.hypot((cx-tx)/2,cy-ty);if(!best||dist<best.dist)best={n:+m[1],b:c.b,dist,pre:String(c.t).slice(0,String(c.t).length-m[0].length)}}
+      if(!best)return null;let ok=loose||(!!best.pre&&!/^\p{L}{3,}$/u.test(best.pre));const nb=best.b;
+      if(!ok){const ib=[Math.max(0,nb[0]-1.9*(nb[3]-nb[1])*H/W),nb[1],nb[0],nb[3]];ok=bkIconCheck(ib,nb)>=(BKTPL?.25:0)}
+      if(!ok)return null;const h=nb[3]-nb[1];return{n:best.n,b:[Math.max(0,nb[0]-(best.pre?0:1.5*h*H/W)),nb[1]-.003,nb[2]+.003,nb[3]+.003]}};
+    let hit=judge((d.w||[]).map(x=>({t:x[0],b:[x[1],x[2],x[3],x[4]]})));if(hit)return hit;
+    /* zona ampliada, en blanco y negro, leída de dos formas */
+    const L=Math.max(0,Math.round(fx*W-3.5*dh)),T=Math.max(0,Math.round(fy*H-1.8*dh)),RW=Math.min(W-L,Math.round(10.5*dh)),RH=Math.min(H-T,Math.round(3.6*dh));if(RW<4||RH<4)return null;
+    const sc=Math.max(1,Math.min(5,110/dh)),cv=document.createElement('canvas');cv.width=Math.round(RW*sc);cv.height=Math.round(RH*sc);const cx=cv.getContext('2d',{willReadFrequently:true});
+    cx.imageSmoothingQuality='high';cx.drawImage(hc,L,T,RW,RH,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height),D=im.data;let sum=0;
+    for(let k=0;k<D.length;k+=4){const v=.3*D[k]+.59*D[k+1]+.11*D[k+2];D[k]=v;sum+=v}const thr=Math.min(200,sum/(D.length/4)*.82);
+    for(let k=0;k<D.length;k+=4){const v=D[k]<thr?0:255;D[k]=D[k+1]=D[k+2]=v}cx.putImageData(im,0,0);
+    const w=await bkTapWorker();
+    for(const psm of ['7','11','6']){let words=[];try{await w.setParameters({tessedit_pageseg_mode:psm});const r=await w.recognize(cv);words=r.data.words||[]}catch(e){}
+      hit=judge(words.map(x=>({t:x.text,b:[(L+x.bbox.x0/sc)/W,(T+x.bbox.y0/sc)/H,(L+x.bbox.x1/sc)/W,(T+x.bbox.y1/sc)/H]})));if(hit)return hit}
+    return null}
   finally{bkTapBusy=false;bkStat('')}}
 /* gestos sobre la hoja: deslizar = cambiar página · dos dedos = zoom · arrastrar con zoom = mover · doble toque = tamaño normal · toque = leer parlante */
 const BZ={s:1,x:0,y:0};
@@ -2147,7 +2170,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 48)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 49)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2162,8 +2185,19 @@ $('bkRep').onclick=bkReport;
 function bkFullSet(on){document.body.classList.toggle('bk-full',on);setTimeout(bkFPg,0);
   try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   setTimeout(()=>{if(BK.doc)bkShow(BK.page)},250);bkFPg()}
-function bkFPg(){$('bkFPg').textContent=BK.doc?('Pág. '+BK.page+' / '+BK.doc.numPages):'';const P=$('bkPgPill');if(P&&!P.classList.contains('edit'))P.textContent=BK.doc?(BK.page+' / '+BK.doc.numPages):'';const F=$('bkFsBtn');if(F){const f=document.body.classList.contains('bk-full');F.textContent=f?'✕':'⛶';F.setAttribute('aria-label',f?'Salir de pantalla completa':'Pantalla completa')}}
-['bkPgPill','bkFsBtn'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
+function bkFPg(){bkRibRender();$('bkFPg').textContent=BK.doc?('Pág. '+BK.page+' / '+BK.doc.numPages):'';const P=$('bkPgPill');if(P&&!P.classList.contains('edit'))P.textContent=BK.doc?(BK.page+' / '+BK.doc.numPages):'';const F=$('bkFsBtn');if(F){const f=document.body.classList.contains('bk-full');F.textContent=f?'✕':'⛶';F.setAttribute('aria-label',f?'Salir de pantalla completa':'Pantalla completa')}}
+['bkPgPill','bkFsBtn','bkRibBtn'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
+/* cinta de lectura: recuerda hasta dónde leíste */
+function bkRibGet(){return +localStorage.getItem('canto.book.rib')||0}
+function bkRibRender(){const r=bkRibGet(),B=$('bkRibBtn'),RB=$('bkRib');if(!B)return;const here=!!r&&!!BK.doc&&r===BK.page;B.classList.toggle('has',!!r&&!here);B.classList.toggle('here',here);B.querySelector('b').textContent=r||'';
+  B.title=r?(here?'Tu cinta está en esta página':'Tu cinta está en la pág. '+r):'Dejar la cinta en esta página';if(RB.hidden===here){RB.hidden=!here;if(here){RB.style.animation='none';void RB.offsetWidth;RB.style.animation=''}}}
+function bkRibSet(n){try{if(n)localStorage.setItem('canto.book.rib',n);else localStorage.removeItem('canto.book.rib')}catch(e){}bkRibRender()}
+$('bkRibBtn').onclick=e=>{e.stopPropagation();if(!BK.doc)return;const old=document.querySelector('.ribAsk');if(old){old.remove();return}const r=bkRibGet();
+  if(!r){bkRibSet(BK.page);toast('🔖 Cinta puesta en la pág. '+BK.page);return}
+  const A=el('div',{className:'ribAsk'}),btn=(t,cl,f)=>{const b=el('button',{type:'button',textContent:t,className:cl||''});b.onpointerdown=ev=>ev.stopPropagation();b.onclick=ev=>{ev.stopPropagation();A.remove();f()};A.append(b)};
+  if(r===BK.page)btn('🗑 Quitar la cinta','main',()=>{bkRibSet(0);toast('Cinta quitada')});
+  else{btn('📖 Ir a la cinta (pág. '+r+')','main',()=>{bkShow(r)});btn('🔖 Mover la cinta aquí (pág. '+BK.page+')','',()=>{bkRibSet(BK.page);toast('🔖 Cinta movida a la pág. '+BK.page)})}
+  A.onpointerdown=ev=>ev.stopPropagation();$('bkPageW').append(A);setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!A.contains(ev.target)){A.remove();document.removeEventListener('pointerdown',f,true)}},true),0)};
 $('bkFsBtn').onclick=e=>{e.stopPropagation();if(document.body.classList.contains('bk-full'))back();else $('bkFull').click()};
 $('bkPgPill').onclick=e=>{e.stopPropagation();const P=$('bkPgPill');if(P.classList.contains('edit')||!BK.doc)return;P.classList.add('edit');const i=el('input',{type:'number',inputMode:'numeric',min:1,max:BK.doc.numPages,value:BK.page});
   let fin=false;const done=go=>{if(fin)return;fin=true;P.classList.remove('edit');if(go&&+i.value)bkShow(+i.value);bkFPg()};i.onkeydown=ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)};i.onblur=()=>done(true);
@@ -2361,7 +2395,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=48;
+const APP_V=49;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

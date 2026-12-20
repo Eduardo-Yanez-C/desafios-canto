@@ -360,6 +360,16 @@ background-image:linear-gradient(90deg,transparent 52px,#f3b4ae 52px 54px,transp
 background:repeating-linear-gradient(transparent 0 35px,#cfe0ea 35px 36px) local;background-color:transparent}
 .lined:focus,.page input:focus{outline:2px dashed #ffb347;outline-offset:2px}
 .todo{list-style:none;margin:0;padding:0}
+.nbHead{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}.nbHead h4{margin-right:auto}
+.nbMic,.nbTidy{min-height:40px;border-radius:999px;border:0;padding:0 14px;font:800 15px system-ui,sans-serif;background:#eef3f5;color:#20313a;box-shadow:0 1px 3px rgba(0,0,0,.12);margin-bottom:4px}
+.nbMic{background:#ffe1e5;color:#b81d33}.nbMic.on{background:#e0364a;color:#fff;animation:micPulse 1.2s infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,54,74,.5)}50%{box-shadow:0 0 0 10px rgba(224,54,74,0)}}
+#nbDict{position:fixed;z-index:60;left:12px;right:12px;bottom:18px;margin:0 auto;max-width:720px;display:flex;align-items:center;gap:12px;background:#14232a;color:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:shPop .25s}
+#nbDict .dot{flex:none;width:44px;height:44px;border-radius:50%;background:#e0364a;display:flex;align-items:center;justify-content:center;font-size:22px;animation:micPulse 1.2s infinite}
+#nbDict .tx{flex:1;min-width:0;font:18px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif}#nbDict .tx small{display:block;opacity:.65;font-size:13px}
+#nbDict .tx i{opacity:.7}
+#nbDict button{flex:none;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:800;background:#1db97a;color:#fff}
+.lined.dicting{outline:3px solid #e0364a;outline-offset:2px}
 .todo li{display:flex;gap:8px;align-items:flex-start}
 .todo .lined{min-height:36px}
 .todo li.done .lined{text-decoration:line-through;text-decoration-color:#c6362c;color:#8a9a9f}
@@ -506,7 +516,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v50</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v51</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -678,7 +688,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 50 · 19 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 51 · 19 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1136,6 +1146,57 @@ const sortedCls=()=>[...cls.list].sort((a,b)=>(a.date||'').localeCompare(b.date|
 function openClass(id,dir){if(id===curClass)return;curClass=id;try{localStorage.setItem(LC+'.cur',id)}catch(e){}renderClasses(dir)}
 function lined(val,ph,on,min){const t=el('textarea',{className:'lined',value:val||'',placeholder:ph});if(min)t.style.minHeight=min+'px';t.oninput=()=>{on(t.value);grow2(t)};return t}
 function grow2(t){t.style.height='auto';t.style.height=Math.max(36,Math.ceil(t.scrollHeight/36)*36)+'px'}
+/* ===== Dictar en el cuaderno: escucha y redacta (puntuación, ¿preguntas?, palabras del canto, páginas) ===== */
+const NB_FIX=[[/\b(?:ker|cur|car|kur|kar)\s?(?:bing|bin|ving|vin|byn|ving)\b/gi,'Curbing'],[/\bover\s?(?:drive|draif|draiv|draive|draib|draw)\b/gi,'Overdrive'],[/\b(?:edge|edch|ech|ej)\b(?=\s|[.,;:?!]|$)/gi,'Edge'],
+  [/\bneutral(es)?\b/gi,'Neutral$1'],[/\b(?:ce ?ve ?te|c ?v ?t)\b/gi,'CVT'],[/\b(?:sound ?library|saund ?laibrari)\b/gi,'Sound Library'],[/\bt[uw]ang\b/gi,'twang'],[/\bfalsete\b/gi,'falsete'],
+  [/\b(?:sadolin|sadolín|sado lin)\b/gi,'Sadolin'],[/\bya me enter[eé]\b/gi,'Ya me enteré'],[/\breik\b/gi,'Reik'],[/\bspotify\b/gi,'Spotify'],[/\bvibrato\b/gi,'vibrato'],[/\bdo de pecho\b/gi,'do de pecho']];
+const NB_CMD=[[/\s*\b(?:punto y aparte|punto aparte|nueva l[ií]nea|siguiente l[ií]nea|otra l[ií]nea|nuevo p[aá]rrafo)\b\s*/gi,'\n'],[/\s*\bpunto y coma\b\s*/gi,'; '],[/\s*\bdos puntos\b\s*/gi,': '],
+  [/\s*\b(?:punto final|punto)\b\s*/gi,'. '],[/\s*\bcoma\b\s*/gi,', '],[/\s*\b(?:signo de interrogaci[oó]n|cierra(?:r)? (?:la )?pregunta)\b\s*/gi,'? '],[/\s*\bsignos? de exclamaci[oó]n\b\s*/gi,'! '],
+  [/\s*\babre par[eé]ntesis\b\s*/gi,' ('],[/\s*\bcierra par[eé]ntesis\b\s*/gi,') ']];
+const NB_Q=/^(?:pregunta[:,]?\s+)?(?:qu[eé]|c[oó]mo|cu[aá]l(?:es)?|cu[aá]ndo|d[oó]nde|ad[oó]nde|por ?qu[eé]|qui[eé]n(?:es)?|cu[aá]nt[oa]s?|para qu[eé]|es normal|es correcto|es mejor|se puede|se debe|puedo|debo|deber[ií]a|tengo que|hay que|est[aá] bien|me puede|me podr[ií]a|podr[ií]a|existe|sirve|significa|y si|entonces)\b/i;
+const NB_ACC=[[/^qu[eé]\b/i,'qué'],[/^c[oó]mo\b/i,'cómo'],[/^cu[aá]l(es)?\b/i,'cuál$1'],[/^cu[aá]ndo\b/i,'cuándo'],[/^d[oó]nde\b/i,'dónde'],[/^por ?qu[eé]\b/i,'por qué'],[/^qui[eé]n(es)?\b/i,'quién$1'],[/^cu[aá]nt([oa]s?)\b/i,'cuánt$1'],[/^para qu[eé]\b/i,'para qué']];
+const cap1=t=>t.replace(/^(\s*[¿¡(]?\s*)(\p{Ll})/u,(m,a,b)=>a+b.toUpperCase());
+function nbSentence(t,ask){t=t.replace(/\s+/g,' ').trim();if(!t)return'';
+  /* "página 32" al final → (pág. 32) */
+  let pg='';const t0=t;t=t.replace(/[,\s]*\b(?:en |de )?(?:la )?p[aá]g(?:ina|\.)?\s*(\d{1,3})\s*([.?!]?)$/i,(m,n,e)=>{pg=' (pág. '+n+')';return e});
+  if(pg&&!ask&&!NB_Q.test(t)&&!/\?$/.test(t0)){t=t0;pg=''}t=t.replace(/\bp[aá]gina\s+(\d{1,3})\b/gi,'pág. $1');
+  let end=(t.match(/[.?!…:;]$/)||[''])[0];if(end)t=t.slice(0,-1).trim();
+  const forceQ=/^pregunta[:,]?\s+/i.test(t);if(forceQ)t=t.replace(/^pregunta[:,]?\s+/i,'');
+  t=t.replace(/^¿\s*/,'');const isQ=end==='?'||forceQ||(end!=='.'&&end!=='!'&&(NB_Q.test(t)||(ask&&/\b(?:qu[eé]|c[oó]mo|cu[aá]l|cu[aá]ndo|d[oó]nde|por qu[eé])\b/i.test(t))));
+  if(isQ){NB_ACC.forEach(([r,v])=>{t=t.replace(r,v)});return cap1('¿'+t+'?')+pg}
+  return cap1(t)+(end==='!'?'!':end===':'||end===';'?end:'.')+pg}
+function nbSmart(raw,mode){let t=' '+String(raw||'')+' ';
+  t=t.replace(/\s(?:eh+|em+|mm+|ehm+|ah+|este\.\.\.)(?=[\s,.])/gi,' ');
+  NB_FIX.forEach(([r,v])=>{t=t.replace(r,v)});NB_CMD.forEach(([r,v])=>{t=t.replace(r,v)});
+  t=t.replace(/\b(\p{L}+)(\s+\1\b)+/giu,'$1').replace(/[ \t]+/g,' ').replace(/\s+([,.;:?!)])/g,'$1').replace(/([,;:])(?=\S)/g,'$1 ');
+  const out=[];for(const line of t.split('\n')){const parts=line.match(/[^.?!]+[.?!]?/g)||[];const ss=parts.map(x=>nbSentence(x,mode==='doubts')).filter(Boolean);out.push(mode==='doubts'?ss.join('\n'):ss.join(' '))}
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function nbJoin(prev,add,mode){prev=String(prev||'');if(!add)return prev;if(!prev.trim())return add;
+  if(mode==='doubts'||/\n$/.test(prev))return prev.replace(/\s+$/,'')+'\n'+add.replace(/^\n+/,'');
+  const p=prev.replace(/[ \t]+$/,'');return /[.?!…:;]$/.test(p)?p+' '+add:p.replace(/,?$/,'')+'. '+add}
+function nbTidyText(t,mode){return String(t||'').split('\n').map(l=>l.trim()?nbSmart(l,mode):'').join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+const ND={on:false,c:null,key:'',ta:null,btn:null,rec:null,eng:'',got:''};
+function nbHead(h,c,key,ta){const mic=el('button',{type:'button',className:'nbMic',textContent:'🎙 Dictar'}),td=el('button',{type:'button',className:'nbTidy',textContent:'✨ Ordenar'});
+  mic.onclick=()=>{if(ND.on&&ND.c===c&&ND.key===key)nbDictStop();else nbDictStart(c,key,ta,mic)};
+  td.onclick=()=>{if(td._undo!=null){c[key]=td._undo;td._undo=null;clearTimeout(td._t);td.textContent='✨ Ordenar';saveClasses();ta.value=c[key];grow2(ta);toast('Volví a tu texto de antes');return}
+    const old=c[key]||'';if(!old.trim()){toast('Aún no hay texto para ordenar');return}const nw=nbTidyText(old,key);if(nw===old){toast('Ya estaba ordenado ✓');return}
+    c[key]=nw;saveClasses();ta.value=nw;grow2(ta);toast('✨ Texto ordenado ✓');td._undo=old;td.textContent='↩ Deshacer';clearTimeout(td._t);td._t=setTimeout(()=>{td._undo=null;td.textContent='✨ Ordenar'},8000)};
+  if(ND.on&&ND.c===c&&ND.key===key){ND.ta=ta;ND.btn=mic;mic.classList.add('on');mic.textContent='⏹ Parar';ta.classList.add('dicting')}
+  return el('div',{className:'nbHead'},h,mic,td)}
+function nbBar(t,sub){let b=$('nbDict');if(!b){b=el('div',{id:'nbDict'});b.append(el('div',{className:'dot',textContent:'🎙'}),el('div',{className:'tx'}),el('button',{type:'button',textContent:'✓ Listo',onclick:()=>nbDictStop()}));document.body.append(b)}
+  const tx=b.querySelector('.tx');tx.replaceChildren(el('small',{textContent:sub||(ND.key==='doubts'?'Dictando tus dudas · cada pausa = una pregunta':'Dictando · di "punto", "coma" o "nueva línea" si quieres')}),t?el('i',{textContent:t}):document.createTextNode('Te escucho… habla tranquilo'))}
+function nbHeard(text,final){if(!ND.on)return;if(!final){nbBar(text);return}const add=nbSmart(text,ND.key);if(!add){nbBar('');return}
+  ND.c[ND.key]=nbJoin(ND.c[ND.key],add,ND.key);saveClasses();if(ND.ta&&ND.ta.isConnected){ND.ta.value=ND.c[ND.key];grow2(ND.ta);const r=ND.ta.getBoundingClientRect();if(r.bottom>innerHeight-110)scrollBy({top:r.bottom-innerHeight+130,behavior:'smooth'})}ND.got+=' '+add;nbBar('',' ✓ Anoté: '+add.slice(-80))}
+function nbDictStart(c,key,ta,btn){nbDictStop(true);if(voiceOn)try{setVoice(false)}catch(e){}
+  Object.assign(ND,{on:true,c,key,ta,btn,got:''});btn.classList.add('on');btn.textContent='⏹ Parar';ta.classList.add('dicting');nbBar('');
+  if(!ON_PAGES&&dict){ND.eng='dict';try{dict.start().catch(err=>{if(ND.eng!=='dict')return;toast(String(err&&err.message||err).includes('not_granted')?'⚠ No diste permiso al micrófono':'⚠ No pude escuchar aquí');nbDictStop(true)})}catch(e){nbDictStop(true)}return}
+  if(!SR){toast('Este navegador no puede dictar. Abre la app en Google Chrome.');nbDictStop(true);return}
+  ND.eng='web';const r=new SR();ND.rec=r;r.lang='es-CL';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)nbHeard(x[0].transcript,true);else it+=x[0].transcript}if(it)nbHeard(it,false)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){toast('⚠ Activa el permiso del micrófono para dictar');nbDictStop(true)}else if(e.error==='network'){toast('⚠ Para dictar necesitas internet');nbDictStop(true)}};
+  r.onend=()=>{if(ND.on&&ND.rec===r)try{r.start()}catch(e){}};try{r.start()}catch(e){toast('⚠ No pude abrir el micrófono');nbDictStop(true)}}
+function nbDictStop(quiet){const was=ND.on;ND.on=false;if(ND.eng==='dict'&&dict){try{dict.stop()}catch(e){}}if(ND.rec){const r=ND.rec;ND.rec=null;try{r.stop()}catch(e){}}ND.eng='';
+  if(ND.btn){ND.btn.classList.remove('on');ND.btn.textContent='🎙 Dictar'}if(ND.ta)ND.ta.classList.remove('dicting');$('nbDict')?.remove();if(was&&!quiet)toast(ND.got.trim()?'✓ Guardado en tu cuaderno':'No alcancé a escuchar nada')}
 function renderClasses(dir){
   const L=sortedCls();if(!L.some(c=>c.id===curClass))curClass=L.length?L[L.length-1].id:null;
   const tabs=$('nbTabs');tabs.replaceChildren();
@@ -1149,8 +1210,10 @@ function renderClasses(dir){
   pg.append(el('div',{className:'pghead'},date,el('span',{className:'pgnum',textContent:'Hoja '+(idx+1)+' de '+L.length})));
   const ttl=el('input',{className:'ttl',value:c.title||'',placeholder:'Clase…'});ttl.setAttribute('aria-label','Título de la clase');ttl.oninput=()=>{c.title=ttl.value;saveClasses();const t=tabs.children[idx];if(t)t.firstChild.textContent=ttl.value||'Clase'};
   pg.append(ttl);
-  pg.append(el('h4',{textContent:'De qué se trató'}),lined(c.summary,'Escribe aquí lo que vimos en clase…',v=>{c.summary=v;saveClasses()},108));
-  pg.append(el('h4',{className:'b',textContent:'Mis dudas para el profe'}),lined(c.doubts,'Ej.: ¿Qué es Curbing? (pág. 32)',v=>{c.doubts=v;saveClasses()},108));
+  {const t1=lined(c.summary,'Escribe aquí lo que vimos en clase… o toca 🎙 Dictar',v=>{c.summary=v;saveClasses()},108);
+   pg.append(nbHead(el('h4',{textContent:'De qué se trató'}),c,'summary',t1),t1);
+   const t2=lined(c.doubts,'Ej.: ¿Qué es Curbing? (pág. 32) · o toca 🎙 Dictar',v=>{c.doubts=v;saveClasses()},108);
+   pg.append(nbHead(el('h4',{className:'b',textContent:'Mis dudas para el profe'}),c,'doubts',t2),t2)}
   const done=c.tasks.filter(t=>t.done).length,dots=el('span',{className:'prog2'});c.tasks.forEach(t=>dots.append(el('i',{className:t.done?'f':''})));
   pg.append(el('h4',{className:'g',textContent:'Tareas  '+done+' de '+c.tasks.length+' '},dots));
   const ul=el('ul',{className:'todo'});
@@ -1502,7 +1565,7 @@ function webSRStart(){
 const ON_PAGES=/github\.io$/.test(location.hostname);
 let dict=null;
 use('dictation').then(d=>{if(!d)return;dict=d;
-  try{d.onPartial(({text})=>{if(vEngine==='dict')onHeard(text)});d.onFinal(({text})=>{if(vEngine==='dict')onHeard(text)});
+  try{d.onPartial(({text})=>{if(ND.eng==='dict')nbHeard(text,false);else if(vEngine==='dict')onHeard(text)});d.onFinal(({text})=>{if(ND.eng==='dict')nbHeard(text,true);else if(vEngine==='dict')onHeard(text)});
     d.onState(({state,reason})=>{if(vEngine!=='dict')return;if(state==='listening'&&!$('heard').dataset.t)$('heard').textContent='🎤 Te escucho… canta la letra';
       if(state==='idle'&&voiceOn&&reason!=='stopped'){$('heard').textContent='🎤 La escucha se pausó: toca 🎤 Cantar conmigo para seguir'}})}catch(e){}}).catch(()=>{});
 function setVoice(on){
@@ -2176,7 +2239,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 50)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 51)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2401,7 +2464,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=50;
+const APP_V=51;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();

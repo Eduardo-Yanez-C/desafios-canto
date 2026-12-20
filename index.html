@@ -730,11 +730,49 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   #nav button{flex:none;min-height:40px;padding:0 12px;font-size:15px}
   #status{display:none}#acct{min-height:36px;padding:0 10px;font-size:12px}#awake{margin-left:auto;min-height:36px;padding:0 10px;font-size:12px}
   #nbTabs .add{white-space:nowrap}.nbHead .nbMic,.nbHead .nbTidy{min-height:36px;padding:0 11px;font-size:14px}}
-#appVer small{font-size:10px;opacity:.75;font-weight:700;margin-left:4px;letter-spacing:.02em}</style>
+#appVer small{font-size:10px;opacity:.75;font-weight:700;margin-left:4px;letter-spacing:.02em}
+/* v82 · modo profe, acceso del profe, clip */
+#mProf{font-size:18px}#mProf.on{background:#12a150;color:#fff;box-shadow:0 0 0 3px rgba(18,161,80,.3)}
+body.profMode #hint{background:#e6f7ec;color:#0c6b36;font-weight:700}body.profMode #colors{opacity:.35;pointer-events:none}
+.lnNote.prof{background:#dff5e7;box-shadow:0 0 0 2px #12a150 inset}
+.pcm{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;min-height:34px;border-radius:17px;border:0;background:#12a150;color:#fff;font:800 14px/1 system-ui,sans-serif;margin-left:6px;vertical-align:middle;padding:0 9px;text-indent:0;cursor:pointer}
+.pcm.new{animation:pcmPulse 1.6s ease-in-out infinite}@keyframes pcmPulse{50%{box-shadow:0 0 0 7px rgba(18,161,80,.25)}}
+.ln.pcmFlash{animation:pcmFl 2.2s ease-out}@keyframes pcmFl{0%,40%{background:rgba(18,161,80,.22)}}
+.hasBadge{position:relative}.hasBadge::after{content:attr(data-badge);position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#12a150;color:#fff;font:800 12px/20px system-ui,sans-serif;text-align:center;padding:0 5px;box-shadow:0 0 0 2px #fff}
+.pop .bx{max-width:640px}.pop .bx button,.pop .bx .pgBtn{width:auto;margin-top:0;justify-content:center}.pop .bx .phead{display:flex;gap:8px;align-items:center}.pop .bx .phead h3{flex:1;min-width:0}
+.pop .bx .pgBtn{min-height:44px;border-radius:12px;padding:0 16px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.pop .bx a.pgBtn{background:#1db97a;color:#fff}.pop .bx a.pgBtn.alt{background:#eef3f5;color:#20313a}
+.shIntro{margin:4px 0 10px;color:#5d6f76;font-size:14px;line-height:1.45}.shSt{margin:6px 0 0;font-weight:700;color:#0c6b36}
+#shMails{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:2px solid #dfe7ea;padding:0 12px;font-size:16px;margin-bottom:8px;background:#fff;color:#14232a}
+.rulesBox{background:#fff7e0;border:2px solid #ffd23f;border-radius:14px;padding:12px 14px;margin:8px 0 12px;color:#5a4300}.rulesBox ol{margin:6px 0 10px;padding-left:22px;line-height:1.5}
+.pcmItem{background:#f2fbf5;border-left:5px solid #12a150;border-radius:12px;padding:10px 12px;margin:8px 0}.pcmItem.new{background:#e2f7e9;box-shadow:0 0 0 2px rgba(18,161,80,.35)}
+.pcmItem small{display:block;color:#4d6b5a;font-weight:700}.pcmItem p{margin:4px 0;font-size:16px;line-height:1.4;color:#14232a;white-space:pre-wrap}.pcmItem small.who{font-weight:600;opacity:.8;margin-bottom:6px}
+.pcmRe{margin:4px 0 6px 10px;padding:6px 10px;border-radius:10px;background:#fff;font-size:14px;color:#20313a}
+#pStu>.bx{max-width:980px;width:100%;max-height:92vh;display:flex;flex-direction:column}#pStu>.bx.full{height:min(92vh,900px)}#stuBody{flex:1;overflow:auto;padding:4px 2px 10px}
+#stuPick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.stuChip{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;border-radius:22px!important;background:#eef3f5!important;color:#20313a!important;font-weight:800;padding:0 14px 0 6px}.stuChip img{width:32px;height:32px;border-radius:50%;border:0}.stuChip.on{background:#12a150!important;color:#fff!important}
+.stuTabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 10px;padding-bottom:2px;scrollbar-width:none}.stuTabs button{flex:none;min-height:42px;border-radius:21px;background:#eef3f5;color:#20313a;font-weight:800;padding:0 14px;white-space:nowrap}.stuTabs button.on{background:#14232a;color:#fff}
+.stuGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.stuCard{background:#f4f8f9;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.stuCard small{color:#5d6f76;font-weight:700}.stuCard b{font:800 22px Sora,sans-serif;color:#14232a}.stuCard span{font-size:13px;color:#5d6f76}
+.stuBars{display:flex;gap:6px;align-items:flex-end;height:120px;padding:6px 4px;background:#f4f8f9;border-radius:14px}.stuBars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}.stuBars i{display:block;width:70%;max-width:26px;border-radius:6px 6px 2px 2px;background:#2fa8e0}.stuBars i.ok{background:#1db97a}.stuBars span{font-size:11px;color:#5d6f76;font-weight:700}
+.stuRow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f4f8f9;border-radius:12px;padding:10px 12px;margin:6px 0;color:#14232a;text-align:left}.stuRow span{color:#5d6f76;font-size:14px}.stuRow.btn{width:100%!important;cursor:pointer;justify-content:space-between!important;background:#f4f8f9!important;color:#14232a!important;min-height:52px}.stuRow.col{flex-direction:column;align-items:stretch}
+.stuCompose{display:flex;gap:8px;align-items:flex-end;margin:8px 0 12px}.stuCompose textarea{flex:1;min-height:48px!important;font:inherit;font-size:16px;border-radius:12px;border:2px solid #cfe9d8;padding:8px 10px;resize:vertical;box-sizing:border-box;background:#fff;color:#14232a}
+.stuLyr{background:#fff;border-radius:14px;padding:8px;box-shadow:inset 0 0 0 1px #e3eaed}.stuLyr .sl{padding:8px 10px;border-radius:10px;cursor:pointer;font-size:19px;line-height:1.45;color:#14232a;position:relative}.stuLyr .sl:hover{background:#f2fbf5}.stuLyr .sl.blank{height:12px;padding:0;cursor:default}.stuLyr .sl.hard{background:#fff8dc}
+.stuLyr .n{display:inline-block;min-width:26px;color:#9aabb2;font-size:12px;font-weight:800}.stuLyr .mk{color:#ff5a4e;font-weight:900;font-style:normal;margin-right:2px}.stuLyr em{font-size:12px;color:#a07800;margin-left:6px}
+.stuLyr .sn{margin:4px 0 0 26px;font-size:14px;color:#2b6b8a}.stuLyr .sn.p,.sc{color:#0c6b36}.sc{margin:4px 0 0 26px;font-size:14px;font-weight:700;background:#e6f7ec;border-radius:8px;padding:4px 8px;display:inline-block}
+.stuHint{margin:4px 0 8px;color:#5d6f76;font-size:13px}.stuTask{margin:0 0 8px;font-weight:700}.stuCls{background:#f4f8f9;border-radius:14px;padding:10px 14px;margin:8px 0}.stuCls h4{margin:0 0 4px;font:800 17px Sora,sans-serif}.stuCls p{margin:4px 0;color:#20313a}.stuCls ul{margin:4px 0;padding-left:4px;list-style:none}.stuCls li.done{opacity:.6}
+.stuQ{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.stuQ span{flex:1 1 220px;font-weight:700}.stuQ .stuCompose{flex-basis:100%}.stuLoad{color:#5d6f76}
+#pRecs .recRow button.clip{background:#14232a;color:#fff}
+.clipOpt{display:flex;gap:8px;align-items:center;font-weight:700;margin:4px 0 12px}.clipOpt input{width:22px;height:22px}
+#clipProg{margin-top:12px}.clipBarW{height:10px;border-radius:5px;background:#eef3f5;overflow:hidden;margin-bottom:6px}.clipBarW i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a4e,#ffb347);transition:width .2s}
+#clipVid{width:100%;max-height:52vh;border-radius:14px;background:#000;display:block;margin:6px auto}
+html[data-theme=dark] .stuCard,html[data-theme=dark] .stuRow,html[data-theme=dark] .stuCls,html[data-theme=dark] .stuBars,html[data-theme=concert] .stuCard,html[data-theme=concert] .stuRow,html[data-theme=concert] .stuCls,html[data-theme=concert] .stuBars{background:rgba(255,255,255,.06)!important;color:inherit!important}
+html[data-theme=dark] .stuCard b,html[data-theme=concert] .stuCard b,html[data-theme=dark] .stuLyr .sl,html[data-theme=concert] .stuLyr .sl{color:inherit}html[data-theme=dark] .stuLyr,html[data-theme=concert] .stuLyr{background:rgba(255,255,255,.04)}
+html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#14232a}
+@media(max-width:600px){.pop .bx .pgRow .pgBtn{flex:1 1 auto}.stuCompose{flex-direction:column;align-items:stretch}.stuGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stuCard b{font-size:18px}#pStu>.bx{height:94vh;padding:14px}}
+</style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v81 <small>202612201621</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v82 <small>202612201704</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -745,7 +783,7 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
     <button id="mMark" class="on" title="Toca la palabra antes de la cual respiras">' Marcar</button><button id="mDraw" title="Escribe encima con el lápiz o el dedo">✎ Lápiz</button><button id="mErase" title="Borra trazos del lápiz">⌫ Borrar</button>
   </div>
   <span id="colors"></span>
-  <button id="undo" class="ic" aria-label="Deshacer" title="Deshacer">↶</button><button id="redo" class="ic" aria-label="Rehacer" title="Rehacer">↷</button>
+  <button id="undo" class="ic" aria-label="Deshacer" title="Deshacer">↶</button><button id="redo" class="ic" aria-label="Rehacer" title="Rehacer">↷</button><button id="mProf" class="ic" type="button" aria-pressed="false" aria-label="Modo profe" title="Modo profe: lo que escriba el profe queda en verde">👨‍🏫</button>
   <span class="grow"></span>
   <button id="bMusic" class="accent" aria-pressed="false">🎤 Practicar</button>
   <button id="bMore" aria-label="Más opciones">☰ Más</button>
@@ -1009,12 +1047,37 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   <div class="pgRow" style="margin-top:12px"><button class="pgBtn" id="pfShare" type="button">📤 Compartir (WhatsApp)</button><button class="pgBtn" id="pfMail" type="button">✉ Correo al profe</button><button class="pgBtn alt" id="pfMailSet" type="button" title="Correos del profe">✎</button></div>
   <p style="margin:6px 0 0;color:#5d6f76;font-size:13px">El correo lleva tus dudas y la lista de grabaciones. Los audios no se adjuntan solos: descárgalos con ⤓ en 🎙 Grabaciones y adjúntalos en tu correo.</p>
 </div></div>
+<div class="pop" id="pShare"><div class="bx">
+  <div class="phead"><h3>👨‍🏫 Mi profe en la app</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div id="shBody"></div>
+</div></div>
+<div class="pop" id="pPcm"><div class="bx">
+  <div class="phead"><h3>💬 De tu profe</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div id="pcmBody"></div>
+</div></div>
+<div class="pop" id="pStu"><div class="bx">
+  <div class="phead"><h3>👨‍🏫 Mis alumnos</h3><button class="pgBtn alt" id="stuRe" type="button" title="Volver a cargar">↻</button><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div id="stuPick"></div>
+  <div id="stuTabs" class="stuTabs" hidden><button data-t="av" type="button">📊 Avance</button><button data-t="so" type="button">🎤 Canciones</button><button data-t="re" type="button">🎙 Grabaciones</button><button data-t="cu" type="button">📒 Cuaderno</button><button data-t="cm" type="button">💬 Comentarios</button></div>
+  <div id="stuBody"></div>
+</div></div>
+<div class="pop" id="pClip"><div class="bx">
+  <div class="phead"><h3 id="clipTitle">🎬 Clip</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p id="clipInfo" class="shIntro"></p>
+  <label class="clipOpt"><input type="checkbox" id="clipLyr" checked> Mostrar la letra de la canción</label>
+  <button class="pgBtn" id="clipGo" type="button">🎬 Crear mi clip</button>
+  <div id="clipProg" hidden><div class="clipBarW"><i id="clipBar"></i></div><b id="clipPt"></b></div>
+  <div id="clipOut" hidden><video id="clipVid" controls playsinline></video><p id="clipNote" class="shIntro"></p>
+    <div class="pgRow"><button class="pgBtn" id="clipShare" type="button">📤 Enviar por WhatsApp</button><button class="pgBtn alt" id="clipDl" type="button">⤓ Descargar</button><button class="pgBtn alt" id="clipAgain" type="button">↺ Hacer otro</button></div></div>
+</div></div>
 <div class="pop" id="pMore"><div style="max-width:420px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <button id="bEdit">✏️ Editar la letra o el título</button>
   <button id="newSong">＋ Nueva canción o desafío</button>
   <button id="bExport">⤓ Exportar / imprimir / copia de seguridad</button>
   <button id="bProf">🎒 Lista para el profe</button>
+  <button id="bShare">👨‍🏫 Mi profe en la app</button>
+  <button id="bStu" hidden>👨‍🏫 Mis alumnos</button>
   <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
   <button id="bWalk">🚶 Modo caminata (solo audio y botones grandes)</button>
   <button id="bTour">🧭 Paseo por la app (1 min)</button>
@@ -1023,7 +1086,7 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 81 · 20 dic 16:21</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 82 · 20 dic 17:04</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1403,7 +1466,7 @@ svg.addEventListener('pointerdown',e=>{
   if(e.pointerType==='pen')penSeen=true;
   if(e.pointerType==='touch'&&penSeen){scrollPt=e.clientY;svg.setPointerCapture(e.pointerId);return}
   svg.setPointerCapture(e.pointerId);pm=penBtn(e)?'erase':mode;
-  if(pm==='draw'){pts=[pt(e)];live=document.createElementNS('http://www.w3.org/2000/svg','path');live.setAttribute('stroke',color);live.setAttribute('stroke-width',e.pointerType==='pen'?3.5:4.5);live.setAttribute('fill','none');live.setAttribute('stroke-linecap','round');live.setAttribute('stroke-linejoin','round');svg.append(live);upd()}
+  if(pm==='draw'){pts=[pt(e)];live=document.createElementNS('http://www.w3.org/2000/svg','path');live.setAttribute('stroke',PROF.on?PCOL:color);live.setAttribute('stroke-width',e.pointerType==='pen'?3.5:4.5);live.setAttribute('fill','none');live.setAttribute('stroke-linecap','round');live.setAttribute('stroke-linejoin','round');svg.append(live);upd()}
   else if(pm==='erase'){remember();erased=false;eraseAt(pt(e))}
 });
 function upd(){live.setAttribute('d',pathOf({p:pts.map(p=>p.join(',')).join(' ')}))}
@@ -1416,7 +1479,7 @@ svg.addEventListener('pointermove',e=>{
 });
 function end(){
   if(scrollPt!==null){scrollPt=null;return}
-  if(pm==='draw'&&live){const s=songs[cur];remember();s.strokes.push({c:color,w:+live.getAttribute('stroke-width'),p:pts.map(p=>p.join(',')).join(' ')});live=null;touch(cur)}
+  if(pm==='draw'&&live){const s=songs[cur];remember();s.strokes.push({c:PROF.on?PCOL:color,w:+live.getAttribute('stroke-width'),p:pts.map(p=>p.join(',')).join(' '),...(PROF.on?{by:'p'}:{})});live=null;touch(cur)}
   else if(pm==='erase'){if(!erased){hist.pop();btns()}else touch(cur)}
   pm='';
 }
@@ -3002,7 +3065,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=81;
+const APP_V=82;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3639,7 +3702,7 @@ function noteOpen(l,ks){const s=songs[cur];if(!s)return;s.notes=s.notes||{};cons
 function songQSync(n,remove){try{loadClasses();const L=cls.list;if(!L.length)return false;let c=L.find(x=>x.id===n.cid)||L[L.length-1];n.cid=c.id;let lines=String(c.doubts||'').split('\n');if(n.ql)lines=lines.filter(x=>x!==n.ql);
   if(!remove){n.ql='❓ ('+(songs[cur].title||'canción')+', «'+(n.w.length>40?n.w.slice(0,38)+'…':n.w)+'») '+n.t;lines.push(n.ql)}else n.ql='';c.doubts=lines.filter((x,i)=>x||i<lines.length-1).join('\n').replace(/^\n+/,'');saveClasses();return true}catch(e){return false}}
 $('ntSave').onclick=()=>{const s=songs[cur];if(!s||!NT)return;const t=$('ntText').value.trim();if(!t){toast('Escribe algo primero');return}s.notes=s.notes||{};const old=s.notes[NT.l]||{};
-  const n={t,q:$('ntQ').checked,l:NT.ks,w:NT.w,cid:old.cid,ql:old.ql};if(old.ql&&!n.q)songQSync(n,true);if(n.q&&!songQSync(n,false))toast('Nota guardada. Para que vaya a tu cuaderno, crea una clase en 📒 Mis clases');
+  const n={t,q:$('ntQ').checked,l:NT.ks,w:NT.w,cid:old.cid,ql:old.ql,...((PROF.on||old.p)?{p:1}:{})};if(old.ql&&!n.q)songQSync(n,true);if(n.q&&!songQSync(n,false))toast('Nota guardada. Para que vaya a tu cuaderno, crea una clase en 📒 Mis clases');
   s.notes[NT.l]=n;touch(cur);render();back();toast(n.q?'❓ Duda guardada en el verso y en tu cuaderno':'📝 Nota guardada en el verso')};
 $('ntDel').onclick=()=>{const s=songs[cur];if(!s||!NT||!s.notes)return;const n=s.notes[NT.l];if(n&&n.ql)songQSync(n,true);delete s.notes[NT.l];touch(cur);render();back();toast('Nota borrada')};
 /* ⭐ partes difíciles (guardan la parte exacta) */
@@ -3875,6 +3938,234 @@ $('pgCal').onclick=()=>{const tm=$('pgTime').value||'19:00';try{localStorage.set
   const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🎤 Practicar canto ('+ST.goal+' min)')+'&details='+encodeURIComponent('Abre tu app: https://eduardo-yanez-c.github.io/desafios-canto/\nCuida tu racha 🔥')+'&dates='+f(d)+'/'+f(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+(tz?'&ctz='+encodeURIComponent(tz):'');
   open(u,'_blank','noopener')};
 progUI();setTimeout(()=>{const k=dkey();if(daySecs(k)<60&&streak()>0)toast('🔥 Llevas '+streak()+' días seguidos. ¡Practica hoy para mantener tu racha!')},4000);
+
+/* ===== v82 ===== */
+/* ===== 👨‍🏫 modo profe: lo que escribe el profe (lápiz y notas) queda en verde ===== */
+const PCOL='#12a150',PROF={on:false};
+function profMode(on){PROF.on=on;document.body.classList.toggle('profMode',on);const b=$('mProf');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+  if(on){setMode('draw');profHint();toast('👨‍🏫 Modo profe: lo que escriba el profe queda en verde')}else{setMode(mode);toast('Modo profe apagado')}}
+function profHint(){if(PROF.on)$('hint').textContent='👨‍🏫 Modo profe: el profe escribe con el lápiz o deja notas (mantén presionada una palabra → 📝 Nota). Todo queda en verde.'}
+$('mProf').onclick=()=>profMode(!PROF.on);
+{const _sm=setMode;setMode=function(m){_sm(m);profHint()}}
+/* lo del profe y sus comentarios se ven en la letra */
+{const _r=render;render=function(){_r();try{profDecor()}catch(e){}}}
+function profDecor(){const s=songs[cur];if(!s)return;const rows=rowsEl();
+  if(s.notes)for(const l in s.notes){if(!s.notes[l].p)continue;const b=rows[l]&&rows[l].querySelector('.lnNote');if(b){b.classList.add('prof');b.textContent='👨‍🏫';b.title='Nota del profe: '+s.notes[l].t}}
+  const by={};PCM.list.forEach(c=>{if(c.song===cur&&c.l!=null&&!c.re)(by[c.l]=by[c.l]||[]).push(c)});
+  for(const l in by){const r=rows[l];if(!r)continue;const n=by[l].length,nu=by[l].some(c=>!c.read);const b=el('button',{type:'button',className:'pcm'+(nu?' new':''),textContent:'💬'+(n>1?' '+n:''),title:'Comentario de tu profe'});
+    b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();e.preventDefault();pcmOpen(by[l])};r.append(b)}}
+
+/* ===== 👨‍🏫 acceso del profe con su propia cuenta: ve tu avance y te deja comentarios ===== */
+const PF={shares:[],stu:null,tab:'av',songs:null,recs:null,kv:{},song:null,aud:null},PCM={list:[],first:true,unsub:null};
+const PROF_URL='https://eduardo-yanez-c.github.io/desafios-canto/?profe';
+const RULES_URL='https://console.firebase.google.com/project/canto-84cc5/firestore/rules';
+const RULES_TXT=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function mail() { return request.auth.token.email; }
+    function isProfeOf(uid) {
+      return signed() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/shares/$(uid))
+        && mail() in get(/databases/$(database)/documents/shares/$(uid)).data.profes;
+    }
+    // cada persona lee y escribe sus datos; su profe (si le dio acceso) solo puede leerlos
+    match /users/{uid}/{document=**} {
+      allow read, write: if signed() && request.auth.uid == uid;
+      allow read: if isProfeOf(uid);
+    }
+    // ranking: cualquiera con cuenta puede verlo; cada uno solo escribe su propia fila
+    match /board/{uid} {
+      allow read: if signed();
+      allow write: if signed() && request.auth.uid == uid;
+    }
+    // a quién le das acceso (correos de tus profes)
+    match /shares/{uid} {
+      allow read: if signed() && (request.auth.uid == uid || mail() in resource.data.profes);
+      allow write: if signed() && request.auth.uid == uid;
+    }
+    // comentarios del profe y tus respuestas
+    match /comments/{uid}/c/{cid} {
+      allow read: if signed() && (request.auth.uid == uid || isProfeOf(uid));
+      allow create: if signed() && request.resource.data.by == request.auth.uid && (request.auth.uid == uid || isProfeOf(uid));
+      allow update: if signed() && (request.auth.uid == uid || resource.data.by == request.auth.uid);
+      allow delete: if signed() && (request.auth.uid == uid || resource.data.by == request.auth.uid);
+    }
+  }
+}`;
+const okMail=x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x);
+const fmtD=t=>new Date(t).toLocaleDateString('es',{day:'numeric',month:'short'})+' '+new Date(t).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+function denied(e){return /permission|insufficient/i.test(String(e&&(e.code||e.message)||e))}
+function rulesBox(){const d=el('div',{className:'rulesBox'});d.append(el('b',{textContent:'⚙ Falta un paso único en Firebase (2 min)'}),
+  el('ol',{},el('li',{textContent:'Toca «Abrir Firebase» (entra con tu Google si lo pide).'}),el('li',{textContent:'Toca «📋 Copiar reglas».'}),el('li',{textContent:'En Firebase: borra todo el texto de las reglas, pega y toca «Publicar».'}),el('li',{textContent:'Vuelve aquí y toca otra vez el botón verde.'})));
+  const r=el('div',{className:'pgRow'});const a=el('a',{className:'pgBtn lnk',href:RULES_URL,target:'_blank',rel:'noopener',textContent:'🔧 Abrir Firebase'});
+  const c=el('button',{type:'button',className:'pgBtn alt',textContent:'📋 Copiar reglas'});c.onclick=async()=>{try{await navigator.clipboard.writeText(RULES_TXT);toast('📋 Reglas copiadas. Pégalas en Firebase → Reglas → Publicar')}catch(e){prompt('Copia estas reglas:',RULES_TXT)}};r.append(a,c);d.append(r);return d}
+
+/* --- alumno: dar acceso, invitar, leer comentarios --- */
+async function shOpen(){openPop('pShare');shUI()}
+async function shUI(){const B=$('shBody');B.replaceChildren();
+  if(!SY_OK){B.append(el('p',{textContent:'Esto funciona en la app completa: abre eduardo-yanez-c.github.io/desafios-canto en Chrome.'}));return}
+  if(!SY.user){B.append(el('p',{textContent:'Primero entra con tu cuenta de Google: así tu profe puede ver tu avance desde su teléfono o computador.'}));const b=el('button',{type:'button',className:'pgBtn',textContent:'☁ Entrar con Google'});b.onclick=()=>$('acIn').click();B.append(b);return}
+  B.append(el('p',{className:'shIntro',textContent:'Tu profe entra con su propia cuenta de Google y ve tu avance, tus canciones con las respiraciones, las grabaciones que marcas ⭐ y tus dudas. Te deja comentarios en verde. Solo puede mirar y comentar: no cambia nada tuyo.'}));
+  let cur0=[];try{const d=await SY.db.collection('shares').doc(SY.user.uid).get();cur0=(d.exists&&d.data().profes)||[]}catch(e){if(denied(e)){B.append(rulesBox())}}
+  const inp=el('input',{type:'email',id:'shMails',placeholder:'correo@gmail.com del profe (si son 2, sepáralos con coma)',value:(cur0.length?cur0:(profMails()||'').split(/[,;\s]+/).filter(okMail)).join(', ')});inp.setAttribute('autocomplete','off');
+  B.append(el('div',{className:'pgSec',textContent:'1. Correo de tu profe (su cuenta de Google)'}),inp);
+  const st=el('p',{className:'shSt',textContent:cur0.length?'✓ Tiene acceso: '+cur0.join(', '):'Aún nadie tiene acceso.'});
+  const r=el('div',{className:'pgRow'});const ok=el('button',{type:'button',className:'pgBtn',textContent:cur0.length?'✓ Guardar cambios':'✓ Darle acceso'});
+  ok.onclick=async()=>{const L=[...new Set(inp.value.toLowerCase().split(/[,;\s]+/).map(x=>x.trim()).filter(okMail))];if(!L.length){toast('Escribe el correo de tu profe');return}
+    ok.disabled=true;try{await SY.db.collection('shares').doc(SY.user.uid).set({profes:L,name:SY.user.displayName||'Alumno',photo:SY.user.photoURL||'',t:Date.now()});try{localStorage.setItem('canto.prof.mails',L.join(', '))}catch(e){}toast('✓ Listo: tu profe ya puede entrar');confetti();shUI()}
+    catch(e){console.warn(e);if(denied(e)){B.querySelector('.rulesBox')||B.insertBefore(rulesBox(),B.children[1]);toast('Falta el paso de Firebase (ver arriba)')}else toast('⚠ No pude guardar: '+(e.code||e.message))}finally{ok.disabled=false}};
+  r.append(ok);if(cur0.length){const off=el('button',{type:'button',className:'pgBtn alt',textContent:'🚫 Quitar acceso'});off.onclick=async()=>{try{await SY.db.collection('shares').doc(SY.user.uid).set({profes:[],t:Date.now()});toast('Acceso quitado');shUI()}catch(e){toast('⚠ No pude quitarlo')}};r.append(off)}
+  B.append(r,st);
+  if(cur0.length){B.append(el('div',{className:'pgSec',textContent:'2. Envíale la invitación'}));const txt='Hola profe 👋 Te di acceso a mi práctica de canto. Entra aquí con tu cuenta de Google ('+cur0[0]+') y verás mi avance, mis grabaciones y mis dudas; puedes dejarme comentarios:\n'+PROF_URL;
+    const r2=el('div',{className:'pgRow'});const w=el('button',{type:'button',className:'pgBtn',textContent:'📤 WhatsApp / compartir'});w.onclick=async()=>{try{if(navigator.share){await navigator.share({title:'Mi práctica de canto',text:txt});return}}catch(e){return}try{await navigator.clipboard.writeText(txt);toast('Invitación copiada ✓')}catch(e){prompt('Copia:',txt)}};
+    const m=el('a',{className:'pgBtn alt lnk',href:'mailto:'+encodeURIComponent(cur0.join(','))+'?subject='+encodeURIComponent('Acceso a mi práctica de canto')+'&body='+encodeURIComponent(txt),textContent:'✉ Por correo'});r2.append(w,m);B.append(r2)}
+  B.append(el('div',{className:'pgSec',textContent:'💬 Comentarios de tu profe'}));const C=el('div',{id:'shCm'});B.append(C);pcmList(C,PCM.list.filter(c=>!c.re));
+  const nu=PCM.list.filter(c=>!c.read&&c.by!==SY.user.uid);if(nu.length)setTimeout(()=>pcmRead(nu),1500)}
+function pcmCtx(c){return c.kind==='rec'?'🎙 Grabación «'+(c.recT||'')+'»':c.kind==='q'?'❓ Tu duda: «'+(c.q||'')+'»':c.song?('🎤 «'+(c.songT||'canción')+'»'+(c.l!=null?' · verso '+(+c.l+1)+(c.w?': «'+c.w+'»':''):'')):'💬 Comentario general'}
+function pcmList(C,L){C.replaceChildren();if(!L.length){C.append(el('p',{style:'opacity:.75',textContent:'Aún no hay comentarios.'}));return}
+  L.forEach(c=>{const d=el('div',{className:'pcmItem'+(c.read?'':' new')});d.append(el('small',{textContent:pcmCtx(c)}),el('p',{textContent:c.text}),el('small',{className:'who',textContent:(c.name||'Profe')+' · '+fmtD(c.t)}));
+    PCM.list.filter(x=>x.re===c.id).sort((a,b)=>a.t-b.t).forEach(x=>d.append(el('div',{className:'pcmRe'},el('b',{textContent:(x.by===(SY.user&&SY.user.uid)?'Tú':(x.name||'Profe'))+': '}),document.createTextNode(x.text))));
+    const r=el('div',{className:'pgRow'});
+    if(c.song&&songs[c.song]&&c.l!=null){const g=el('button',{type:'button',className:'pgBtn alt',textContent:'▶ Ir al verso'});g.onclick=()=>{closeAll();cur=c.song;show('song');render();loadAudio();setTimeout(()=>{const row=rowsEl()[c.l];if(row){row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.add('pcmFlash');setTimeout(()=>row.classList.remove('pcmFlash'),2200)}},350)};r.append(g)}
+    if(c.kind==='rec'&&c.rid){const rr=RECS.find(x=>x.id===c.rid);if(rr){const p=el('button',{type:'button',className:'pgBtn alt',textContent:'▶ Escuchar'});p.onclick=()=>recPlay(rr,false);r.append(p)}}
+    const re=el('button',{type:'button',className:'pgBtn alt',textContent:'↩ Responder'});re.onclick=()=>pcmReply(c);r.append(re);d.append(r);C.append(d)})}
+function closeAll(){let n=0;while(document.querySelector('.pop.open')&&n++<8)back()}
+async function pcmReply(c){const t=prompt('Tu respuesta para el profe:','');if(!t||!t.trim())return;try{await SY.db.collection('comments').doc(SY.user.uid).collection('c').add({by:SY.user.uid,name:(SY.user.displayName||'Alumno').split(' ')[0],t:Date.now(),text:t.trim(),re:c.id,read:true});toast('↩ Respuesta enviada')}catch(e){toast(denied(e)?'Falta el paso de Firebase: abre 👨‍🏫 Mi profe':'⚠ No pude enviar')}}
+async function pcmRead(L){try{const b=SY.db.batch();L.forEach(c=>b.update(SY.db.collection('comments').doc(SY.user.uid).collection('c').doc(c.id),{read:true}));await b.commit()}catch(e){}}
+function pcmOpen(L){const B=$('pcmBody');pcmList(B,L);openPop('pPcm');const nu=L.filter(c=>!c.read);if(nu.length)setTimeout(()=>pcmRead(nu),1200)}
+function pcmBadge(){const n=PCM.list.filter(c=>!c.read&&!c.re).length;['bMore','bShare'].forEach(id=>{const b=$(id);if(!b)return;b.classList.toggle('hasBadge',n>0);b.dataset.badge=n||''})}
+function pcmListen(u){if(PCM.unsub){try{PCM.unsub()}catch(e){}PCM.unsub=null}PCM.list=[];PCM.first=true;pcmBadge();if(!u)return;
+  try{PCM.unsub=SY.db.collection('comments').doc(u.uid).collection('c').onSnapshot(snap=>{const before=new Set(PCM.list.map(c=>c.id));PCM.list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t);
+      const fresh=PCM.list.filter(c=>!before.has(c.id)&&!c.read&&c.by!==u.uid);if(!PCM.first&&fresh.length){toast('💬 Tu profe te dejó un comentario');try{say&&TALK.on&&say('Tu profe te dejó un comentario')}catch(e){}}
+      if(PCM.first&&PCM.list.some(c=>!c.read&&!c.re))setTimeout(()=>toast('💬 Tienes comentarios nuevos de tu profe (☰ Más → 👨‍🏫 Mi profe)'),5000);PCM.first=false;pcmBadge();try{render()}catch(e){}if($('pShare').classList.contains('open'))pcmList($('shCm'),PCM.list.filter(c=>!c.re))},()=>{})}catch(e){}}
+
+/* --- profe: ver a sus alumnos --- */
+async function pfFind(u){PF.shares=[];$('bStu').hidden=true;if(!u||!u.email)return;
+  try{const q=await SY.db.collection('shares').where('profes','array-contains',u.email.toLowerCase()).get();PF.shares=q.docs.filter(d=>d.id!==u.uid).map(d=>({id:d.id,...d.data()}))}catch(e){}
+  $('bStu').hidden=!PF.shares.length;$('bStu').textContent='👨‍🏫 Mis alumnos ('+PF.shares.length+')';
+  if(PF.shares.length&&/[?&]profe/.test(location.search)&&!$('pStu').classList.contains('open'))stuOpen()}
+function stuOpen(){openPop('pStu');stuUI()}
+async function stuUI(){const H=$('stuPick'),B=$('stuBody');H.replaceChildren();B.replaceChildren();$('stuTabs').hidden=true;$('pStu').firstElementChild.classList.toggle('full',!!PF.stu);
+  if(!SY_OK){B.append(el('p',{textContent:'Abre eduardo-yanez-c.github.io/desafios-canto en Chrome para ver a tus alumnos.'}));return}
+  if(!SY.user){B.append(el('h4',{textContent:'¡Hola profe! 👋'}),el('p',{textContent:'Entra con tu cuenta de Google (el mismo correo que te pidió tu alumno) para ver su avance y dejarle comentarios.'}));const b=el('button',{type:'button',className:'pgBtn',textContent:'☁ Entrar con Google'});b.onclick=()=>$('acIn').click();B.append(b);return}
+  if(!PF.shares.length){B.append(el('p',{textContent:'Buscando a tus alumnos…'}));await pfFind(SY.user);if(!PF.shares.length){B.replaceChildren(el('p',{textContent:'Ningún alumno te ha dado acceso con '+SY.user.email+'. Pídele que en su app toque ☰ Más → 👨‍🏫 Mi profe y escriba este correo.'}));return}}
+  PF.shares.forEach(s=>{const b=el('button',{type:'button',className:'stuChip'+(PF.stu&&PF.stu.id===s.id?' on':'')});if(s.photo)b.append(el('img',{alt:'',src:s.photo,referrerPolicy:'no-referrer'}));b.append(document.createTextNode((s.name||'Alumno').split(' ')[0]));b.onclick=()=>{if(!PF.stu||PF.stu.id!==s.id){PF.stu=s;PF.songs=PF.recs=null;PF.kv={};PF.song=null}stuUI()};H.append(b)});
+  if(!PF.stu){if(PF.shares.length===1){PF.stu=PF.shares[0];return stuUI()}B.append(el('p',{textContent:'Elige un alumno.'}));return}
+  $('stuTabs').hidden=false;$('stuTabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===PF.tab);b.onclick=()=>{PF.tab=b.dataset.t;PF.song=null;stuUI()}});
+  B.append(el('p',{className:'stuLoad',textContent:'Cargando…'}));
+  try{await ({av:stuAv,so:stuSongs,re:stuRecs,cu:stuCls,cm:stuCm})[PF.tab](B)}catch(e){console.warn(e);B.replaceChildren(el('p',{textContent:denied(e)?'⚠ Tu alumno debe terminar un paso en su app (Firebase) para que puedas ver sus datos.':'⚠ No pude cargar: '+(e.code||e.message)}))}}
+const stuRef=()=>SY.db.collection('users').doc(PF.stu.id);
+async function stuKv(k){if(k in PF.kv)return PF.kv[k];const d=await stuRef().collection('kv').doc(kid(k)).get();let v=null;try{v=d.exists&&d.data().v!=null?JSON.parse(d.data().v):null}catch(e){v=d.exists?d.data().v:null}PF.kv[k]=v;return v}
+async function stuSongList(){if(PF.songs)return PF.songs;const q=await stuRef().collection('songs').get();PF.songs=q.docs.map(d=>{const x=d.data();if(x.gone||!x.v)return null;try{const s=typeof x.v==='string'?JSON.parse(x.v):x.v;s.id=d.id;return s}catch(e){return null}}).filter(Boolean).sort((a,b)=>(b.updated||0)-(a.updated||0));return PF.songs}
+async function stuRecList(){if(PF.recs)return PF.recs;const q=await stuRef().collection('recs').get();PF.recs=q.docs.map(d=>{const x=d.data();if(x.gone||!x.m)return null;try{const r=JSON.parse(x.m);r.n=x.n||r.n||1;return r}catch(e){return null}}).filter(Boolean).sort((a,b)=>(b.prof?1:0)-(a.prof?1:0)||b.t-a.t);return PF.recs}
+async function stuAv(B){const st=await stuKv('canto.stats')||{d:{}},goal=st.goal||15,ds=k=>Object.values((st.d||{})[k]||{}).reduce((a,b)=>a+(+b||0),0),stars=s=>s>=goal*60?3:s>=goal*40?2:s>=goal*20?1:0;
+  let streak=0;{const d=new Date();if(stars(ds(dkey(d)))<1)d.setDate(d.getDate()-1);while(stars(ds(dkey(d)))>=1){streak++;d.setDate(d.getDate()-1)}}
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({d,s:ds(dkey(d))})}const wk=days.slice(7).reduce((a,x)=>a+x.s,0),prev=days.slice(0,7).reduce((a,x)=>a+x.s,0),tot=Object.keys(st.d||{}).reduce((a,k)=>a+ds(k),0);
+  const rib=await stuKv('canto.book.rib'),bg=await stuKv('canto.book.goal')||{pg:64},rg=await stuKv('canto.range')||[],cls=await stuKv('canto.clases');
+  const recs=await stuRecList().catch(()=>[]),sl=await stuSongList().catch(()=>[]);
+  B.replaceChildren();const G=el('div',{className:'stuGrid'});const card=(ic,t,v,sub)=>G.append(el('div',{className:'stuCard'},el('small',{textContent:ic+' '+t}),el('b',{textContent:v}),el('span',{textContent:sub||''})));
+  card('⏱','Últimos 7 días',fmtM(wk),(prev?(wk>=prev?'⬆ ':'⬇ ')+'semana anterior: '+fmtM(prev):'')); card('🔥','Racha',streak+' día'+(streak===1?'':'s'),'meta diaria: '+goal+' min'); card('🕰','Total practicado',fmtM(tot),Object.keys(st.d||{}).length+' días con práctica');
+  card('📖','Libro',rib?('pág. '+rib+' de '+(bg.pg||64)):'sin cinta',bg.due?'meta: '+new Date(bg.due+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'}):'');
+  const lr=Array.isArray(rg)&&rg.length?rg[rg.length-1]:null;card('📏','Rango vocal',lr&&lr.lo!=null&&lr.hi!=null?nm(lr.lo)+' – '+nm(lr.hi):'sin medir',lr?new Date(lr.t).toLocaleDateString('es',{day:'numeric',month:'short'}):'');
+  card('🎙','Grabaciones',String(recs.length),recs.filter(r=>r.prof).length+' marcadas ⭐ para ti');B.append(G);
+  const bars=el('div',{className:'stuBars'});const mx=Math.max(goal*60,...days.map(x=>x.s));days.forEach(x=>{const c=el('div');const i=el('i');i.style.height=Math.max(3,Math.round(90*x.s/mx))+'px';if(x.s>=goal*60)i.className='ok';c.append(i,el('span',{textContent:x.d.toLocaleDateString('es',{weekday:'narrow'})}));c.title=x.d.toLocaleDateString('es',{day:'numeric',month:'short'})+': '+fmtM(x.s);bars.append(c)});
+  B.append(el('div',{className:'pgSec',textContent:'Minutos por día (2 semanas)'}),bars);
+  if(sl.length){B.append(el('div',{className:'pgSec',textContent:'Canciones'}));sl.slice(0,8).forEach(s=>{const st2=s.st&&SST[s.st]?SST[s.st]:SST.nueva;B.append(el('div',{className:'stuRow'},el('b',{textContent:(s.title||'Sin título')}),el('span',{textContent:st2[0]+' '+st2[1]+((s.hard||[]).length?' · ⭐ '+s.hard.length+' difíciles':'')})))})}
+  const L=cls&&Array.isArray(cls.list)?cls.list.filter(c=>!c.gone).sort((a,b)=>String(a.date).localeCompare(String(b.date))):[],lc=L[L.length-1];
+  if(lc){const pend=(lc.tasks||[]).filter(t=>!t.done).length,dq=String(lc.doubts||'').split('\n').filter(x=>x.trim()).length;B.append(el('div',{className:'pgSec',textContent:'Última clase'}),el('div',{className:'stuRow'},el('b',{textContent:(lc.title||'Clase')+(lc.date?' · '+new Date(lc.date+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'}):'')}),el('span',{textContent:pend+' tareas pendientes · '+dq+' dudas'})))}
+  stuGen(B)}
+function stuGen(B){const w=el('div',{className:'stuCompose'});const ta=el('textarea',{rows:2,placeholder:'Escríbele un comentario general (ánimo, tarea, consejo)…'});const b=el('button',{type:'button',className:'pgBtn',textContent:'💬 Enviar'});b.onclick=async()=>{if(await stuSend({text:ta.value}))ta.value=''};w.append(ta,b);B.prepend(w)}
+async function stuSend(o){const t=(o.text||'').trim();if(!t){toast('Escribe el comentario');return false}try{await SY.db.collection('comments').doc(PF.stu.id).collection('c').add({...o,text:t,by:SY.user.uid,name:(SY.user.displayName||'Profe').split(' ')[0],t:Date.now(),read:false});toast('💬 Comentario enviado ✓');return true}catch(e){console.warn(e);toast(denied(e)?'⚠ Tu alumno debe terminar el paso de Firebase en su app':'⚠ No pude enviarlo');return false}}
+async function stuCmFor(){try{const q=await SY.db.collection('comments').doc(PF.stu.id).collection('c').get();return q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.t-a.t)}catch(e){return[]}}
+async function stuSongs(B){const L=await stuSongList();B.replaceChildren();
+  if(PF.song){const s=L.find(x=>x.id===PF.song);if(s)return stuSong(B,s)}
+  if(!L.length){B.append(el('p',{textContent:'Aún no tiene canciones.'}));return}
+  L.forEach(s=>{const ln=parse(s.text||''),marks=ln.reduce((a,x)=>a+x.marks.size,0),st2=s.st&&SST[s.st]?SST[s.st]:SST.nueva;const b=el('button',{type:'button',className:'stuRow btn'},el('b',{textContent:(KINDS[kindOf(s)]||KINDS.libre)[0]+' '+(s.title||'Sin título')}),el('span',{textContent:st2[0]+' '+st2[1]+" · "+marks+" respiraciones '"+((s.hard||[]).length?' · ⭐ '+s.hard.length:'')+' ›'}));b.onclick=()=>{PF.song=s.id;stuUI()};B.append(b)})}
+async function stuSong(B,s){const cms=(await stuCmFor()).filter(c=>c.song===s.id);const back0=el('button',{type:'button',className:'pgBtn alt',textContent:'‹ Canciones'});back0.onclick=()=>{PF.song=null;stuUI()};
+  B.append(el('div',{className:'pgRow'},back0,el('b',{style:'font-size:18px',textContent:s.title||'Sin título'})),el('p',{className:'stuHint',textContent:"Toca un verso para dejarle un comentario. En rojo ' = dónde respira."}));
+  if(s.task)B.append(el('p',{className:'stuTask',textContent:'🎯 '+s.task}));
+  const box=el('div',{className:'stuLyr'});const hardL=new Set();(s.hard||[]).forEach(h=>(h.l||[]).forEach(l=>hardL.add(l)));
+  parse(s.text||'').forEach((ln,l)=>{if(!ln.words.length){box.append(el('div',{className:'sl blank'}));return}const d=el('div',{className:'sl'+(hardL.has(l)?' hard':'')});d.append(el('span',{className:'n',textContent:l+1}));
+    const t=el('span',{className:'tx'});ln.words.forEach((w,i)=>{if(ln.marks.has(i))t.append(el('i',{className:'mk',textContent:"'"}));t.append(document.createTextNode(w+' '))});if(ln.marks.has(ln.words.length))t.append(el('i',{className:'mk',textContent:"'"}));d.append(t);
+    if(hardL.has(l))d.append(el('em',{textContent:'⭐ difícil'}));const n=s.notes&&s.notes[l];if(n)d.append(el('div',{className:'sn'+(n.p?' p':''),textContent:(n.p?'👨‍🏫 ':n.q?'❓ ':'📝 ')+n.t}));
+    cms.filter(c=>c.l===l&&!c.re).forEach(c=>d.append(el('div',{className:'sc',textContent:'💬 '+c.text+(c.read?' · ✓ leído':'')})));
+    d.onclick=e=>{if(e.target.closest('.stuCompose'))return;if(d.querySelector('.stuCompose'))return;box.querySelectorAll('.sl .stuCompose').forEach(x=>x.remove());const w=el('div',{className:'stuCompose'});const ta=el('textarea',{rows:2,placeholder:'Comentario para el verso '+(l+1)+'…'});const b=el('button',{type:'button',className:'pgBtn',textContent:'💬 Enviar'});
+      b.onclick=async ev=>{ev.stopPropagation();if(await stuSend({text:ta.value,song:s.id,songT:s.title||'',l,w:ln.words.join(' ').slice(0,80)})){w.remove();d.append(el('div',{className:'sc',textContent:'💬 '+ta.value.trim()}))}};w.append(ta,b);d.append(w);setTimeout(()=>ta.focus(),50)};box.append(d)});
+  B.append(box);const g=el('div',{className:'stuCompose'});const ta=el('textarea',{rows:2,placeholder:'Comentario sobre toda la canción…'});const b=el('button',{type:'button',className:'pgBtn',textContent:'💬 Enviar'});b.onclick=async()=>{if(await stuSend({text:ta.value,song:s.id,songT:s.title||''}))ta.value=''};g.append(ta,b);B.append(g)}
+async function stuRecs(B){const L=await stuRecList();B.replaceChildren();if(!L.length){B.append(el('p',{textContent:'Aún no hay grabaciones en su cuenta.'}));return}
+  L.forEach(r=>{const d=el('div',{className:'stuRow col'});d.append(el('b',{textContent:(r.prof?'⭐ ':'')+(r.title||'Grabación')}),el('span',{textContent:fmtD(r.t)+' · '+fmtT(r.dur||0)+(r.pit!=null?' · 🎯 '+r.pit+'% afinado':'')}));
+    const row=el('div',{className:'pgRow'});const p=el('button',{type:'button',className:'pgBtn',textContent:'▶ Escuchar'});p.onclick=()=>stuPlay(r,p);const c=el('button',{type:'button',className:'pgBtn alt',textContent:'💬 Comentar'});
+    c.onclick=()=>{if(d.querySelector('.stuCompose'))return;const w=el('div',{className:'stuCompose'});const ta=el('textarea',{rows:2,placeholder:'¿Qué le dirías de esta grabación?'});const b=el('button',{type:'button',className:'pgBtn',textContent:'💬 Enviar'});b.onclick=async()=>{if(await stuSend({text:ta.value,kind:'rec',rid:r.id,recT:r.title||''}))w.replaceWith(el('div',{className:'sc',textContent:'💬 '+ta.value.trim()}))};w.append(ta,b);d.append(w);setTimeout(()=>ta.focus(),50)};
+    row.append(p,c);d.append(row);B.append(d)})}
+async function stuPlay(r,btn){if(PF.aud){PF.aud.pause();const was=PF.aud.dataset.id;URL.revokeObjectURL(PF.aud.src);PF.aud=null;document.querySelectorAll('#stuBody .playing').forEach(x=>{x.classList.remove('playing');x.textContent='▶ Escuchar'});if(was===r.id)return}
+  btn.textContent='⏳ Cargando…';try{const ref=stuRef().collection('recs').doc(r.id),parts=[];for(let i=0;i<(r.n||1);i++){const d=await ref.collection('c').doc(String(i)).get();if(!d.exists)throw new Error('falta '+i);parts.push(d.data().b.toUint8Array())}
+    const a=new Audio(URL.createObjectURL(new Blob(parts,{type:r.mime||'audio/webm'})));a.dataset.id=r.id;PF.aud=a;btn.textContent='⏸ Pausar';btn.classList.add('playing');a.onended=()=>{btn.textContent='▶ Escuchar';btn.classList.remove('playing');PF.aud=null};await a.play()}
+  catch(e){console.warn(e);btn.textContent='▶ Escuchar';toast('⚠ No pude traer la grabación')}}
+async function stuCls(B){const cls=await stuKv('canto.clases');B.replaceChildren();const L=cls&&Array.isArray(cls.list)?cls.list.filter(c=>!c.gone).sort((a,b)=>String(b.date).localeCompare(String(a.date))):[];if(!L.length){B.append(el('p',{textContent:'Su cuaderno está vacío.'}));return}
+  L.forEach(c=>{const d=el('div',{className:'stuCls'});d.append(el('h4',{textContent:(c.title||'Clase')+(c.date?' · '+new Date(c.date+'T12:00').toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'}):'')}));
+    if(c.summary)d.append(el('p',{textContent:c.summary}));const tk=(c.tasks||[]);if(tk.length){const u=el('ul');tk.forEach(t=>u.append(el('li',{className:t.done?'done':'',textContent:(t.done?'✅ ':'⬜ ')+t.text})));d.append(u)}
+    const qs=String(c.doubts||'').split('\n').map(x=>x.trim()).filter(Boolean);qs.forEach(q=>{const r=el('div',{className:'stuQ'},el('span',{textContent:'❓ '+q}));const b=el('button',{type:'button',className:'pgBtn alt',textContent:'↩ Responder'});
+      b.onclick=()=>{if(r.querySelector('.stuCompose'))return;const w=el('div',{className:'stuCompose'});const ta=el('textarea',{rows:2,placeholder:'Tu respuesta…'});const s=el('button',{type:'button',className:'pgBtn',textContent:'💬 Enviar'});s.onclick=async()=>{if(await stuSend({text:ta.value,kind:'q',q:q.slice(0,140)}))w.replaceWith(el('div',{className:'sc',textContent:'💬 '+ta.value.trim()}))};w.append(ta,s);r.append(w);setTimeout(()=>ta.focus(),50)};r.append(b);d.append(r)});B.append(d)})}
+async function stuCm(B){const L=await stuCmFor();B.replaceChildren();stuGen(B);if(!L.length){B.append(el('p',{textContent:'Aún no le has dejado comentarios.'}));return}
+  L.filter(c=>!c.re).forEach(c=>{const d=el('div',{className:'pcmItem'});d.append(el('small',{textContent:pcmCtx(c).replace('Tu duda','Su duda')}),el('p',{textContent:c.text}),el('small',{className:'who',textContent:fmtD(c.t)+(c.read?' · ✓ leído':' · aún no lo lee')}));
+    L.filter(x=>x.re===c.id).sort((a,b)=>a.t-b.t).forEach(x=>d.append(el('div',{className:'pcmRe'},el('b',{textContent:(x.by===SY.user.uid?'Tú':(x.name||'Alumno'))+': '}),document.createTextNode(x.text))));
+    if(c.by===SY.user.uid){const del=el('button',{type:'button',className:'pgBtn alt',textContent:'🗑 Borrar'});del.onclick=async()=>{try{await SY.db.collection('comments').doc(PF.stu.id).collection('c').doc(c.id).delete();d.remove()}catch(e){toast('⚠ No pude borrar')}};d.append(del)}B.append(d)})}
+['pShare','pPcm','pStu','pClip'].forEach(id=>document.body.append($(id)));
+$('bShare').onclick=()=>shOpen();$('bStu').onclick=()=>stuOpen();$('stuRe').onclick=()=>{PF.songs=PF.recs=null;PF.kv={};stuUI()};
+if(SY_OK){syLoad().then(()=>firebase.auth().onAuthStateChanged(u=>{pcmListen(u);pfFind(u);if($('pShare').classList.contains('open'))shUI();if($('pStu').classList.contains('open'))stuUI()})).catch(()=>{});
+  if(/[?&]profe/.test(location.search))setTimeout(()=>{try{const i=$('intro');if(i)i.remove()}catch(e){}stuOpen()},900)}
+
+/* ===== 🎬 clip con letra para WhatsApp (video vertical de tu grabación) ===== */
+const CLIP={on:false,stop:null,url:null,file:null};
+function clipMime(){const c=['video/mp4;codecs="avc1.42E01E,mp4a.40.2"','video/mp4;codecs=avc1,opus','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return c.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||''}
+function clipLines(r){const s=songs[r.song];if(!s)return null;const L=parse(s.text||''),T=Array.isArray(s.times)?s.times:null,off=+s.off||0;
+  let ks=(r.part&&r.part.length?r.part:null);if(!ks&&T&&r.mt0!=null){ks=[];T.forEach((t,l)=>{if(t!=null&&L[l]&&L[l].words.length){const a=t-off;if(a>=r.mt0-6&&a<=r.mt0+(r.dur||0))ks.push(l)}})}
+  if(!ks||!ks.length)ks=L.map((x,l)=>l).filter(l=>L[l].words.length).slice(0,8);
+  return ks.filter(l=>L[l]&&L[l].words.length).map(l=>({l,t:L[l].words.join(' '),at:T&&T[l]!=null&&r.mt0!=null?T[l]-off-r.mt0:null}))}
+function clipWrap(x,t,maxW){const w=t.split(' '),out=[];let cur0='';w.forEach(p=>{const n=cur0?cur0+' '+p:p;if(x.measureText(n).width>maxW&&cur0){out.push(cur0);cur0=p}else cur0=n});if(cur0)out.push(cur0);return out}
+function clipOpen(r){CLIP.r=r;$('clipTitle').textContent='🎬 Clip: '+String(r.title||'').replace(/^⏺\s*/,'');$('clipOut').hidden=true;$('clipGo').hidden=false;$('clipGo').disabled=false;$('clipProg').hidden=true;
+  $('clipInfo').textContent='Hago un video vertical con tu voz, la letra y una onda animada, listo para WhatsApp o estados. Dura lo mismo que la grabación'+((r.dur||0)>60?' (máx. 60 s: uso el primer minuto)':'')+' y se crea en tiempo real: deja la app abierta.';
+  const s=songs[r.song];$('clipLyr').checked=!!s;$('clipLyr').disabled=!s;openPop('pClip')}
+async function clipMake(){const r=CLIP.r;if(!r||CLIP.on)return;const mime=clipMime();if(!mime||!HTMLCanvasElement.prototype.captureStream){toast('⚠ Este navegador no puede crear videos. Prueba en Chrome.');return}
+  const blob=await recGet(r);if(!blob)return;$('clipGo').disabled=true;$('clipProg').hidden=false;$('clipBar').style.width='0%';$('clipPt').textContent='Preparando…';
+  let buf;try{const A=ac2();buf=await A.decodeAudioData(await blob.arrayBuffer())}catch(e){toast('⚠ No pude leer el audio');$('clipGo').disabled=false;return}
+  const A=ac2(),dur=Math.min(60,buf.duration),W=720,H=1280,cv=el('canvas',{width:W,height:H}),x=cv.getContext('2d'),src=A.createBufferSource(),an=A.createAnalyser(),dst=A.createMediaStreamDestination(),mon=A.createGain();
+  src.buffer=buf;an.fftSize=256;mon.gain.value=.6;src.connect(an);src.connect(dst);src.connect(mon);mon.connect(A.destination);
+  const lyr=$('clipLyr').checked?clipLines(r):null,s=songs[r.song],title=(r.title||'Mi canto').replace(/^⏺\s*/,''),who=((SY.user&&SY.user.displayName)||localStorage.getItem('canto.user')||'').split(' ')[0];
+  const fq=new Uint8Array(an.frequencyBinCount),cc=(s&&s.cov)||'#ff5a4e';
+  const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dst.stream.getAudioTracks()]);let mr;try{mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000})}catch(e){toast('⚠ No pude crear el video');$('clipGo').disabled=false;return}
+  const parts=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+  let t0=0,raf=0,iv=0;CLIP.on=true;
+  const draw=()=>{const t=Math.max(0,Math.min(dur,A.currentTime-t0)),g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b3a47');g.addColorStop(1,'#14232a');x.fillStyle=g;x.fillRect(0,0,W,H);
+    an.getByteFrequencyData(fq);let lv=0;for(let i=2;i<40;i++)lv+=fq[i];lv/=38*255;
+    for(let i=0;i<3;i++){x.beginPath();x.fillStyle=['rgba(255,90,78,.16)','rgba(47,168,224,.13)','rgba(255,179,71,.12)'][i];const a=t*.4+i*2.1;x.arc(W/2+Math.cos(a)*170,430+Math.sin(a*1.3)*120,200+lv*160+i*30,0,7);x.fill()}
+    x.fillStyle='#fff';x.textAlign='center';x.font='800 44px Sora,system-ui,sans-serif';clipWrap(x,title,W-120).slice(0,2).forEach((ln,i)=>x.fillText(ln,W/2,150+i*54));
+    if(who){x.font='600 28px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.7)';x.fillText('canta '+who,W/2,(clipWrap(x,title,W-120).length>1?262:212))}
+    const cx=W/2,cy=520,R=120;x.save();x.translate(cx,cy);for(let i=0;i<64;i++){const v=fq[(i*1.6|0)+1]/255,a=i/64*Math.PI*2,l=14+v*130;x.rotate(Math.PI*2/64);x.fillStyle=`hsla(${8+v*40},95%,${60+v*15}%,.95)`;x.fillRect(-4,R,8,l)}x.restore();
+    x.beginPath();x.fillStyle=cc;x.arc(cx,cy,R-12+lv*14,0,7);x.fill();x.fillStyle='#fff';x.font='700 320px Georgia,"Times New Roman",serif';x.fillText('\u2019',cx+2,cy+150);
+    if(lyr&&lyr.length){let i=0;const timed=lyr.some(q=>q.at!=null);if(timed){lyr.forEach((q,k)=>{if(q.at!=null&&q.at<=t)i=k})}else i=Math.min(lyr.length-1,Math.floor(t/dur*lyr.length));
+      const nx=lyr[i+1],a0=lyr[i].at,fr=timed&&a0!=null&&nx&&nx.at!=null?Math.max(0,Math.min(1,(t-a0)/Math.max(.5,nx.at-a0))):timed?Math.min(1,(t-(a0||0))/4):(t/dur*lyr.length)%1;
+      x.font='600 34px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.38)';if(lyr[i-1])clipWrap(x,lyr[i-1].t,W-110).slice(-1).forEach(ln=>x.fillText(ln,W/2,800));
+      x.font='800 52px Sora,system-ui,sans-serif';const ls=clipWrap(x,lyr[i].t,W-90).slice(0,3);ls.forEach((ln,k)=>{const y=880+k*64,w=x.measureText(ln).width,lx=W/2-w/2;x.fillStyle='rgba(255,255,255,.55)';x.fillText(ln,W/2,y);
+        const part=Math.max(0,Math.min(1,fr*ls.length-k));if(part>0){x.save();x.beginPath();x.rect(lx,y-56,w*part,72);x.clip();x.fillStyle='#ffb347';x.fillText(ln,W/2,y);x.restore()}});
+      x.font='600 34px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.38)';if(nx)clipWrap(x,nx.t,W-110).slice(0,1).forEach(ln=>x.fillText(ln,W/2,880+ls.length*64+40))}
+    x.fillStyle='rgba(255,255,255,.15)';x.fillRect(60,H-120,W-120,8);x.fillStyle='#ff5a4e';x.fillRect(60,H-120,(W-120)*t/dur,8);
+    x.font='800 30px Sora,system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText("Canto '",W/2,H-60);
+    $('clipBar').style.width=(100*t/dur).toFixed(1)+'%';$('clipPt').textContent='🎬 Creando… '+Math.ceil(dur-t)+' s';
+    if(t>=dur)return fin();raf=requestAnimationFrame(draw)};
+  const fin=()=>{if(!CLIP.on)return;CLIP.on=false;cancelAnimationFrame(raf);clearInterval(iv);try{src.stop()}catch(e){}setTimeout(()=>{try{mr.stop()}catch(e){}},250)};CLIP.stop=fin;
+  mr.onstop=()=>{const type=mime.split(';')[0],b=new Blob(parts,{type}),ext=type.includes('mp4')?'mp4':'webm';if(CLIP.url)URL.revokeObjectURL(CLIP.url);CLIP.url=URL.createObjectURL(b);
+    CLIP.file=new File([b],'canto-'+title.replace(/[^\wáéíóúñ ]/gi,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,40)+'.'+ext,{type});const v=$('clipVid');v.src=CLIP.url;$('clipOut').hidden=false;$('clipProg').hidden=true;$('clipGo').hidden=true;
+    $('clipNote').textContent=ext==='webm'?'Si WhatsApp no acepta este video (.webm), descárgalo y envíalo como documento.':'Listo en .mp4. Si WhatsApp no lo muestra, descárgalo y envíalo como documento.';toast('🎬 ¡Clip listo!')};
+  mr.start(500);t0=A.currentTime+.05;src.start(t0,0,dur);draw();iv=setInterval(()=>{if(document.hidden&&CLIP.on)draw()},100)}
+function ac2(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();return actx}
+$('clipGo').onclick=clipMake;
+$('clipShare').onclick=async()=>{if(!CLIP.file)return;try{if(navigator.canShare&&navigator.canShare({files:[CLIP.file]})){await navigator.share({files:[CLIP.file],title:'Mi canto',text:'🎤 '+(CLIP.r&&CLIP.r.title||'')});return}}catch(e){if(e&&e.name==='AbortError')return}toast('Tu equipo no deja compartir directo: lo descargo y lo envías desde WhatsApp');$('clipDl').click()};
+$('clipDl').onclick=()=>{if(!CLIP.file)return;const a=el('a',{href:CLIP.url,download:CLIP.file.name});document.body.append(a);a.click();a.remove()};
+$('clipAgain').onclick=()=>{$('clipOut').hidden=true;$('clipGo').hidden=false;$('clipGo').disabled=false};
+{const _rr=recRender;recRender=function(){_rr();try{const rows=[...$('recList').querySelectorAll('.recRow')];RECS.forEach((r,i)=>{const row=rows[i];if(!row||row.querySelector('.clip'))return;const b=el('button',{type:'button',className:'clip',textContent:'🎬 Clip'});b.title='Video con letra para WhatsApp';b.onclick=()=>clipOpen(r);const pf=row.querySelector('.pf');pf?pf.before(b):row.append(b)})}catch(e){}}}
+new MutationObserver(()=>{if(!$('pClip').classList.contains('open')&&CLIP.on&&CLIP.stop){CLIP.stop();toast('Clip cancelado')}const v=$('clipVid');if(!$('pClip').classList.contains('open')&&v&&!v.paused)v.pause()}).observe($('pClip'),{attributes:true,attributeFilter:['class']});
 
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 

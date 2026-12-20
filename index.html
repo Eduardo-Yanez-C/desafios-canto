@@ -545,10 +545,18 @@ body:not(.hasSp) .spOnly{display:none!important}
 #lines .ln.loopL{box-shadow:none;background:inherit}
 .w[data-hl=y]{background:#ffe066}.w[data-hl=g]{background:#b7f0c8}.w[data-hl=p]{background:#ffc7dc}.w[data-hl=b]{background:#bde4ff}.w[data-hl]{border-radius:4px;box-shadow:0 0 0 3px var(--hlc,transparent)}
 .w[data-hl=y]{--hlc:#ffe066}.w[data-hl=g]{--hlc:#b7f0c8}.w[data-hl=p]{--hlc:#ffc7dc}.w[data-hl=b]{--hlc:#bde4ff}
-.w.wsel{background:#a8ccff!important;color:#0b2a55!important;border-radius:0;box-shadow:0 0 0 4px #a8ccff!important}
-.selH{position:absolute;z-index:6;width:40px;height:40px;margin-left:-20px;touch-action:none;cursor:grab}.selH[hidden]{display:none}
+.w{transition:color .25s ease,background-color .2s ease,box-shadow .2s ease,transform .15s ease}
+.w.wsel{background:#a8ccff!important;color:#0b2a55!important;border-radius:3px;box-shadow:0 0 0 4px #a8ccff!important;transition:background-color .07s linear,box-shadow .07s linear,color .07s linear}
+.w.wsel.wselN{box-shadow:0 0 0 4px #a8ccff,14px 0 0 4px #a8ccff!important}
+.w.wpress{background:#dbe9ff;box-shadow:0 0 0 6px #dbe9ff;transition:background-color .26s ease,box-shadow .26s ease}
+.selH{position:absolute;z-index:6;width:40px;height:40px;margin-left:-20px;touch-action:none;cursor:grab;transition:left .06s linear,top .1s ease;animation:selHin .18s ease-out}.selH.drag{transition:none}.selH.drag::after{transform:scale(1.25)}.selH::after{transition:transform .12s}
+@keyframes selHin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}.selH[hidden]{display:none}
 .selH::before{content:'';position:absolute;left:19px;top:-34px;width:3px;height:36px;background:#1a73e8;border-radius:2px}
 .selH::after{content:'';position:absolute;left:10px;top:2px;width:20px;height:20px;border-radius:50%;background:#1a73e8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#pBrSet>div{max-width:560px}#pBrSet button{width:auto;margin-top:0;justify-content:center}#pBrSet .phead button{background:#14232a}
+.bsRow{display:grid;grid-template-columns:150px 1fr 64px auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.08);border-left:6px solid var(--c)}
+.bsRow b{font-size:15px}.bsRow input{width:100%;accent-color:var(--c)}.bsRow output{font:800 18px Sora,sans-serif;text-align:right}#pBrSet .bsRow button{background:#eef3f5;color:#20313a;font-weight:800;min-height:40px;padding:0 12px}
+@media(max-width:520px){.bsRow{grid-template-columns:1fr 64px auto}.bsRow b{grid-column:1/-1}}
 /* v66: menú de versos elegidos */
 #selBar{position:fixed;z-index:15;left:50%;top:72px;transform:translateX(-50%);width:min(760px,calc(100vw - 16px));background:linear-gradient(135deg,#7a46d0,#5b2fa8);color:#fff;border-radius:20px;padding:10px 12px 12px;box-shadow:0 14px 34px rgba(40,10,90,.45);animation:sbIn .22s ease-out}
 @keyframes sbIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -644,7 +652,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v69</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v70</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -865,6 +873,12 @@ body:not(.hasSp) .spOnly{display:none!important}
   <div class="phead"><h3>🫁 Respiraciones de estos versos</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <div id="brList"></div>
 </div></div>
+<div class="pop" id="pBrSet"><div>
+  <div class="phead"><h3>⏱ Tiempo de cada respiración</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p style="margin:0 0 8px;color:#5d6f76;font-size:14px">Con 🫁 Respirar activado, la música se detiene este tiempo en cada '. Para elegir el tipo de una ' tócala en modo Marcar, o selecciona versos → 🫁 Respiraciones.</p>
+  <div id="bsList"></div>
+  <div class="pgRow" style="margin-top:10px"><button class="pgBtn alt" id="bsReset" type="button">↺ Volver a los tiempos normales</button></div>
+</div></div>
 <div class="pop" id="pProf"><div>
   <div class="phead"><h3>🎒 Para el profe</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <div class="pgCheer" id="pfNext"></div>
@@ -882,7 +896,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 69 · 20 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 70 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -902,6 +916,7 @@ body:not(.hasSp) .spOnly{display:none!important}
       <button id="bRec" class="tl" style="--c:#e0364a" type="button" title="Grabarme cantando"><span class="ti"><i class="recDot"></i></span><em>Grabarme</em></button>
       <button id="bRecs" class="tl" style="--c:#14a38b" type="button" title="Mis grabaciones"><span class="ti">🎧</span><em>Grabaciones</em><b id="recN"></b></button>
       <button id="bBreathP" class="tl" style="--c:#2fa8e0" type="button" aria-pressed="false" title="En cada marca ' la música se detiene para que respires"><span class="ti">🫁</span><em id="bpTxt">Respirar</em></button>
+      <button id="bBrSet" class="tl" style="--c:#0f8fbf" type="button" title="Cuánto dura cada respiración"><span class="ti">⏱</span><em>Tiempos</em></button>
       <button id="bNoVox" class="tl" style="--c:#6d5cff" type="button" title="Bajar la voz del cantante"><span class="ti">🔇</span><em id="voxTxt">Quitar voz</em></button>
       <button id="bKarPick" class="tl spOnly" style="--c:#5d7480" type="button" title="Elegir la versión karaoke"><span class="ti">🎚</span><em>Versión</em></button>
       <button id="bHard" class="tl" style="--c:#d4a106" type="button" title="Mis partes difíciles"><span class="ti">⭐</span><em>Difíciles</em><b id="hardN"></b></button>
@@ -1146,6 +1161,8 @@ $('lines').addEventListener('click',e=>{
 
 /* ---------- tipos de respiración y pausa de llenado al practicar ---------- */
 const BT={rapida:{n:'Rápida',e:'💨',d:.7,c:'#ff9f1c',t:'Respira rápido'},normal:{n:'Normal',e:"'",d:1.2,c:'#ff5a4e',t:'Respira'},suave:{n:'Suave',e:'🌬',d:2,c:'#2fa8e0',t:'Respira suave'},profunda:{n:'Profunda',e:'🫁',d:3,c:'#8e5bd6',t:'Respira profundo'}};
+try{const o=JSON.parse(localStorage.getItem('canto.btdur')||'{}');for(const k in o)if(BT[k]&&+o[k]>0)BT[k].d=+o[k]}catch(e){}
+const BT_STD={rapida:.7,normal:1.2,suave:2,profunda:3};
 let BT_DEF='normal';try{BT_DEF=localStorage.getItem('canto.btdef')||'normal';if(!BT[BT_DEF])BT_DEF='normal'}catch(e){}
 function btPick(g,l,i){$('btPick')?.remove();const s=songs[cur],k=l+':'+i,curT=(s.bt&&s.bt[k])||'normal';
   const P=el('div',{id:'btPick'});P.append(el('b',{textContent:'¿Cómo respiras aquí?'}));
@@ -1183,6 +1200,14 @@ setInterval(()=>{if(!bpOn||brBusy||!times()||$('dock').hidden||!isPlaying()||REC
 $('bBreathP').onclick=()=>{bpOn=!bpOn;try{localStorage.setItem('canto.bp',bpOn?'1':'0')}catch(e){}brDone.clear();bpUI();
   toast(bpOn?(times()?"🫁 En cada ' la música se detiene un momento para que respires":"🫁 Activa la letra al ritmo (✨ Sincronizar sola) o 🗣 Seguir mi voz para las pausas"):'Pausas para respirar apagadas')};
 bpUI();
+
+/* ⏱ tiempos de respiración */
+function bsSave(){const o={};for(const k in BT)o[k]=BT[k].d;try{localStorage.setItem('canto.btdur',JSON.stringify(o))}catch(e){}}
+function bsRender(){const L=$('bsList');L.replaceChildren();Object.entries(BT).forEach(([id,b])=>{const rg=el('input',{type:'range',min:'0.3',max:'6',step:'0.1',value:String(b.d)}),out=el('output',{textContent:b.d.toFixed(1)+' s'}),tr=el('button',{type:'button',textContent:'▶ Probar'});
+    rg.setAttribute('aria-label','Duración '+b.n);rg.oninput=()=>{b.d=+rg.value;out.textContent=b.d.toFixed(1)+' s'};rg.onchange=()=>{bsSave();brMk.k=''};tr.onclick=()=>brRun(id,false);
+    const row=el('div',{className:'bsRow'},el('b',{textContent:(id==='normal'?'❜':b.e)+'  '+b.n}),rg,out,tr);row.style.setProperty('--c',b.c);L.append(row)})}
+$('bBrSet').onclick=()=>{bsRender();openPop('pBrSet')};
+$('bsReset').onclick=()=>{for(const k in BT_STD)BT[k].d=BT_STD[k];bsSave();bsRender();toast('Tiempos normales')};
 
 /* ---------- drawing ---------- */
 /* botón del lápiz (S Pen y otros): mientras lo mantienes presionado, el lápiz borra */
@@ -2505,7 +2530,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 69)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 70)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2730,7 +2755,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=69;
+const APP_V=70;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2739,7 +2764,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navig
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}
 /* ===== ☁ Cuenta con Google y sincronización entre equipos (Firebase, proyecto de Eduardo) ===== */
 const FB_CFG={apiKey:"AIzaSyDxaaSbZyE8paKstG-QKBLE_h6QsL-zoGE",authDomain:"canto-84cc5.firebaseapp.com",projectId:"canto-84cc5",storageBucket:"canto-84cc5.firebasestorage.app",messagingSenderId:"589804730345",appId:"1:589804730345:web:c895b6b5f1fe424dd57d78"};
-const FBV='lib/firebase-13.5.1/',SY_KEYS=['canto.clases','canto.book.notes','canto.book.man','canto.book.rib','canto.book.tpl','canto.stats','canto.range'],SY_OK=!!FB_CFG&&(ON_PAGES||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+const FBV='lib/firebase-13.5.1/',SY_KEYS=['canto.clases','canto.book.notes','canto.book.man','canto.book.rib','canto.book.tpl','canto.stats','canto.range','canto.btdur'],SY_OK=!!FB_CFG&&(ON_PAGES||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 const SY={user:null,db:null,unsub:[],t:{},pushed:{},applying:false,first:false,last:0,err:''};
 try{SY.t=JSON.parse(localStorage.getItem('canto.sync.t')||'{}')}catch(e){}
 const _lsSet=Storage.prototype.setItem,_lsRm=Storage.prototype.removeItem,kid=k=>k.replace(/\./g,'_');
@@ -2766,7 +2791,7 @@ function syRefresh(k){try{
   if(k==='canto.book.notes'){BKN=JSON.parse(localStorage.getItem(k)||'{}');if(BK.doc)bkInkRender()}
   if(k==='canto.book.man'){BKMAN=JSON.parse(localStorage.getItem(k)||'{}');if(BK.doc&&BK.curD)bkHot(BK.curD)}
   if(k==='canto.book.tpl'){const t=JSON.parse(localStorage.getItem(k)||'null');BKTPL=t&&t.g===3?t:null}
-  if(k==='canto.book.rib')bkRibRender();if(k==='canto.stats'){try{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.d)Object.assign(ST,o)}catch(e){}progUI()}}catch(e){console.warn('syRefresh',k,e)}}
+  if(k==='canto.book.rib')bkRibRender();if(k==='canto.btdur'){try{const o=JSON.parse(localStorage.getItem(k)||'{}');for(const x in o)if(BT[x])BT[x].d=+o[x]}catch(e){}}if(k==='canto.stats'){try{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.d)Object.assign(ST,o)}catch(e){}progUI()}}catch(e){console.warn('syRefresh',k,e)}}
 function syMergeCls(ls,rs,preferR){let L={list:[]},Rm={list:[]};try{L=JSON.parse(ls||'{"list":[]}')}catch(e){}try{Rm=JSON.parse(rs||'{"list":[]}')}catch(e){}
   const gone=new Set([...(L.gone||[]),...(Rm.gone||[])]),m=new Map();(L.list||[]).forEach(c=>m.set(c.id,c));(Rm.list||[]).forEach(c=>{if(!m.has(c.id)||preferR)m.set(c.id,c)});
   const out=preferR?Object.assign({},L,Rm):Object.assign({},Rm,L);out.list=[...m.values()].filter(c=>!gone.has(c.id));out.gone=[...gone];return JSON.stringify(out)}
@@ -2983,7 +3008,9 @@ function selShow(txt,btns){const b=selBar();b.hidden=false;$('sbTxt').textConten
   (btns||[]).forEach(([t,f,c])=>{const x=el('button',{type:'button',className:'sbC'+(c?' '+c:''),textContent:t});x.onclick=e=>{e.stopPropagation();f()};R.append(x)});
   $('sb_slow').classList.toggle('on',LOOP.slow);$('sb_slow').querySelector('em').textContent=LOOP.slow?'Lento ✓':'Más lento';const h=hardFind();$('sb_hard').classList.toggle('on',!!h);$('sb_hard').querySelector('em').textContent=h?'Difícil ✓':'Difícil'}
 /* pinta la selección (azul como en Word) y las manijas */
-function loopMark(){const rows=rowsEl();for(let l=0;l<rows.length;l++){rows[l].classList.toggle('loopL',LOOP.sel.has(l));rows[l].querySelectorAll('.w').forEach(w=>w.classList.toggle('wsel',LOOP.r.some(x=>inRange(x,l,+w.dataset.i))))}selHandles()}
+function loopMark(){const rows=rowsEl();for(let l=0;l<rows.length;l++){const on=LOOP.sel.has(l);rows[l].classList.toggle('loopL',on);const ws=rows[l].querySelectorAll('.w');let prev=null;ws.forEach(w=>{const i=+w.dataset.i,v=on&&LOOP.r.some(x=>inRange(x,l,i));if(w.classList.contains('wsel')!==v)w.classList.toggle('wsel',v);if(prev)prev.classList.toggle('wselN',v&&prev.classList.contains('wsel'));prev=w});if(prev)prev.classList.remove('wselN')}selHandles()}
+let selRaf=0,selFn=null;function selFrame(f){selFn=f;if(selRaf)return;selRaf=requestAnimationFrame(()=>{selRaf=0;const g=selFn;selFn=null;g&&g()})}
+function selSet(x,na,nb){if(wcmp(na,nb)>0){const t=na;na=nb;nb=t}if(!wcmp(na,x.a)&&!wcmp(nb,x.b))return;x.a=na;x.b=nb;selSync();loopMark();$('sbTxt').textContent='✓ '+selName()+(LOOP.r.length>1?' · '+LOOP.r.length+' trozos':'')}
 function selHandles(){const sh=$('sheet');let h1=$('selH1'),h2=$('selH2');if(!h1){h1=el('div',{id:'selH1',className:'selH'});h2=el('div',{id:'selH2',className:'selH'});sh.append(h1,h2);[h1,h2].forEach((h,k)=>hDrag(h,k))}
   const x=LOOP.r[LOOP.r.length-1];const show=!!x&&LOOP.pick;h1.hidden=h2.hidden=!show;if(!show)return;
   const rows=rowsEl(),wa=rows[x.a.l]&&rows[x.a.l].querySelector('.w[data-i="'+x.a.i+'"]'),wb=rows[x.b.l]&&rows[x.b.l].querySelector('.w[data-i="'+x.b.i+'"]');if(!wa||!wb){h1.hidden=h2.hidden=true;return}
@@ -2992,8 +3019,8 @@ function selHandles(){const sh=$('sheet');let h1=$('selH1'),h2=$('selH2');if(!h1
 function wordAt(cx,cy){const e=document.elementFromPoint(cx,cy);let w=e&&e.closest&&e.closest('#lines .w');if(w)return{l:+w.dataset.l,i:+w.dataset.i};
   const row=e&&e.closest&&e.closest('#lines .ln');const rows=[...rowsEl()];let best=null,bd=1e9;rows.forEach((r,l)=>{if(row&&r!==row&&row.querySelector('.w'))return;r.querySelectorAll('.w').forEach(x=>{const b=x.getBoundingClientRect(),dy=cy<b.top?b.top-cy:cy>b.bottom?cy-b.bottom:0,dx=cx<b.left?b.left-cx:cx>b.right?cx-b.right:0,d=dy*4+dx;if(d<bd){bd=d;best={l,i:+x.dataset.i}}})});return best}
 function hDrag(h,k){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);const x=LOOP.r[LOOP.r.length-1];if(!x)return;
-    const mv=ev=>{const p=wordAt(ev.clientX,ev.clientY-24);if(!p)return;if(k===0)x.a=p;else x.b=p;if(wcmp(x.a,x.b)>0){const t=x.a;x.a=x.b;x.b=t}selSync();loopMark();loopSelTxt()};
-    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
+    h.classList.add('drag');const mv=ev=>{const cx=ev.clientX,cy=ev.clientY-24;selFrame(()=>{const p=wordAt(cx,cy);if(!p)return;if(k===0)selSet(x,p,x.b);else selSet(x,x.a,p)})};
+    const up=()=>{h.classList.remove('drag');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})}
 function loopSelTxt(){selShow('✓ '+selName()+(LOOP.r.length>1?' · '+LOOP.r.length+' trozos':''))}
 function setRate(r){if(srcNow()==='sp'){if(r!==1)toast('Con Spotify no se puede ir más lento: usa tu mp3 o YouTube (⚙ Opciones)');return false}$('aRate').value=String(r);$('aRate').onchange();LOOP.slowSet=r!==1;return true}
 function loopOff(){LOOP.on=false;LOOP.pick=false;LOOP.once=null;LOOP.cmp=false;LOOP.r=[];LOOP.drag=null;selSync();document.body.classList.remove('pickloop');loopMark();const b=$('selBar');if(b)b.hidden=true;
@@ -3076,11 +3103,10 @@ $('lines').addEventListener('click',e=>{if(Date.now()-LOOP.skip<400){LOOP.skip=0
 /* mantener presionada una palabra = seleccionarla; sin soltar, arrastra para seleccionar más (como en Word) */
 {let lt=0,lx=0,ly=0;const L=$('lines'),cancel=()=>{clearTimeout(lt);lt=0};
   L.addEventListener('pointerdown',e=>{if(mode!=='mark'||LOOP.on||e.pointerType==='pen'&&e.buttons>1||e.target.closest('.lnNote'))return;const w=e.target.closest('.w');if(!w)return;lx=e.clientX;ly=e.clientY;cancel();
-    lt=setTimeout(()=>{lt=0;LOOP.lp=1;if(navigator.vibrate)navigator.vibrate(25);if(LOOP.cmp){LOOP.r=[]}if(!LOOP.pick)LOOP.r=[];const p={l:+w.dataset.l,i:+w.dataset.i};loopPick(p);LOOP.drag={x:LOOP.r[LOOP.r.length-1],anchor:p}},500)});
-  L.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>12)cancel();const D=LOOP.drag;if(!D)return;const p=wordAt(e.clientX,e.clientY);if(!p)return;
-    if(wcmp(p,D.anchor)<0){D.x.a=p;D.x.b={...D.anchor}}else{D.x.a={...D.anchor};D.x.b=p}selSync();loopMark();loopSelTxt()});
+    lt=setTimeout(()=>{lt=0;LOOP.lp=1;if(navigator.vibrate)navigator.vibrate(25);if(LOOP.cmp){LOOP.r=[]}if(!LOOP.pick)LOOP.r=[];const p={l:+w.dataset.l,i:+w.dataset.i};w.classList.remove('wpress');loopPick(p);LOOP.drag={x:LOOP.r[LOOP.r.length-1],anchor:p}},380);clearTimeout(L._pt);L._pt=setTimeout(()=>{if(lt)w.classList.add('wpress')},120);L._pw=w});
+  L.addEventListener('pointermove',e=>{if(lt&&Math.hypot(e.clientX-lx,e.clientY-ly)>12){cancel();clearTimeout(L._pt);if(L._pw)L._pw.classList.remove('wpress')}const D=LOOP.drag;if(!D)return;const cx=e.clientX,cy=e.clientY;selFrame(()=>{const p=wordAt(cx,cy);if(p)selSet(D.x,D.anchor,p)})});
   L.addEventListener('touchmove',e=>{if(LOOP.drag&&e.cancelable)e.preventDefault()},{passive:false});
-  ['pointerup','pointercancel'].forEach(t=>L.addEventListener(t,()=>{cancel();LOOP.drag=null;if(LOOP.lp){LOOP.lp=0;LOOP.skip=Date.now()}}));L.addEventListener('pointerleave',cancel);
+  ['pointerup','pointercancel'].forEach(t=>L.addEventListener(t,()=>{clearTimeout(L._pt);if(L._pw)L._pw.classList.remove('wpress');cancel();LOOP.drag=null;if(LOOP.lp){LOOP.lp=0;LOOP.skip=Date.now()}}));L.addEventListener('pointerleave',cancel);
   L.addEventListener('contextmenu',e=>{if(e.target.closest('.ln'))e.preventDefault()})}
 addEventListener('resize',()=>{if(LOOP.pick)selHandles()});addEventListener('scroll',()=>{},{passive:true});
 setInterval(()=>{if(!LOOP.on||!isPlaying()||!LOOP.segs.length||performance.now()-LOOP.seekT<800)return;const g=LOOP.segs[LOOP.i],t=mediaTime(),lag={sp:.3,yt:.15,mp3:.03}[srcNow()]??.1;if(t>=g.b-lag||t<g.a-2){

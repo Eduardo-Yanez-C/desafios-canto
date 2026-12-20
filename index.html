@@ -777,11 +777,27 @@ html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#1423
 #lines .w.vgNow{background:#c2255c;color:#fff;border-radius:8px;box-shadow:0 0 0 4px #c2255c;transition:background .1s}
 #wSmart{width:auto;background:#eef3f5;color:#20313a;font-weight:800}#wSmart.on{background:linear-gradient(90deg,#8e5bd6,#ff5a4e);color:#fff}#wWhy{margin:8px 0 0;font-weight:700;color:#6d3fc0}
 #pExport .bakTot{margin-top:14px;padding:12px;border-radius:14px;background:#f2f7ff;border:2px solid #cfe0ff}#pExport .bakTot h4{margin:0 0 4px;font:800 17px Sora,sans-serif}#pExport .bakTot label{display:flex;gap:8px;align-items:center;font-weight:700;margin:6px 0}#pExport .bakTot input[type=checkbox]{width:22px;height:22px}#bkTotSt{margin:6px 0 0;font-weight:700;color:#0c6b36}
+/* v84 */
+#pCam>.bx{max-width:900px}.camW{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/10;max-height:58vh;margin:0 auto;width:100%}
+#camV{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}.camG{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.camG line,.camG ellipse{stroke:rgba(93,224,160,.85);stroke-width:.4;fill:none;stroke-dasharray:2 1.5;vector-effect:non-scaling-stroke}.camG line{stroke-width:2}.camG ellipse{stroke-width:2}.camG .sh{stroke:rgba(255,179,71,.9)}#pCam.noGrid .camG{display:none}
+#camLyr{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:800 clamp(18px,3vw,30px) Sora,sans-serif;text-align:center}
+.camTipW{margin:10px 0;background:#f2fbf5;border-radius:14px;padding:12px 14px;min-height:52px}#camTip{font-size:17px;font-weight:600;line-height:1.4;color:#14232a}#camDots{display:flex;gap:5px;margin-top:8px}#camDots i{width:8px;height:8px;border-radius:50%;background:#cfe0d6}#camDots i.on{background:#12a150}
+.rclTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}#rclDot{width:16px;height:16px;border-radius:50%;background:#cfd8dc;display:inline-block}#rclDot.on{background:#e0364a;animation:pcmPulse 1.2s infinite}#rclTime{font:800 28px Sora,sans-serif;min-width:90px}
+.pop .bx #rclGo.stop{background:#e0364a}.rclTxt{background:#f4f8f9;border-radius:14px;padding:12px;min-height:120px;max-height:38vh;overflow:auto;font-size:16px;line-height:1.5;color:#20313a;white-space:pre-wrap}
+.rclSec{border-radius:14px;padding:10px 12px;margin:8px 0}.rclSec.t{background:#eef7ff}.rclSec.c{background:#f2fbf5}.rclSec.r{background:#f6f6f6}.rclSec h4{margin:0 0 6px;font:800 16px Sora,sans-serif}.rclSec label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:15px;line-height:1.4}.rclSec input{width:22px;height:22px;flex:none;margin-top:1px}.rclSec span{flex:1;outline:none;border-radius:6px;padding:0 3px}.rclSec span:focus{background:#fff;box-shadow:0 0 0 2px #2fa8e0}
+.rclBtn{display:inline-flex!important;width:auto!important;margin:10px 8px 0 0!important;background:#e0364a!important;color:#fff!important;font-weight:800;border-radius:12px;min-height:42px;padding:0 14px}.rclBtn.alt{background:#fff!important;color:#20313a!important}
+.exTop{display:flex;justify-content:space-between;font-weight:800;color:#5d6f76;font-size:14px}.exBar{height:8px;border-radius:4px;background:#eef3f5;overflow:hidden;margin:6px 0 12px}.exBar i{display:block;height:100%;background:linear-gradient(90deg,#2fa8e0,#1db97a);transition:width .3s}
+.exQ{font:800 21px/1.3 Sora,sans-serif;margin:0 0 12px}.exO{display:flex;flex-direction:column;gap:8px}.pop .bx .exO button{width:100%!important;justify-content:flex-start!important;text-align:left;background:#f4f8f9;color:#14232a;font-weight:700;min-height:52px;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.3;border:2px solid transparent}
+.pop .bx .exO button.ok{background:#dff5e7;border-color:#1db97a}.pop .bx .exO button.bad{background:#ffe1e5;border-color:#e0364a}.pop .bx .exO button:disabled{color:#14232a;cursor:default;opacity:1}.pop .bx .exO button.dim{opacity:.5}.pop .bx .exO button.ok{color:#0c6b36}.pop .bx .exO button.bad{color:#b81d33}
+.exFb{margin-top:12px;border-radius:14px;padding:12px 14px}.exFb.ok{background:#e6f7ec}.exFb.bad{background:#fff3e0}.exFb p{margin:4px 0 10px;line-height:1.45}
+.exScore{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;background:linear-gradient(135deg,#fff1c2,#ffe1e5);border-radius:18px;margin-bottom:12px}.exScore b{font:900 54px Sora,sans-serif;color:#14232a}.exScore span{font-weight:800;font-size:17px;text-align:center;color:#5a2a10}.exLast{font-weight:700;color:#0c6b36}
+.exGl{width:100%;margin:0 0 12px;background:linear-gradient(90deg,#2fa8e0,#1db97a);color:#fff;font-weight:800;justify-content:center;border-radius:14px;min-height:50px}
+html[data-theme=dark] .exO button,html[data-theme=concert] .exO button,html[data-theme=dark] .rclTxt,html[data-theme=concert] .rclTxt{background:rgba(255,255,255,.06)!important;color:inherit!important}
 </style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v83 <small>202612201710</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v84 <small>202612201716</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1094,6 +1110,24 @@ html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#1423
   <p class="shIntro" id="qvSt"></p>
   <div class="pgRow"><label class="qvPgL">📖 Página <input id="qvPg" type="number" min="1" max="400" inputmode="numeric" placeholder="—"></label><button class="pgBtn" id="qvSave" type="button">✓ Guardar en mi cuaderno</button></div>
 </div></div>
+<div class="pop" id="pCam"><div class="bx">
+  <div class="phead"><h3>📷 Cámara espejo</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div class="camW"><video id="camV" playsinline muted autoplay></video><svg class="camG" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/><line x1="20" y1="62" x2="80" y2="62" class="sh"/><ellipse cx="50" cy="34" rx="13" ry="18" class="hd"/></svg><div id="camLyr" hidden></div></div>
+  <div class="camTipW"><div id="camTip"></div><div id="camDots"></div></div>
+  <div class="pgRow"><button class="pgBtn" id="camNext" type="button">Siguiente consejo ›</button><label class="clipOpt" style="margin:0"><input type="checkbox" id="camVoice"> 🗣 Leer en voz alta</label><label class="clipOpt" style="margin:0"><input type="checkbox" id="camGrid" checked> Guías</label></div>
+  <p class="shIntro" style="margin-top:6px">Línea vertical = tu centro; línea de hombros = que no suban al respirar; óvalo = cabeza derecha, mentón paralelo al suelo. Si tienes la canción sonando, la letra aparece abajo. Nada se graba.</p>
+</div></div>
+<div class="pop" id="pRcl"><div class="bx">
+  <div class="phead"><h3 id="rclTitle">🎙 Grabar la clase</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div id="rclLive"><div class="rclTop"><i id="rclDot"></i><b id="rclTime">00:00</b><button class="pgBtn" id="rclGo" type="button">⏺ Empezar a grabar</button><button class="pgBtn alt" id="rclPause" type="button" hidden>⏸ Pausa</button></div>
+    <div id="rclTxt" class="rclTxt"></div>
+    <p class="shIntro">Al terminar: el audio queda en "🎧 Audios y fotos de la clase" (y en tu cuenta), y lo que se dijo se separa en tareas, consejos y resumen para que elijas qué guardar. Pídele permiso al profe para grabar 🙂</p></div>
+  <div id="rclOut" hidden></div>
+</div></div>
+<div class="pop" id="pExam"><div class="bx">
+  <div class="phead"><h3>📝 Examen del libro</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div id="exBody"></div>
+</div></div>
 <div class="pop" id="pMore"><div style="max-width:420px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <button id="bEdit">✏️ Editar la letra o el título</button>
@@ -1102,6 +1136,8 @@ html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#1423
   <button id="bProf">🎒 Lista para el profe</button>
   <button id="bShare">👨‍🏫 Mi profe en la app</button>
   <button id="bHelpC">🙋 Pedir ayuda a Claude</button>
+  <button id="bCamM">📷 Cámara espejo (postura)</button>
+  <button id="bExam">📝 Examen del libro</button>
   <button id="bStu" hidden>👨‍🏫 Mis alumnos</button>
   <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
   <button id="bWalk">🚶 Modo caminata (solo audio y botones grandes)</button>
@@ -1111,7 +1147,7 @@ html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#1423
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 83 · 20 dic 17:10</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 84 · 20 dic 17:16</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1138,7 +1174,7 @@ html[data-theme=dark] .pcmItem p,html[data-theme=concert] .pcmItem p{color:#1423
       <button id="bHard" class="tl" style="--c:#d4a106" type="button" title="Mis partes difíciles"><span class="ti">⭐</span><em>Difíciles</em><b id="hardN"></b></button>
       <button id="bPitchRep" class="tl" style="--c:#f29d12" type="button" title="Mi afinación por verso y en la línea de tiempo"><span class="ti">📈</span><em>Afinación</em></button>
       <button id="bMetro" class="tl" style="--c:#c2452d" type="button" title="Metrónomo y batería al tempo de la canción"><span class="ti">🥁</span><em>Ritmo</em></button>
-      <button id="bRefG" class="tl" style="--c:#3d7bd9" type="button" aria-pressed="false" title="Al empezar cada verso suena su nota de referencia en el piano"><span class="ti">🎹</span><em id="refgTxt">Notas guía</em></button>
+      <button id="bCam" class="tl" style="--c:#12a150" type="button" title="Cámara espejo con guía de postura"><span class="ti">📷</span><em>Espejo cámara</em></button><button id="bRefG" class="tl" style="--c:#3d7bd9" type="button" aria-pressed="false" title="Al empezar cada verso suena su nota de referencia en el piano"><span class="ti">🎹</span><em id="refgTxt">Notas guía</em></button>
       <button id="bMirror" class="tl" style="--c:#0f8fbf" type="button" title="El piano toca el verso y tú lo repites: las dos curvas encimadas"><span class="ti">🪞</span><em>Espejo</em></button>
       <button id="bPhon" class="tl" style="--c:#d9480f" type="button" aria-pressed="false" title="Colorea vocales abiertas y cerradas y marca consonantes difíciles"><span class="ti">🔤</span><em>Fonética</em></button>
     </div>
@@ -3091,7 +3127,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=83;
+const APP_V=84;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -4298,6 +4334,103 @@ async function bakLoad(f){let o;try{o=JSON.parse(await f.text())}catch(e){toast(
   toast('✓ Respaldo restaurado. Recargando…');setTimeout(()=>location.reload(),1200)}
 $('xBakAll').onclick=bakMake;$('xResAll').onclick=()=>$('fResAll').click();$('fResAll').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)bakLoad(f)};
 ['pHelp','pQv'].forEach(id=>document.body.append($(id)));
+
+/* ===== v84 ===== */
+/* ===== 📷 cámara espejo con guía de postura ===== */
+const CAMTIPS=[['🦶','Pies separados al ancho de tus hombros, el peso repartido.'],['🦵','Rodillas sueltas, sin bloquearlas.'],['🧍','Espalda larga: imagina un hilo que te tira suave desde la coronilla.'],['💪','Hombros abajo y relajados. Que no suban al respirar.'],['🫁','Al inhalar se expande la cintura y las costillas bajas, no el pecho alto.'],['🙂','Mentón paralelo al suelo: no lo saques hacia adelante ni lo subas en las notas altas.'],['👄','Mandíbula suelta y labios sin apretar (uno de los 3 principios del método).'],['🧘','Cuello libre: si ves venas o tensión, baja el volumen y vuelve a apoyar con el cuerpo.']];
+const CAM={st:null,i:0,tm:0,raf:0};
+async function camOpen(){openPop('pCam');$('camTip').textContent='Pidiendo la cámara…';try{CAM.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false})}catch(e){$('camTip').textContent='⚠ Necesito permiso para usar la cámara. Revisa los permisos del navegador.';return}
+  const v=$('camV');v.srcObject=CAM.st;try{await v.play()}catch(e){}CAM.i=0;camTip();clearInterval(CAM.tm);CAM.tm=setInterval(camTip,7000);camLyr()}
+function camTip(){const [ic,t]=CAMTIPS[CAM.i%CAMTIPS.length];$('camTip').replaceChildren(el('b',{textContent:ic+' '}),document.createTextNode(t));const d=$('camDots');d.replaceChildren(...CAMTIPS.map((x,k)=>el('i',{className:k===CAM.i%CAMTIPS.length?'on':''})));try{if($('camVoice').checked)say(t)}catch(e){}CAM.i++}
+function camLyr(){cancelAnimationFrame(CAM.raf);const f=()=>{if(!CAM.st)return;const k=document.querySelector('#lines .ln.kline');const t=k?[...k.querySelectorAll('.w')].map(w=>w.textContent).join(' '):'';const L=$('camLyr');if(L.textContent!==t)L.textContent=t;L.hidden=!t;CAM.raf=requestAnimationFrame(f)};f()}
+function camStop(){clearInterval(CAM.tm);cancelAnimationFrame(CAM.raf);if(CAM.st){CAM.st.getTracks().forEach(t=>t.stop());CAM.st=null}try{$('camV').srcObject=null}catch(e){}try{sayStop()}catch(e){}}
+new MutationObserver(()=>{if(!$('pCam').classList.contains('open'))camStop()}).observe($('pCam'),{attributes:true,attributeFilter:['class']});
+$('camNext').onclick=()=>{clearInterval(CAM.tm);camTip();CAM.tm=setInterval(camTip,7000)};$('camGrid').onchange=()=>$('pCam').classList.toggle('noGrid',!$('camGrid').checked);
+$('bCam').onclick=()=>camOpen();$('bCamM').onclick=()=>{back();setTimeout(camOpen,60)};
+
+/* ===== 🎙 grabar la clase: audio + texto en vivo → tareas, consejos y resumen ===== */
+const RCL={on:false,mr:null,st:null,ch:[],t0:0,tm:0,sr:null,fin:[],live:'',cid:null,srOk:true,paused:false};
+function rclOpen(c){RCL.cid=c.id;$('rclTitle').textContent='🎙 Grabar la clase · '+(c.title||'Clase');rclUI();openPop('pRcl')}
+function rclUI(){const on=RCL.on;$('rclGo').textContent=on?'⏹ Terminar y guardar':'⏺ Empezar a grabar';$('rclGo').classList.toggle('stop',on);$('rclPause').hidden=!on;$('rclPause').textContent=RCL.paused?'▶ Seguir':'⏸ Pausa';$('rclDot').classList.toggle('on',on&&!RCL.paused);
+  $('rclTxt').textContent=(RCL.fin.join(' ')+' '+RCL.live).trim()||(on?(RCL.srOk?'(escuchando… lo que diga el profe aparece aquí)':'(este equipo no deja pasar a texto mientras graba: igual queda el audio)'):'Pon la tablet o el celular cerca del profe. Grabo el audio y, si tu equipo lo permite, voy escribiendo lo que se dice para separarlo después en tareas, consejos y resumen.')}
+function rclClock(){const s=Math.floor((Date.now()-RCL.t0)/1000);$('rclTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+async function rclStart(){try{RCL.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){micHelp();return}
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
+  try{RCL.mr=new MediaRecorder(RCL.st,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}catch(e){toast('⚠ Este navegador no puede grabar');RCL.st.getTracks().forEach(t=>t.stop());return}
+  RCL.ch=[];RCL.fin=[];RCL.live='';RCL.mr.ondataavailable=e=>{if(e.data&&e.data.size)RCL.ch.push(e.data)};RCL.mr.start(5000);RCL.on=true;RCL.paused=false;RCL.t0=Date.now();clearInterval(RCL.tm);RCL.tm=setInterval(rclClock,500);keepAwake();rclSr();rclUI()}
+function rclSr(){if(!SR){RCL.srOk=false;return}if(!RCL.on||RCL.paused)return;try{const r=new SR();r.lang='es-CL';r.continuous=true;r.interimResults=true;RCL.sr=r;
+    r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){const t=x[0].transcript.trim();if(t)RCL.fin.push(t)}else it+=x[0].transcript}RCL.live=it;RCL.srOk=true;rclUI();const T=$('rclTxt');T.scrollTop=T.scrollHeight};
+    r.onerror=e=>{if(e.error==='audio-capture'||e.error==='not-allowed')RCL.srOk=false};r.onend=()=>{RCL.live='';if(RCL.on&&!RCL.paused)setTimeout(rclSr,250)};r.start()}catch(e){RCL.srOk=false}}
+async function rclStop(){RCL.on=false;clearInterval(RCL.tm);try{RCL.sr&&RCL.sr.stop()}catch(e){}const mr=RCL.mr;await new Promise(r=>{mr.onstop=r;try{mr.stop()}catch(e){r()}});RCL.st.getTracks().forEach(t=>t.stop());rclUI();
+  const type=(mr.mimeType||'audio/webm').split(';')[0],b=new Blob(RCL.ch,{type}),d=new Date(),name='Clase '+d.toLocaleDateString('es',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})+(type.includes('mp4')?'.m4a':'.webm');
+  loadClasses();const c=cls.list.find(x=>x.id===RCL.cid);if(!c){toast('⚠ No encontré la clase');return}
+  const tr=(RCL.fin.join('. ')+(RCL.live?'. '+RCL.live:'')).replace(/\.\s*\./g,'.').trim();if(tr){c.tr=((c.tr||'')+(c.tr?'\n\n':'')+tr).slice(-60000)}saveClasses();
+  if(b.size>2000){if(b.size>25e6)toast('⚠ La grabación pesa más de 25 MB: la guardo solo en este equipo');await attAdd(c,[new File([b],name,{type})])}
+  if(tr)rclSplit(c,tr);else{back();toast('🎙 Audio de la clase guardado en tu cuaderno');if(document.body.classList.contains('v-class'))renderClasses()}}
+const RX_T=/\b(tarea|para la pr[oó]xima|pr[oó]xima clase|para el (lunes|martes|mi[eé]rcoles|jueves|viernes)|esta semana|practica(r|s|lo)?|lee(r|s)?|estudia|repasa|tienes que|tienen que|debes|hay que|quiero que|tr[aá]e(lo|la)?|gr[aá]bate|graba|env[ií]a(me)?|m[aá]nda(me)?|prepara|aprende(te)?)\b/i;
+const RX_C=/\b(ojo|importante|recuerda|no (hagas|aprietes|empujes|subas|fuerces|levantes|cierres|saques)|trata de|intenta|siempre|nunca|cuidado|mejor|f[ií]jate|piensa|imagina|relaja|suelta|apoya|respira|abre|baja (los hombros|la mand[ií]bula)|la clave)\b/i;
+function rclSplit(c,tr){const S=tr.split(/(?<=[.!?¿¡])\s+|\.\s+|\n+/).map(x=>x.trim().replace(/^[.,;\s]+/,'')).filter(x=>x.split(/\s+/).length>=3);const T=[],C=[],R=[];
+  S.forEach(x=>{const t=x[0].toUpperCase()+x.slice(1);if(RX_T.test(x))T.push(t);else if(RX_C.test(x))C.push(t);else R.push(t)});
+  const B=$('rclOut');B.replaceChildren();B.hidden=false;$('rclLive').hidden=true;
+  const sec=(ic,tt,arr,cls2,on)=>{const W=el('div',{className:'rclSec '+cls2});W.append(el('h4',{textContent:ic+' '+tt+' ('+arr.length+')'}));if(!arr.length)W.append(el('p',{className:'shIntro',textContent:'Nada por aquí.'}));arr.forEach(t=>{const lab=el('label');const cb=el('input',{type:'checkbox',checked:on});lab.append(cb,el('span',{textContent:t,contentEditable:'true'}));W.append(lab)});B.append(W);return W};
+  const wT=sec('📌','Tareas',T,'t',true),wC=sec('💡','Consejos del profe',C,'c',true),wR=sec('📝','Lo demás (resumen)',R.slice(0,40),'r',false);
+  const row=el('div',{className:'pgRow'});const ok=el('button',{type:'button',className:'pgBtn',textContent:'✓ Agregar lo marcado al cuaderno'});
+  ok.onclick=()=>{const pick=w=>[...w.querySelectorAll('label')].filter(l=>l.querySelector('input').checked).map(l=>l.querySelector('span').textContent.trim()).filter(Boolean);const tt=pick(wT),cc=pick(wC),rr=pick(wR);
+    loadClasses();const c2=cls.list.find(x=>x.id===c.id)||c;c2.tasks=c2.tasks||[];tt.forEach(t=>c2.tasks.push({id:'t'+uid2(),text:t,due:'',done:false}));
+    let add='';if(cc.length)add+='\n\n💡 Consejos del profe:\n'+cc.map(x=>'• '+x).join('\n');if(rr.length)add+='\n\n📝 De la grabación:\n'+rr.map(x=>'• '+x).join('\n');if(add)c2.summary=(String(c2.summary||'').trim()+add).trim();
+    saveClasses();back();toast('✓ '+tt.length+' tareas y '+cc.length+' consejos agregados');try{confetti()}catch(e){}if(document.body.classList.contains('v-class'))renderClasses()};
+  const cp=el('button',{type:'button',className:'pgBtn alt',textContent:'📋 Copiar todo el texto'});cp.onclick=async()=>{try{await navigator.clipboard.writeText(tr);toast('📋 Texto copiado')}catch(e){prompt('Copia:',tr)}};row.append(ok,cp);B.append(row)}
+$('rclGo').onclick=()=>RCL.on?rclStop():rclStart();
+$('rclPause').onclick=()=>{if(!RCL.on)return;RCL.paused=!RCL.paused;try{RCL.paused?RCL.mr.pause():RCL.mr.resume()}catch(e){}if(RCL.paused){try{RCL.sr&&RCL.sr.stop()}catch(e){}}else rclSr();rclUI()};
+new MutationObserver(()=>{if(!$('pRcl').classList.contains('open')){if(RCL.on){/* si cierras la ventana se guarda igual */rclStop()}$('rclOut').hidden=true;$('rclLive').hidden=false}}).observe($('pRcl'),{attributes:true,attributeFilter:['class']});
+{const _ab=attBlock;attBlock=function(c){const W=_ab(c);const b=el('button',{type:'button',className:'rclBtn',textContent:'🎙 Grabar la clase (audio + tareas y consejos)'});b.onclick=()=>rclOpen(c);W.append(b);
+  if(c.tr){const v=el('button',{type:'button',className:'rclBtn alt',textContent:'📝 Ver lo que se dijo y separarlo'});v.onclick=()=>{RCL.cid=c.id;$('rclTitle').textContent='📝 '+(c.title||'Clase');openPop('pRcl');rclSplit(c,c.tr)};W.append(v)}return W}}
+
+/* ===== 📝 examen corto del libro (hasta la pág. 64) ===== */
+const EXQ=[
+ {q:'¿En cuántos grandes temas se ordena el método CVT?',o:['4: principios generales, modos, color y efectos','2: respiración y voz','3: graves, medios y agudos','5 registros de la voz'],a:0,x:'El método se ordena en 4 temas: los 3 principios generales, los 4 modos vocales, el color del sonido y los efectos.',k:'principios'},
+ {q:'¿Cuáles son los 3 principios generales?',o:['Soporte, evitar apretar el cuello y evitar sacar la mandíbula/apretar los labios','Respirar, afinar y vocalizar','Volumen, tono y ritmo','Postura, sonrisa y vibrato'],a:0,x:'Son la base de todo: soporte, no apretar el cuello (necking) y no sacar la mandíbula ni apretar los labios.',k:'principios'},
+ {q:'¿Para qué sirve el soporte?',o:['Para controlar la salida del aire con el cuerpo y no con la garganta','Para cantar más rápido','Para subir los hombros al inhalar','Para tomar todo el aire posible'],a:0,x:'Con el soporte el cuerpo (tronco, cintura, espalda baja) regula el aire, así las cuerdas vocales no tienen que hacer ese trabajo.',k:'soporte'},
+ {q:'"Necking" en el método es…',o:['Cuando el cuello y la garganta se aprietan para ayudar: hay que evitarlo','Un ejercicio de cuello obligatorio','Un modo vocal','Un tipo de vibrato'],a:0,x:'Si el cuello se tensa (venas, presión), baja la intensidad y vuelve a apoyar con el cuerpo.',k:'necking'},
+ {q:'Según tu profe, ¿cuánto llenar los pulmones al respirar para cantar?',o:['Entre 20% y 80%','Siempre 100%','Lo mínimo posible','Solo con la boca hasta el tope'],a:0,x:'En la clase 1 el profe dijo: entre 20% y 80%, nunca más. Así no te tensas por exceso ni te quedas sin aire.',k:'respiración'},
+ {q:'¿Dónde se marca la respiración (\') en la letra?',o:['Justo antes de la palabra con que empieza la frase','Al final de cada palabra','Solo al final de la canción','Encima de las vocales'],a:0,x:'Lo pidió tu profe: la \' va ANTES de comenzar la frase.',k:'respiración'},
+ {q:'¿Qué debes hacer si cantar te duele, pica o raspa?',o:['Parar: es señal de que algo de la técnica no está bien','Seguir más fuerte','Tomar agua fría y seguir igual','Cantar más agudo'],a:0,x:'Cantar sano no duele. Si molesta, para, revisa los principios y pregúntale al profe.',k:'principios'},
+ {q:'¿Cuáles son los 4 modos vocales?',o:['Neutral, Curbing, Overdrive y Edge','Pecho, cabeza, mixta y falsete','Piano, mezzo, forte y fortissimo','Soprano, alto, tenor y bajo'],a:0,x:'Neutral, Curbing, Overdrive y Edge. Cada uno tiene su sonido y su "cantidad de metal".',k:'modos'},
+ {q:'¿Qué modo NO tiene "metal"?',o:['Neutral','Overdrive','Edge','Curbing'],a:0,x:'Neutral es el único sin metal: suave, limpio, a veces con aire.',k:'Neutral'},
+ {q:'¿Cómo se describe Curbing?',o:['Medio metal, contenido, como un leve quejido, a volumen medio','Todo el metal y muy fuerte','Sin metal y con mucho aire','Un efecto de distorsión'],a:0,x:'Curbing es "medio metal": sonido contenido, útil para notas altas sin gritar.',k:'Curbing'},
+ {q:'Overdrive suena como…',o:['Llamar fuerte a alguien: "¡hey!", directo y con todo el metal','Un susurro','Un quejido suave','Un bostezo'],a:0,x:'Overdrive es fuerte y directo, con todo el metal.',k:'Overdrive'},
+ {q:'Edge se caracteriza por ser…',o:['Fuerte, brillante y agudo, con todo el metal','Suave y oscuro','Sin metal','Solo para notas graves'],a:0,x:'Edge es brillante e intenso; vocales como "i" o "e" lo facilitan.',k:'Edge'},
+ {q:'¿Qué cambia el "color" del sonido?',o:['La forma de la boca y la garganta: oscuro ↔ claro','El volumen','La letra de la canción','El micrófono'],a:0,x:'El color va de más oscuro a más claro según la forma del tracto vocal (boca, lengua, laringe).',k:'color'},
+ {q:'¿Cuál de estos es un "efecto" del método?',o:['Distorsión, vibrato, aire o creak','El soporte','El modo Neutral','La afinación'],a:0,x:'Los efectos se agregan al sonido: distorsión, vibrato, aire, creak, entre otros.',k:'efectos'},
+ {q:'¿Qué parte del cuerpo hace el trabajo del soporte?',o:['El tronco: cintura, abdomen y espalda baja','El cuello','La mandíbula','Los hombros'],a:0,x:'El soporte se hace con el tronco, nunca con el cuello.',k:'soporte'},
+ {q:'Al inhalar para cantar, lo correcto es…',o:['Expandir abajo (cintura y costillas bajas) sin subir los hombros','Subir los hombros','Hinchar solo el pecho alto','Inflar las mejillas'],a:0,x:'Respiración baja y amplia; los hombros quedan quietos y relajados.',k:'respiración'},
+ {q:'¿Qué hace el "twang"?',o:['Hace el sonido más claro y fuerte con menos esfuerzo','Hace la voz más oscura','Sirve para respirar','Es un modo vocal'],a:0,x:'El twang estrecha una zona sobre las cuerdas vocales y da un sonido más claro y potente sin empujar.',k:'twang'},
+ {q:'Neutral puede cantarse…',o:['Con o sin aire en el sonido','Solo gritando','Solo con mucho metal','Solo en notas graves'],a:0,x:'Neutral puede sonar con aire (soplado) o sin aire.',k:'Neutral'},
+ {q:'Para notas altas sin gritar, ¿qué modo es muy útil?',o:['Curbing','Overdrive','Ninguno','Solo falsete'],a:0,x:'Curbing permite subir con un sonido contenido, a volumen medio.',k:'Curbing'},
+ {q:'¿Qué tiene que ver la vocal con el modo?',o:['Cada modo se facilita con ciertas vocales','Nada, da lo mismo','Solo importa en inglés','Las vocales solo cambian el volumen'],a:0,x:'Cambiar un poco la vocal ayuda a entrar al modo (por ejemplo "i"/"e" para Edge).',k:'vocales'}];
+const EX={q:[],i:0,ok:0,miss:[],ans:false};let EXH=[];try{EXH=JSON.parse(localStorage.getItem('canto.exam')||'[]')}catch(e){}
+function exShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function exStart(only){const base=only&&only.length?only:exShuffle(EXQ).slice(0,8);EX.q=base.map(q=>{const idx=exShuffle([0,1,2,3]);return{...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});EX.i=0;EX.ok=0;EX.miss=[];EX.ans=false;exUI()}
+function exOpen(){openPop('pExam');EX.q=[];exUI()}
+function exUI(){const B=$('exBody');B.replaceChildren();
+  if(!EX.q.length){const last=EXH[EXH.length-1];B.append(el('p',{className:'shIntro',textContent:'8 preguntas cortas sobre lo que vas leyendo (hasta la pág. 64) y lo que dijo tu profe. Es para repasar, no para memorizar: si fallas, te explico y te digo qué buscar en el libro.'}));
+    if(last)B.append(el('p',{className:'exLast',textContent:'Tu último resultado: '+last.ok+' de '+last.n+' · '+new Date(last.t).toLocaleDateString('es',{day:'numeric',month:'short'})+(EXH.length>1?' · mejor: '+Math.max(...EXH.map(x=>x.ok))+' de 8':'')}));
+    const g=el('button',{type:'button',className:'pgBtn',textContent:'▶ Empezar el examen'});g.onclick=()=>exStart();B.append(g);return}
+  if(EX.i>=EX.q.length){const n=EX.q.length,ok=EX.ok,pct=Math.round(ok/n*100);EXH.push({t:Date.now(),ok,n});EXH=EXH.slice(-30);try{localStorage.setItem('canto.exam',JSON.stringify(EXH))}catch(e){}
+    B.append(el('div',{className:'exScore'},el('b',{textContent:ok+' / '+n}),el('span',{textContent:pct>=88?'🏆 ¡Excelente! Dominas lo leído':pct>=63?'💪 ¡Bien! Repasa las que fallaste':'🌱 Vas aprendiendo: relee esas partes y vuelve a intentarlo'})));if(pct>=75)try{confetti()}catch(e){}
+    const r=el('div',{className:'pgRow'});const a=el('button',{type:'button',className:'pgBtn',textContent:'↺ Otro examen'});a.onclick=()=>exStart();r.append(a);
+    if(EX.miss.length){const m=el('button',{type:'button',className:'pgBtn alt',textContent:'🔁 Repetir las '+EX.miss.length+' que fallé'});const miss=EX.miss.map(q=>EXQ.find(x=>x.q===q.q)).filter(Boolean);m.onclick=()=>exStart(miss);r.append(m)}B.append(r);return}
+  const q=EX.q[EX.i];B.append(el('div',{className:'exTop'},el('span',{textContent:'Pregunta '+(EX.i+1)+' de '+EX.q.length}),el('span',{textContent:'✓ '+EX.ok})),el('div',{className:'exBar'},el('i',{style:'width:'+(100*EX.i/EX.q.length)+'%'})),el('h4',{className:'exQ',textContent:q.q}));
+  const O=el('div',{className:'exO'});EX.ans=false;q.o.forEach((t,k)=>{const b=el('button',{type:'button',textContent:t});b.onclick=()=>{if(EX.ans)return;EX.ans=true;const good=k===q.a;if(good)EX.ok++;else EX.miss.push(q);
+      [...O.children].forEach((x,j)=>{x.classList.add(j===q.a?'ok':j===k?'bad':'dim');x.disabled=true});
+      const fb=el('div',{className:'exFb '+(good?'ok':'bad')},el('b',{textContent:good?'✓ ¡Correcto!':'✗ No era esa'}),el('p',{textContent:q.x}));const r=el('div',{className:'pgRow'});
+      const nx=el('button',{type:'button',className:'pgBtn',textContent:EX.i+1<EX.q.length?'Siguiente ›':'Ver mi resultado'});nx.onclick=()=>{EX.i++;exUI()};r.append(nx);
+      if(q.k){const sb=el('button',{type:'button',className:'pgBtn alt',textContent:'🔍 Buscar «'+q.k+'» en el libro'});sb.onclick=async()=>{closeAll();show('book');try{await bkInit()}catch(e){}setTimeout(()=>{try{const f=$('bkFind');f.value=q.k;bkFind();$('bkFab').click();document.querySelector('.shTabs button[data-t="find"]').click()}catch(e){}},500)};r.append(sb)}
+      fb.append(r);B.append(fb);};O.append(b)});B.append(O)}
+$('bExam').onclick=()=>{back();setTimeout(exOpen,60)};
+{const _g=glossUI;glossUI=function(){const P=$('trGloss'),first=!P.firstChild;_g();if(first&&!$('exGl')){const b=el('button',{id:'exGl',type:'button',className:'exGl',textContent:'📝 Hacer el examen del libro (8 preguntas)'});b.onclick=exOpen;P.prepend(b)}}}
+SY_KEYS.push('canto.exam');
+['pCam','pRcl','pExam'].forEach(id=>document.body.append($(id)));
 
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 

@@ -663,6 +663,8 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
 #pLook>div{max-width:520px}#pLook .thGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#pLook .th{border-radius:16px;padding:12px;border:3px solid transparent;cursor:pointer;text-align:center;font-weight:800;margin:0;width:auto;justify-content:center;flex-direction:column;gap:6px}#pLook .th.on{border-color:#1db97a}
 #pLook .th.l{background:#fff;color:#14232a}#pLook .th.d{background:#0a2a33;color:#fff}#pLook .th.c{background:#000;color:#ffb347}#pLook .th i{font-style:normal;font-size:26px}
 #pLook input[type=range]{width:100%;accent-color:#ff5a4e}#pLook .prev{font-size:calc(30px * var(--fs));line-height:1.3;text-align:center;background:var(--paper);color:var(--ink);border-radius:12px;padding:8px;margin-top:8px;transition:font-size .15s}
+#libBarW{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:40;background:#14232a;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);font-weight:700;font-size:14px;max-width:calc(100vw - 20px)}#libBarW[hidden]{display:none}#libBarW button{min-height:36px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-weight:800;padding:0 12px;flex:none}body.docked #libBarW{bottom:190px}
+#libAsk{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;width:min(560px,calc(100vw - 20px));background:#fff;color:#14232a;border-radius:18px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);display:flex;gap:10px;align-items:center;flex-wrap:wrap;animation:sbIn .25s ease-out}#libAsk span{flex:1 1 260px;font-size:14px;line-height:1.4}#libAsk button{background:#1db97a;color:#fff;font-weight:800;min-height:42px;border-radius:999px;padding:0 16px}#libAsk button.alt{background:#eef3f5;color:#20313a}
 /* v64: barra de herramientas de Practicar */
 #dock .dtools{display:flex;gap:8px;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px}#dock .dtools::-webkit-scrollbar{display:none}
 #dock .tl{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:70px;height:56px;min-height:56px;padding:4px 3px;border-radius:14px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#e8f2f5;font-weight:700;font-size:10.5px;line-height:1.1;box-shadow:none;transition:transform .12s,background .2s,border-color .2s}
@@ -702,7 +704,7 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v75 <small>202612201437</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v76 <small>202612201441</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -938,6 +940,7 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   <div id="bsList"></div>
   <div class="pgRow" style="margin-top:10px"><button class="pgBtn alt" id="bsReset" type="button">↺ Volver a los tiempos normales</button></div>
 </div></div>
+<div id="libBarW" hidden><span id="libBar"></span><button id="libPause" type="button">⏸ Pausar</button></div>
 <div class="pop" id="pLook"><div>
   <div class="phead"><h3>🎨 Apariencia</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <div class="pgSec" style="margin-top:0">Tema</div>
@@ -965,7 +968,7 @@ body.stage #dock{background:#0a0a0a;border-top-color:#333}body.stage #dock .dsin
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 75 · 20 dic 14:37</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 76 · 20 dic 14:41</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2246,9 +2249,9 @@ async function bkInit(){if(BK.inited)return;BK.inited=true;
   if(BK.doc&&BK.zip)$('bkAllL').classList.add('ok')}
 async function bkTakePdf(f){bkStat('Guardando el libro en esta tablet…');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   let old=null;try{old=await bkGet('book')}catch(e){}if(old&&old.size!==f.size)await bkClearIdx();
-  try{await bkSet('book',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenPdf(f)}
+  try{await bkSet('book',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenPdf(f);try{if(SY.user)setTimeout(libSync,1500)}catch(e){}}
 async function bkTakeZip(f){bkStat('Guardando los audios en esta tablet (290 MB, puede tardar)…');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  try{await bkSet('soundlib',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenZip(f)}
+  try{await bkSet('soundlib',f)}catch(x){bkStat('⚠ No cupo en el almacenamiento, pero lo abro igual')}BK.inited=true;await bkOpenZip(f);try{if(SY.user)setTimeout(libSync,1500)}catch(e){}}
 $('bkPdf').onchange=async e=>{const f=e.target.files[0];if(f)await bkTakePdf(f);e.target.value=''};
 $('bkZip').onchange=async e=>{const f=e.target.files[0];if(f)await bkTakeZip(f);e.target.value=''};
 $('bkAll').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
@@ -2622,7 +2625,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 75)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 76)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2847,7 +2850,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=75;
+const APP_V=76;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2919,7 +2922,7 @@ let syLoading=null;
 function syLoad(){return syLoading||(syLoading=(async()=>{for(const f of['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await libLoad(FBV+f);
   if(!firebase.apps.length)firebase.initializeApp(FB_CFG);SY.db=firebase.firestore();
   firebase.auth().onAuthStateChanged(u=>{SY.unsub.forEach(f=>{try{f()}catch(e){}});SY.unsub=[];SY.user=u||null;SY.err='';
-    if(u){try{SY.pushed=JSON.parse(localStorage.getItem('canto.sync.p.'+u.uid)||'{}')}catch(e){SY.pushed={}}SY.first=localStorage.getItem('canto.sync.uid')!==u.uid;syListen();rcListen()}
+    if(u){try{SY.pushed=JSON.parse(localStorage.getItem('canto.sync.p.'+u.uid)||'{}')}catch(e){SY.pushed={}}SY.first=localStorage.getItem('canto.sync.uid')!==u.uid;syListen();rcListen();if(!sessionStorage.getItem('canto.lib.skip'))setTimeout(libSync,4000)}
     syUI()});
   try{await firebase.auth().getRedirectResult()}catch(e){}})())}
 {const N=$('nav');N.addEventListener('wheel',e=>{if(N.scrollWidth>N.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){N.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
@@ -3253,6 +3256,31 @@ setInterval(seekMarksUI,1000);
     const y0=H*.5,n=wb.length;g.beginPath();for(let i=0;i<n;i++){const x=i/(n-1)*W,y=y0+wb[i]*H*(.35+amp*.4);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
     g.globalAlpha=.06+amp*.12;const gr=g.createRadialGradient(W/2,y0,0,W/2,y0,W*.6);gr.addColorStop(0,'rgba('+col+',.9)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
   waveLoop()}
+
+/* ===== ☁ Biblioteca en tu cuenta: el libro y los audios viajan solos a cada equipo donde entras (privado, dentro de tu Firestore) ===== */
+const LIB={ids:{book:{n:'el libro',k:'book'},soundlib:{n:'los audios',k:'soundlib'}},busy:null,prog:{},paused:false};
+function libCol(){return syBase().collection('lib')}
+function libStat(t){LIB.msg=t||'';try{bkStat(t||'')}catch(e){}const c=$('libBar');if(c){$('libBarW').hidden=!t;c.textContent=t||''}}
+async function libMeta(id){try{const d=await libCol().doc(id).get();return d.exists?d.data():null}catch(e){return null}}
+async function libUp(id){const b=await bkGet(id);if(!b)return;const name=LIB.ids[id].n,meta=await libMeta(id);let k=0;if(meta&&meta.size===b.size&&meta.type===b.type){if(meta.k>=meta.n){return}k=meta.k||0}
+  const n=Math.ceil(b.size/RC_CH),ref=libCol().doc(id);if(!k)await ref.set({n,size:b.size,type:b.type||'',k:0,u:Date.now()});
+  for(;k<n;k++){if(LIB.paused||!SY.user)throw new Error('pausa');const part=new Uint8Array(await b.slice(k*RC_CH,(k+1)*RC_CH).arrayBuffer());await ref.collection('c').doc(String(k)).set({b:firebase.firestore.Blob.fromUint8Array(part)});await ref.update({k:k+1,u:Date.now()});
+    LIB.prog[id]=(k+1)/n;libStat('☁ Subiendo '+name+' a tu cuenta… '+Math.round(100*(k+1)/n)+'% (solo esta vez)')}
+  LIB.prog[id]=1;libStat('');toast('☁ '+name[0].toUpperCase()+name.slice(1)+' ya '+(id==='book'?'está':'están')+' en tu cuenta: '+(id==='book'?'aparecerá':'aparecerán')+' solo'+(id==='book'?'':'s')+' en tu celular y PC')}
+async function libDown(id,meta){const name=LIB.ids[id].n,n=meta.n,ref=libCol().doc(id),parts=[];const key='canto.lib.part.'+id;let saved=[];try{saved=JSON.parse(sessionStorage.getItem(key)||'[]')}catch(e){}
+  for(let k=0;k<n;k++){if(LIB.paused||!SY.user)throw new Error('pausa');const d=await ref.collection('c').doc(String(k)).get();if(!d.exists)throw new Error('falta la parte '+k+' de '+name);parts.push(d.data().b.toUint8Array());LIB.prog[id]=(k+1)/n;libStat('☁ Trayendo '+name+' desde tu cuenta… '+Math.round(100*(k+1)/n)+'%')}
+  const b=new Blob(parts,{type:meta.type||(id==='book'?'application/pdf':'application/zip')});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}await bkSet(id,b);LIB.prog[id]=1;libStat('');
+  toast('✓ '+name[0].toUpperCase()+name.slice(1)+' '+(id==='book'?'llegó':'llegaron')+' desde tu cuenta');try{if(id==='book'){await bkClearIdx();BK.inited=false}if(id==='soundlib')BK.inited=false;if(document.body.classList.contains('v-book')){BK.inited=false;await bkInit()}}catch(e){}try{homeUI()}catch(e){}}
+async function libSync(){if(LIB.busy||!SY.user||!SY.db||!navigator.onLine||LIB.paused)return;LIB.busy=true;
+  try{for(const id of Object.keys(LIB.ids)){let local=null;try{local=await bkGet(id)}catch(e){}const meta=await libMeta(id);
+      if(local&&!(meta&&meta.k>=meta.n&&meta.size===local.size)){if(id==='soundlib'&&local.size>60e6&&!LIB.okBig){LIB.need=id;libAskBig(local.size);continue}await libUp(id)}
+      else if(!local&&meta&&meta.k>=meta.n){await libDown(id,meta)}}}
+  catch(e){console.warn('lib',e);if(e.message!=='pausa'){libStat('');toast('⚠ Se interrumpió la biblioteca en la nube ('+(e.code||e.message)+'). Reintento en un rato.');setTimeout(libSync,60000)}}
+  finally{LIB.busy=false}}
+function libAskBig(size){if($('libAsk'))return;const mb=Math.round(size/1e6);const d=el('div',{id:'libAsk'},el('span',{textContent:'☁ ¿Subo los audios ('+mb+' MB) a tu cuenta? Así aparecen solos en tu celular y PC. Mejor con wifi.'}));
+  const ok=el('button',{type:'button',textContent:'Sí, subir'}),no=el('button',{type:'button',className:'alt',textContent:'Ahora no'});ok.onclick=()=>{LIB.okBig=true;d.remove();libSync()};no.onclick=()=>{d.remove();try{sessionStorage.setItem('canto.lib.skip','1')}catch(e){}};d.append(ok,no);document.body.append(d)}
+$('libPause').onclick=()=>{LIB.paused=!LIB.paused;$('libPause').textContent=LIB.paused?'▶ Seguir':'⏸ Pausar';if(!LIB.paused)libSync()};
+addEventListener('online',()=>{if(SY.user)setTimeout(libSync,3000)});
 /* ===== 🏠 Inicio: hoy te toca ===== */
 const SST={nueva:['🆕','Nueva'],aprendiendo:['📖','Aprendiendo'],lista:['🎯','Lista para clase'],dominada:['🏆','Dominada']};
 function songSt(s){return s.st&&SST[s.st]?s.st:'nueva'}

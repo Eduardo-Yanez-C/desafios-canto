@@ -477,7 +477,7 @@ button.accent.on{background:#fff;color:#14232a}
 #trace{flex:1 1 auto;height:56px;min-width:0;background:rgba(0,0,0,.25);border-radius:12px}
 #dock button.on{background:var(--pink)}
 body.docked main{padding-bottom:210px}
-body.docked #counter{bottom:170px}
+body.pickloop #ball{opacity:0;transition:opacity .2s}body.docked #counter{bottom:170px}
 body.docked.opts main{padding-bottom:520px}body.docked.opts #counter{bottom:440px}
 @media(max-width:700px){#dock .tune{flex-wrap:wrap}#trace{flex-basis:100%}}
 #pName{font-size:13px;opacity:.8;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -499,7 +499,7 @@ body.duo #ball em{display:block}
 .w.vw{text-decoration:underline 4px #1a9e5c;text-underline-offset:6px}
 .w.sung{color:#c6362c}
 .w{transition:color .35s ease,background-color .35s ease,box-shadow .35s ease}.w.curw{color:#fff;background-color:#ff5a4e;background-image:linear-gradient(90deg,rgba(110,0,0,.25) var(--wp,0%),rgba(255,255,255,0) var(--wp,0%));border-radius:8px;box-shadow:0 0 0 4px #ff5a4e,0 6px 16px rgba(255,90,78,.35)}
-#ball.glide{transition:left .12s linear,top .3s ease}
+#ball.glide{transition:left .12s linear,top .3s ease}#ball.pop i{animation:ballPop .3s ease-out,hop .42s ease-in-out .3s infinite alternate}@keyframes ballPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 .ln.kline::after{content:'';position:absolute;left:34px;bottom:5px;height:4px;border-radius:2px;width:calc((100% - 44px) * var(--lp,0));background:linear-gradient(90deg,#ffd23f,#ff5a4e);transition:width .12s linear;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#ball.glide,.ln.kline::after,.w{transition:none}}
 .ln.kline{background:linear-gradient(90deg,#fff1ef,#fff8e1)}
@@ -652,7 +652,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v71</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v72</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -896,7 +896,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 71 · 20 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 72 · 20 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -1650,9 +1650,10 @@ $('aSeek').onchange=()=>{seekTo($('aSeek').value/1000,true);setTimeout(()=>{seek
 addEventListener('pointerup',()=>{if(seeking)setTimeout(()=>{seeking=false},400)});
 /* 🐢 lento con Spotify: cambia sola a tu mp3 o a YouTube en el mismo punto, y vuelve a Spotify al quitar lo lento */
 let RATE_FROM=null;const slowAlt=()=>avail().find(k=>k==='mp3')||avail().find(k=>k==='yt')||null;
-async function srcSwitch(k){const t=mediaTime(),play=isPlaying();pauseAll();srcSel=k;updUI();if(k==='yt')ytSync();
+async function srcSwitch(k){const lt=mediaTime()-altShift(),play=isPlaying();pauseAll();srcSel=k;updUI();if(k==='yt')ytSync();
   for(let i=0;i<60;i++){if(k!=='yt'||ytOk())break;await new Promise(z=>setTimeout(z,100))}
-  try{LOOP.seekT=performance.now()}catch(e){}seekSec(t);if(play&&!isPlaying())$('aPlay').click();updUI()}
+  const s=songs[cur];if(k==='yt'&&s&&s.sp&&s.sp.dur&&!(s.srcSh&&'yt' in s.srcSh)&&ytOk()){const d=(yt.getDuration()||0)-s.sp.dur;s.srcSh=s.srcSh||{};s.srcSh.yt=d>1.5&&d<20?Math.round(d*10)/10:0;touch(cur);if(s.srcSh.yt)toast('🎯 El video de YouTube parte '+s.srcSh.yt.toFixed(1)+' s después: ajusté la letra. Si no calza, usa − / + en ⚙ Opciones')}
+  const t2=Math.max(0,lt+altShift());try{LOOP.seekT=performance.now()}catch(e){}seekSec(t2);if(play&&!isPlaying())$('aPlay').click();updUI();offUI()}
 $('aRate').onchange=async()=>{const r=+$('aRate').value;
   if(srcNow()==='sp'&&r!==1){const alt=slowAlt();if(!alt){$('aRate').value='1';toast('Spotify no deja cambiar la velocidad. Para ir más lento, agrega el YouTube de esta canción: ⚙ Opciones → ＋ Agregar YouTube (o tu mp3).');return}
     RATE_FROM='sp';toast('🐢 Para ir más lento pasé a '+(alt==='yt'?'YouTube':'tu mp3')+' en el mismo punto. Al volver a Normal regresa a Spotify.');await srcSwitch(alt)}
@@ -1722,7 +1723,7 @@ function setCursor(l,i,mode){
   for(let k=0;k<rows.length;k++){rows[k].classList.toggle('kline',k===l);rows[k].querySelectorAll('.w').forEach(w=>{const wi=+w.dataset.i;w.classList.toggle('sung',k<l||(k===l&&wi<i));w.classList.toggle('curw',k===l&&wi===i)})}
   const w=rows[l]&&rows[l].querySelector('.w[data-i="'+i+'"]'),b=$('ball');
   if(w){const sr=$('sheet').getBoundingClientRect(),r=w.getBoundingClientRect();b.style.left=((r.left+r.width/2-sr.left)/scale)+'px';b.style.top=((r.top-sr.top)/scale)+'px';b.hidden=false;b.classList.toggle('listen',mode==='voice');if(mode!=='kara')b.classList.remove('glide')}
-  if(lineChanged&&!touching)goLine(l);
+  if(lineChanged&&!touching&&!selBusy())goLine(l);
 }
 let touching=false;addEventListener('touchstart',()=>{touching=true},{passive:true});addEventListener('touchend',()=>{setTimeout(()=>touching=false,1500)},{passive:true});
 function mediaTime(){const k=srcNow();return k==='mp3'?aud.currentTime:k==='yt'&&ytOk()?(yt.getCurrentTime()||0):k==='sp'?spTime():0}
@@ -1734,8 +1735,9 @@ function times(){const s=songs[cur];return s&&Array.isArray(s.times)?s.times:nul
 function karaAt(t){const T=times();if(!T)return;const L=parse(songs[cur].text);let l=-1;t+=(+songs[cur].off||0);
   for(let k=0;k<T.length;k++)if(T[k]!=null&&T[k]<=t)l=k;if(l<0)return;const words=L[l].words;if(!words.length)return;
   setCursor(l,0,'kara')}
+let kLast={l:-1,x:0,t:0};function selBusy(){try{return !!(LOOP.pick||LOOP.drag)}catch(e){return false}}
 function kSmooth(l,i,wf,f){const row=$('lines').children[l];if(!row)return;row.style.setProperty('--lp',f.toFixed(3));const w=row.querySelector('.w[data-i="'+i+'"]');if(!w)return;w.style.setProperty('--wp',(wf*100).toFixed(1)+'%');
-  const b=$('ball'),sr=$('sheet').getBoundingClientRect(),r=w.getBoundingClientRect();b.classList.add('glide');b.style.left=((r.left+r.width*(.15+.7*wf)-sr.left)/scale)+'px'}
+  const b=$('ball'),sr=$('sheet').getBoundingClientRect(),r=w.getBoundingClientRect();const x=(r.left+r.width*(.15+.7*wf)-sr.left)/scale,now=performance.now(),jump=l!==kLast.l&&Math.abs(l-kLast.l)>1||(l===kLast.l&&x<kLast.x-40);b.classList.toggle('glide',!jump);if(jump){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.style.left=x+'px';kLast={l,x,t:now}}
 function karaPreview(t){if(karaOn&&times())karaAt(t)}
 function karaLoop(){
   kRaf=requestAnimationFrame(karaLoop);
@@ -1746,7 +1748,7 @@ function karaLoop(){
   if(l<0){if(curL!==-1)clearCursor();return}
   let nx=null;for(let k=l+1;k<T.length;k++)if(T[k]!=null){nx=T[k];break}
   const words=L[l].words;if(!words.length)return;
-  const span=Math.min((nx??(T[l]+6))-T[l],8),f=Math.min(.999,(t-T[l])/Math.max(.5,span*.9));
+  const chars=words.reduce((a,w)=>a+w.length+1,0),span=Math.min((nx??(T[l]+6))-T[l],8),sing=Math.max(.8,Math.min(span*.92,chars*.085+.5)),f=Math.min(.999,(t-T[l])/sing);
   const tot=words.reduce((a,w)=>a+w.length+2,0);let acc=0,i=0,prev=0;for(;i<words.length;i++){prev=acc;acc+=words[i].length+2;if(acc/tot>f)break}
   i=Math.min(i,words.length-1);setCursor(l,i,'kara');kSmooth(l,i,Math.max(0,Math.min(1,(f*tot-prev)/Math.max(1,acc-prev))),f);
 }
@@ -1786,8 +1788,8 @@ async function autoSync(quiet){
   finally{autoBusy=false;$('bLrc').disabled=false;karaBtn()}
 }
 $('bLrc').onclick=()=>autoSync(false);
-function offUI(){const s=songs[cur],o=s?(+s.off||0):0;$('offLbl').textContent=o?('Letra '+(o>0?'+':'')+o.toFixed(1)+' s'):'Letra a tiempo'}
-function nudge(d){const s=songs[cur];if(!s)return;s.off=Math.max(-5,Math.min(5,Math.round(((+s.off||0)+d)*10)/10));touch(cur);offUI();toast(d>0?'La letra irá más adelantada':'La letra irá más atrasada')}
+function offUI(){const s=songs[cur],k=srcNow(),o=s?(+s.off||0)-(k&&k!=='sp'&&s.srcSh?(+s.srcSh[k]||0):0):0;$('offLbl').textContent=o?('Letra '+(o>0?'+':'')+o.toFixed(1)+' s'):'Letra a tiempo'}
+function nudge(d){const s=songs[cur];if(!s)return;const k=srcNow();if(k&&k!=='sp'&&s.sp){s.srcSh=s.srcSh||{};s.srcSh[k]=Math.round(((+s.srcSh[k]||0)-d)*10)/10;touch(cur);offUI();try{brMk.k=''}catch(e){}toast((d>0?'La letra irá más adelantada':'La letra irá más atrasada')+' (solo en '+(k==='yt'?'YouTube':'tu mp3')+')');return}s.off=Math.max(-5,Math.min(5,Math.round(((+s.off||0)+d)*10)/10));touch(cur);offUI();toast(d>0?'La letra irá más adelantada':'La letra irá más atrasada')}
 $('bOffP').onclick=()=>nudge(.3);$('bOffM').onclick=()=>nudge(-.3);
 function karaBtn(){const T=times();$('bLrc').textContent=T?'✨ Resincronizar sola':'✨ Sincronizar sola';$('bLrc').classList.toggle('pulse',!T);offUI();$('bKara').hidden=!T;$('bKara').classList.toggle('on',!!T&&karaOn);$('bSync').textContent=T?'⏱ Resincronizar a mano':'⏱ Sincronizar a mano'}
 $('bKara').onclick=()=>{karaOn=!karaOn;if(!karaOn)clearCursor();karaBtn()};
@@ -1984,7 +1986,7 @@ async function spSdkState(){if(!spLocal())return;try{const st=await spPl.getCurr
 async function spWaitDevice(ms){const t=Date.now();while(Date.now()-t<ms){if(spDev)return true;await new Promise(r=>setTimeout(r,150))}return !!spDev}
 let noVox=false;
 const spUri=s=>(noVox&&s.spAlt?s.spAlt.uri:s.sp.uri);
-const altShift=()=>{const s=songs[cur];return s&&noVox&&s.spAlt&&srcNow()==='sp'?(+s.spAlt.shift||0):0};
+const altShift=()=>{const s=songs[cur];if(!s)return 0;const k=srcNow();return (noVox&&s.spAlt&&k==='sp'?(+s.spAlt.shift||0):0)+(k&&k!=='sp'&&s.srcSh?(+s.srcSh[k]||0):0)};
 const lyrT=()=>mediaTime()-altShift();
 async function spPlay(at,uri){
   const s=songs[cur];if(!s||!s.sp)return;const U=uri||spUri(s);
@@ -2539,7 +2541,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 71)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 72)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2764,7 +2766,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=71;
+const APP_V=72;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3038,7 +3040,7 @@ function loopPick(p){LOOP.on=false;LOOP.once=null;LOOP.cmp=false;LOOP.pick=true;
 function selLinesSet(ks){LOOP.r=ks.filter(l=>nwords(l)).map(l=>({a:{l,i:0},b:{l,i:nwords(l)-1}}));selSync()}
 /* tiempos con precisión de palabra (mismo reparto que la bolita del karaoke) */
 function wordT(T,L,l,i,end){let a=T[l],k0=l;while(a==null&&k0>0){k0--;a=T[k0]}if(a==null)a=0;if(k0!==l){i=0;end=false}let nx=null;for(let k=l+1;k<T.length;k++)if(T[k]!=null){nx=T[k];break}
-  const ws=L[l].words;if(end&&i>=ws.length-1)return nx??(a+7);const span=Math.min((nx??a+6)-a,8)*.9,tot=ws.reduce((s,w)=>s+w.length+2,0);let acc=0;for(let j=0;j<i;j++)acc+=ws[j].length+2;if(end)acc+=ws[i].length+2;return a+span*acc/Math.max(1,tot)}
+  const ws=L[l].words;if(end&&i>=ws.length-1)return nx??(a+7);const chars=ws.reduce((s,w)=>s+w.length+1,0),span=Math.max(.8,Math.min(Math.min((nx??a+6)-a,8)*.92,chars*.085+.5)),tot=ws.reduce((s,w)=>s+w.length+2,0);let acc=0;for(let j=0;j<i;j++)acc+=ws[j].length+2;if(end)acc+=ws[i].length+2;return a+span*acc/Math.max(1,tot)}
 function loopSegs(){const T=times();if(!T||!LOOP.r.length)return null;const s=songs[cur],L=parse(s.text),off=+s.off||0,sh=altShift(),out=[];
   [...LOOP.r].sort((x,y)=>wcmp(x.a,y.a)).forEach(x=>{const lastW=x.b.i>=L[x.b.l].words.length-1,a=wordT(T,L,x.a.l,x.a.i,false),b=wordT(T,L,x.b.l,x.b.i,true),g={l1:x.a.l,l2:x.b.l,a:Math.max(0,a-off+sh-.35),b:b-off+sh-(lastW?.3:.12)};const p=out[out.length-1];if(p&&g.a<=p.b+.45){p.b=Math.max(p.b,g.b);p.l2=g.l2}else out.push(g)});return out}
 function needSync(){toast('Para esto, primero pon la letra al ritmo: ⚙ Opciones → ✨ Sincronizar sola')}

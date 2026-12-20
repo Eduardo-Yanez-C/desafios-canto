@@ -27,6 +27,26 @@ h1{font:700 26px/1.05 Sora,sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
 h1 b{color:var(--pink)}
 select{min-height:44px;border-radius:12px;border:0;padding:0 10px;background:var(--paper);color:var(--ink);max-width:260px}
 #status{font-size:13px;opacity:.8}
+#prog{flex:none;white-space:nowrap;font-size:14px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800}
+#prog.hot{background:linear-gradient(90deg,#ff7a3d,#ff5a4e)}#prog+#acct{margin-left:0}
+#pProg>div{max-width:760px;background:#fffaf0}
+.pgTop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 12px}
+.pgCard{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center}
+.pgCard small{display:block;color:#5d6f76;font-weight:700}.pgCard .big{font:800 30px/1.1 Sora,sans-serif;color:#14232a}.pgCard .st{font-size:22px;letter-spacing:2px}
+.pgRing{width:96px;height:96px;margin:4px auto}.pgRing circle{fill:none;stroke-width:10}.pgRing .bg{stroke:#eee}.pgRing .fg{stroke:#ff5a4e;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .6s}
+.pgWeek{display:flex;gap:6px;align-items:flex-end;height:110px;padding:6px 4px 0;background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.pgWeek div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:#5d6f76;font-weight:700}
+.pgWeek i{display:block;width:70%;min-height:3px;border-radius:8px 8px 3px 3px;background:#ffb4ae}.pgWeek .tdy i{background:#ff5a4e}.pgWeek .ok i{background:#1db97a}
+.pgSec{margin:14px 0 6px;font:800 18px Sora,sans-serif;color:#14232a}
+#pProg button{width:auto;margin-top:0;justify-content:center}#pProg .phead button{background:#14232a}.pgSeg{display:flex;gap:6px;flex-wrap:wrap}#pProg .pgSeg button{background:#eef3f5;color:#20313a;font-weight:800;min-width:72px}#pProg .pgSeg button.on{background:#14232a;color:#fff}#pProg .pgBtn{background:#1db97a;color:#fff}#pProg .pgBtn.alt{background:#eef3f5;color:#20313a}.pgSeg button.on{background:#14232a;color:#fff}
+.pgRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pgRow input[type=time]{min-height:44px;border-radius:12px;border:1px solid #cdd8dc;padding:0 10px;font-size:16px}
+.pgBtn{background:#1db97a;color:#fff;font-weight:800}.pgBtn.alt{background:#eef3f5;color:#20313a}
+.rkList{display:flex;flex-direction:column;gap:6px}.rk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.rk .n{width:28px;font:800 18px Sora,sans-serif;text-align:center}.rk img,.rk .av{width:36px;height:36px;border-radius:50%;background:#ffd23f;display:flex;align-items:center;justify-content:center;font-weight:800}
+.rk b{flex:1}.rk .tm{font-weight:800}.rk.me{outline:2px solid #ff5a4e}
+.pgCheer{background:linear-gradient(90deg,#fff1c2,#ffe1e5);border-radius:14px;padding:10px 14px;font-weight:700;color:#5a2a10}
+.cfx{position:fixed;z-index:99;font-size:28px;pointer-events:none;top:40%;left:50%}
+@media (max-width:600px){.pgTop{grid-template-columns:1fr 1fr}.pgTop .pgCard:first-child{grid-column:1/3}#prog{padding:0 9px;font-size:12px}}
 #acct{flex:none;white-space:nowrap;font-size:13px;margin-left:auto;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:800;display:flex;align-items:center;gap:6px}
 #acct img{width:28px;height:28px;border-radius:50%;display:block}#acct.me{padding:0;width:36px;min-width:36px;justify-content:center;background:transparent;box-shadow:0 0 0 2px #1db97a}#acct.me.warn{box-shadow:0 0 0 2px #ff5a4e}#acct.me.busy{box-shadow:0 0 0 2px #ffd23f}#acct.me img{width:32px;height:32px}#acct.ok{background:rgba(29,185,122,.25)}#acct.warn{background:rgba(255,90,78,.3)}
 #acct:not([hidden])+#awake{margin-left:0}
@@ -535,7 +555,7 @@ body:not(.hasSp) .spOnly{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* tablet/PC medianos: todo en una sola línea */
 @media (min-width:601px){header{flex-wrap:nowrap}header>#nav{flex:0 .15 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}header>#nav::-webkit-scrollbar{display:none}#nav button{white-space:nowrap;flex:none}header>select{flex:0 4 240px;min-width:90px}header>h1{flex:none}header>button{flex:none}}
-@media (min-width:601px) and (max-width:979px){header{flex-wrap:wrap}header>#nav{order:5;flex-basis:100%}}
+@media (min-width:601px) and (max-width:1023px){header{flex-wrap:wrap}header>#nav{order:5;flex-basis:100%}}
 @media (min-width:601px) and (max-width:1279px){header{gap:8px;padding:10px 10px 4px}#nav button{padding:0 10px}header>#status{display:none}#awake{width:40px;min-width:40px;padding:0;justify-content:center;font-size:18px}#awake .lb{display:none}}
 /* celular vertical: cabecera compacta, pestañas en una fila deslizable */
 @media (max-width:600px){header{gap:6px;padding:8px 10px 2px}header h1{font-size:26px;margin:0}
@@ -547,10 +567,10 @@ body:not(.hasSp) .spOnly{display:none!important}
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v59</span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v60</span></h1>
   <nav id="nav"><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">Respirar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
-  <div id="status">Cargando…</div><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
+  <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
 </header>
 <div id="needChrome" hidden><b>⚠ Estás dentro de otra app.</b> Aquí no funcionan la música de Spotify ni el reconocimiento de tu voz. Ábrela en <b>Google Chrome</b>: <span id="ncUrl">eduardo-yanez-c.github.io/desafios-canto</span> <button id="ncCopy" type="button">Copiar enlace</button></div>
 <div id="tools"><div>
@@ -723,6 +743,24 @@ body:not(.hasSp) .spOnly{display:none!important}
     <button class="big out" id="acBye" type="button">Cerrar sesión en este equipo</button>
     <p><small>Si cierras sesión, lo que ya está en este equipo se queda aquí.</small></p></div>
 </div></div>
+<div class="pop" id="pProg"><div>
+  <div class="phead"><h3>🏆 Mi progreso</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <div class="pgCheer" id="pgCheer"></div>
+  <div class="pgTop">
+    <div class="pgCard"><small>Hoy</small><svg class="pgRing" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="pgRingFg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/><text x="50" y="48" text-anchor="middle" font-size="22" font-weight="800" fill="#14232a" id="pgMin">0</text><text x="50" y="66" text-anchor="middle" font-size="11" fill="#5d6f76" id="pgGoalT">de 15 min</text></svg><div class="st" id="pgStars">☆☆☆</div></div>
+    <div class="pgCard"><small>Racha</small><div class="big" id="pgStreak">🔥 0</div><small id="pgBest">días seguidos</small></div>
+    <div class="pgCard"><small>Esta semana</small><div class="big" id="pgWeekT">0 min</div><small id="pgTot">Total: 0 h</small></div>
+  </div>
+  <div class="pgWeek" id="pgWeek"></div>
+  <div class="pgSec">🎯 Mi meta diaria</div>
+  <div class="pgSeg" id="pgGoal"></div>
+  <div class="pgSec">🔔 Recordatorio diario</div>
+  <div class="pgRow"><input type="time" id="pgTime" value="19:00" aria-label="Hora del recordatorio"><button class="pgBtn" id="pgCal" type="button">📅 Crear recordatorio en mi calendario</button></div>
+  <p style="margin:6px 0 0;color:#5d6f76;font-size:13px">Se abre Google Calendar con un evento diario "🎤 Practicar canto": tócale Guardar y tu celular y tablet te avisarán todos los días.</p>
+  <div class="pgSec">🏅 Ranking de la semana</div>
+  <div id="pgRank"></div>
+  <div class="pgRow" style="margin-top:8px"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="pgRankOn" checked> Aparecer en el ranking (nombre, foto y minutos)</label><button class="pgBtn alt" id="pgInv" type="button">📨 Invitar a un amigo</button></div>
+</div></div>
 <div class="pop" id="pMore"><div style="max-width:420px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <button id="bEdit">✏️ Editar la letra o el título</button>
@@ -731,7 +769,7 @@ body:not(.hasSp) .spOnly{display:none!important}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 59 · 19 dic</p>
+  <p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 60 · 19 dic</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2326,7 +2364,7 @@ function bkNoteEd(fx,fy,k,m){document.querySelectorAll('.noteEd').forEach(x=>x.r
   if(m)row.prepend(el('button',{type:'button',className:'del',textContent:'🗑 Borrar',onclick:()=>{bkDelNote(m);close()}}));row.append(ok);
   ed.append(title,ta,row);$('bkHot').append(ed);setTimeout(()=>ta.focus({preventScroll:true}),40)}
 async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
-  L.push('INFORME LIBRO (versión 59)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
+  L.push('INFORME LIBRO (versión 60)','Páginas leídas: '+BK.done.size+' de '+N,'Audios en el ZIP: '+BK.tracks.length);
   const ex=BK.tracks.slice(0,25).map(t=>t.name);L.push('Primeros nombres del ZIP:',...ex.map(x=>'  '+x));
   const sm=BK.tracks.length?BK.tracks.filter((t,i)=>i%Math.max(1,Math.floor(BK.tracks.length/15))===0).map(t=>t.name):[];L.push('Muestra a lo largo del ZIP:',...sm.map(x=>'  '+x));
   let withBtn=0,cand=[];const RX=/(audio|ejemplo|pista|track|cd|sonido|sound|ejercicio|escucha|♪|🎵)/i;
@@ -2551,7 +2589,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=59;
+const APP_V=60;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -2560,7 +2598,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navig
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}
 /* ===== ☁ Cuenta con Google y sincronización entre equipos (Firebase, proyecto de Eduardo) ===== */
 const FB_CFG={apiKey:"AIzaSyDxaaSbZyE8paKstG-QKBLE_h6QsL-zoGE",authDomain:"canto-84cc5.firebaseapp.com",projectId:"canto-84cc5",storageBucket:"canto-84cc5.firebasestorage.app",messagingSenderId:"589804730345",appId:"1:589804730345:web:c895b6b5f1fe424dd57d78"};
-const FBV='lib/firebase-13.5.1/',SY_KEYS=['canto.clases','canto.book.notes','canto.book.man','canto.book.rib','canto.book.tpl'],SY_OK=!!FB_CFG&&(ON_PAGES||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+const FBV='lib/firebase-13.5.1/',SY_KEYS=['canto.clases','canto.book.notes','canto.book.man','canto.book.rib','canto.book.tpl','canto.stats'],SY_OK=!!FB_CFG&&(ON_PAGES||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
 const SY={user:null,db:null,unsub:[],t:{},pushed:{},applying:false,first:false,last:0,err:''};
 try{SY.t=JSON.parse(localStorage.getItem('canto.sync.t')||'{}')}catch(e){}
 const _lsSet=Storage.prototype.setItem,_lsRm=Storage.prototype.removeItem,kid=k=>k.replace(/\./g,'_');
@@ -2587,15 +2625,19 @@ function syRefresh(k){try{
   if(k==='canto.book.notes'){BKN=JSON.parse(localStorage.getItem(k)||'{}');if(BK.doc)bkInkRender()}
   if(k==='canto.book.man'){BKMAN=JSON.parse(localStorage.getItem(k)||'{}');if(BK.doc&&BK.curD)bkHot(BK.curD)}
   if(k==='canto.book.tpl'){const t=JSON.parse(localStorage.getItem(k)||'null');BKTPL=t&&t.g===3?t:null}
-  if(k==='canto.book.rib')bkRibRender()}catch(e){console.warn('syRefresh',k,e)}}
+  if(k==='canto.book.rib')bkRibRender();if(k==='canto.stats'){try{const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.d)Object.assign(ST,o)}catch(e){}progUI()}}catch(e){console.warn('syRefresh',k,e)}}
 function syMergeCls(ls,rs,preferR){let L={list:[]},Rm={list:[]};try{L=JSON.parse(ls||'{"list":[]}')}catch(e){}try{Rm=JSON.parse(rs||'{"list":[]}')}catch(e){}
   const gone=new Set([...(L.gone||[]),...(Rm.gone||[])]),m=new Map();(L.list||[]).forEach(c=>m.set(c.id,c));(Rm.list||[]).forEach(c=>{if(!m.has(c.id)||preferR)m.set(c.id,c)});
   const out=preferR?Object.assign({},L,Rm):Object.assign({},Rm,L);out.list=[...m.values()].filter(c=>!gone.has(c.id));out.gone=[...gone];return JSON.stringify(out)}
+function syMergeStats(ls,rs,preferR){let L={d:{}},Rm={d:{}};try{L=JSON.parse(ls||'{"d":{}}')}catch(e){}try{Rm=JSON.parse(rs||'{"d":{}}')}catch(e){}
+  const out=preferR?Object.assign({},L,Rm):Object.assign({},Rm,L);out.d={};for(const src of[L.d||{},Rm.d||{}])for(const day in src){out.d[day]=out.d[day]||{};for(const dv in src[day])out.d[day][dv]=Math.max(out.d[day][dv]||0,+src[day][dv]||0)}
+  out.cel={};for(const src of[L.cel||{},Rm.cel||{}])for(const day in src)out.cel[day]=[...new Set([...(out.cel[day]||[]),...src[day]])];return JSON.stringify(out)}
 function syMergeObj(ls,rs){let L={},Rm={};try{L=JSON.parse(ls||'{}')||{}}catch(e){}try{Rm=JSON.parse(rs||'{}')||{}}catch(e){}if(typeof L!=='object'||typeof Rm!=='object'||Array.isArray(L))return rs;return JSON.stringify(Object.assign({},L,Rm))}
 function syListen(){const base=syBase();let kvFirst=true,sgFirst=true;
   SY.unsub.push(base.collection('kv').onSnapshot(snap=>{const seen=new Set();
     snap.docChanges().forEach(ch=>{if(ch.doc.metadata.hasPendingWrites)return;const k=SY_KEYS.find(x=>kid(x)===ch.doc.id);if(!k)return;seen.add(k);const d=ch.doc.data()||{},lv=localStorage.getItem(k),lt=SY.t[k]||0;
       if(lv===d.v){SY.t[k]=Math.max(lt,d.t||0);return}
+      if(k==='canto.stats'){const mv=syMergeStats(lv,d.v,(d.t||0)>lt);SY.t[k]=Math.max(lt,d.t||0);syApply(k,mv);if(mv!==d.v){SY.t[k]=Date.now();syQ.add(k)}return}
       if(k===LC){const pref=SY.first||(d.t||0)>lt,mv=syMergeCls(lv,d.v,pref);SY.t[k]=Math.max(lt,d.t||0);syApply(k,mv);if(mv!==d.v){SY.t[k]=Date.now();syQ.add(k)}return}
       if(SY.first&&lv!=null&&(k==='canto.book.notes'||k==='canto.book.man')){const mv=syMergeObj(lv,d.v);SY.t[k]=d.t||0;syApply(k,mv);if(mv!==d.v){SY.t[k]=Date.now();syQ.add(k)}return}
       if(SY.first||(d.t||0)>lt){SY.t[k]=d.t||0;syApply(k,d.v)}else syQ.add(k)});
@@ -2633,6 +2675,75 @@ $('acNow').onclick=()=>{if(!SY.user)return;syQ.add('songs');SY_KEYS.forEach(k=>{
 $('acBye').onclick=async()=>{try{await firebase.auth().signOut();toast('Sesión cerrada en este equipo')}catch(e){}};
 addEventListener('online',()=>{if(SY.user&&syQ.size)syFlush()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SY.user&&syQ.size)syFlush()});
+/* ===== 🏆 Progreso: tiempo de práctica, estrellas, racha, meta, ranking, recordatorio y ánimo ===== */
+const STK='canto.stats';let ST={d:{},goal:15,rank:true,cel:{}};try{const o=JSON.parse(localStorage.getItem(STK)||'null');if(o&&o.d)ST=Object.assign(ST,o)}catch(e){}
+let DEV='';try{DEV=localStorage.getItem('canto.devid')||'';if(!DEV){DEV=Math.random().toString(36).slice(2,8);_lsSet.call(localStorage,'canto.devid',DEV)}}catch(e){DEV='x'}
+const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daySecs=k=>Object.values(ST.d[k]||{}).reduce((a,b)=>a+(+b||0),0);
+const starsOf=sec=>{const g=ST.goal*60;return sec>=g?3:sec>=g*2/3?2:sec>=g/3?1:0};
+function weekStart(d){d=new Date(d||new Date());const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);d.setHours(0,0,0,0);return d}
+const weekId=()=>dkey(weekStart());
+function weekSecs(){const s=weekStart();let t=0;for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);t+=daySecs(dkey(d))}return t}
+function streak(){let n=0;const d=new Date();if(starsOf(daySecs(dkey(d)))<1)d.setDate(d.getDate()-1);while(starsOf(daySecs(dkey(d)))>=1){n++;d.setDate(d.getDate()-1)}return n}
+function bestStreak(){const ks=Object.keys(ST.d).filter(k=>starsOf(daySecs(k))>=1).sort();let b=0,c=0,prev=null;ks.forEach(k=>{const t=new Date(k+'T12:00');if(prev&&(t-prev)/864e5<1.5)c++;else c=1;b=Math.max(b,c);prev=t});return b}
+const totSecs=()=>Object.keys(ST.d).reduce((a,k)=>a+daySecs(k),0);
+const fmtM=sec=>{const m=Math.floor(sec/60);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+function stSave(){try{localStorage.setItem(STK,JSON.stringify(ST))}catch(e){}}
+function practicing(){if(document.visibilityState!=='visible')return false;try{return(!$('dock').hidden&&isPlaying())||voiceOn||tOn||bRun||holding||(BK.aud&&!BK.aud.paused)||ND.on}catch(e){return false}}
+const CHEER=['Cada minuto cuenta: tu voz se entrena como un músculo 💪','¡Vas muy bien! La constancia gana a la intensidad 🌱','Respira profundo, suelta los hombros y disfruta 🎶','Hoy es un gran día para cantar 🎤','Tu yo del próximo mes te lo va a agradecer ✨','Pequeños pasos todos los días = grandes cambios 🚀','Canta con gusto: la técnica llega con la práctica 🎵'];
+function cheer(){const k=dkey(),s=daySecs(k),st=streak(),left=Math.max(0,ST.goal*60-s);
+  if(s>=ST.goal*60)return '🎉 ¡Meta de hoy cumplida! '+(st>1?'Llevas '+st+' días seguidos 🔥':'Mañana sigues tu racha 🔥');
+  if(s===0&&st>0)return '🔥 Llevas '+st+(st===1?' día':' días')+' seguidos. ¡Practica hoy para no perder tu racha!';
+  if(s>0)return '¡Bien! Te faltan '+Math.ceil(left/60)+' min para tu meta de hoy ⭐';
+  return CHEER[new Date().getDate()%CHEER.length]}
+function confetti(){const E=['⭐','🎉','🎵','✨','🔥','🎤'];for(let i=0;i<26;i++){const c=el('div',{className:'cfx',textContent:E[i%E.length]});document.body.append(c);const a=Math.random()*Math.PI*2,r=140+Math.random()*220;
+  c.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r-80}px)) scale(1.2) rotate(${(Math.random()-.5)*360}deg)`,opacity:0}],{duration:1400+Math.random()*600,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>c.remove()}}
+function celebrate(k,id,msg,big){ST.cel[k]=ST.cel[k]||[];if(ST.cel[k].includes(id))return;ST.cel[k].push(id);stSave();toast(msg);if(big)confetti()}
+function progUI(){const k=dkey(),s=daySecs(k),n=starsOf(s),st=streak(),P=$('prog');P.textContent='🔥'+st+' '+'⭐'.repeat(Math.max(1,n)).replace(/^⭐$/,n?'⭐':'☆');P.textContent='🔥'+st+' ⭐'+n;P.classList.toggle('hot',st>0&&n>=1);
+  P.title='Hoy: '+fmtM(s)+' de '+ST.goal+' min · racha '+st+' días';
+  if(!$('pProg').classList.contains('open'))return;
+  $('pgCheer').textContent=cheer();$('pgMin').textContent=Math.floor(s/60);$('pgGoalT').textContent='de '+ST.goal+' min';$('pgRingFg').style.strokeDashoffset=264*(1-Math.min(1,s/(ST.goal*60)));
+  $('pgStars').textContent='⭐'.repeat(n)+'☆'.repeat(3-n);$('pgStreak').textContent='🔥 '+st;$('pgBest').textContent=(st===1?'día seguido':'días seguidos')+' · mejor: '+Math.max(st,bestStreak());
+  $('pgWeekT').textContent=fmtM(weekSecs());$('pgTot').textContent='Total: '+fmtM(totSecs());
+  const W=$('pgWeek'),ws=weekStart(),mx=Math.max(ST.goal*60,...[0,1,2,3,4,5,6].map(i=>{const d=new Date(ws);d.setDate(ws.getDate()+i);return daySecs(dkey(d))}));W.replaceChildren();
+  ['L','M','M','J','V','S','D'].forEach((n2,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const kk=dkey(d),sc=daySecs(kk),c=el('div',{className:(kk===k?'tdy ':'')+(starsOf(sc)>=3?'ok':'')});const bar=el('i');bar.style.height=Math.max(3,Math.round(80*sc/mx))+'px';
+    c.append(el('span',{textContent:starsOf(sc)?'⭐'.repeat(starsOf(sc)):''}),bar,el('span',{textContent:n2}));c.title=fmtM(sc);W.append(c)});
+  const G=$('pgGoal');G.replaceChildren();[10,15,20,30,45].forEach(m=>{const b=el('button',{type:'button',className:m===ST.goal?'on':'',textContent:m+' min'});b.onclick=()=>{ST.goal=m;stSave();progUI();rkPush(true)};G.append(b)});
+  $('pgRankOn').checked=ST.rank!==false}
+let stAcc=0,stLast=performance.now();
+setInterval(()=>{const now=performance.now(),dt=Math.min(5,(now-stLast)/1000);stLast=now;if(!practicing())return;stAcc+=dt;if(stAcc<5)return;const add=Math.round(stAcc);stAcc-=add;
+  const k=dkey();ST.d[k]=ST.d[k]||{};ST.d[k][DEV]=(ST.d[k][DEV]||0)+add;const s=daySecs(k),n=starsOf(s),st=streak();
+  if(s>=60)celebrate(k,'m1','💪 ¡Arrancaste! Ya llevas 1 minuto practicando');
+  if(n>=1)celebrate(k,'s1',st>1?'🔥 ¡'+st+' días seguidos! Primera estrella de hoy ⭐':'⭐ ¡Primera estrella de hoy!',st>1);
+  if(n>=2)celebrate(k,'s2','⭐⭐ ¡Dos estrellas! Ya vas por la mitad larga');
+  if(n>=3)celebrate(k,'s3','🎉 ⭐⭐⭐ ¡Meta del día cumplida! Eres un crack',true);
+  stSave();progUI();rkTick()},1000);
+let rkLast=0;function rkTick(){if(Date.now()-rkLast>60000)rkPush()}
+async function rkPush(force){try{if(!SY.user||!SY.db)return;rkLast=Date.now();const u=SY.user,ref=SY.db.collection('board').doc(u.uid);
+  if(ST.rank===false){await ref.set({hidden:true,wk:'',t:Date.now()});return}
+  await ref.set({name:(u.displayName||'Cantante').split(' ')[0],photo:u.photoURL||'',wk:weekId(),ws:weekSecs(),st:streak(),tot:totSecs(),t:Date.now()})}catch(e){if(force)console.warn('rank',e)}}
+async function rkLoad(){const B=$('pgRank');if(!SY_OK){B.innerHTML='<p style="color:#5d6f76">El ranking funciona en la app completa (Chrome).</p>';return}
+  if(!SY.user){B.replaceChildren(el('p',{style:'color:#5d6f76',textContent:'Entra con tu cuenta (☁ arriba) para competir con tus amigos.'}));return}
+  B.replaceChildren(el('p',{style:'color:#5d6f76',textContent:'Cargando ranking…'}));await rkPush(true);
+  try{const q=await SY.db.collection('board').where('wk','==',weekId()).get();const rows=[];q.forEach(d=>{const x=d.data();if(!x.hidden)rows.push({id:d.id,...x})});rows.sort((a,b)=>(b.ws||0)-(a.ws||0));
+    const L=el('div',{className:'rkList'});rows.slice(0,30).forEach((r,i)=>{const row=el('div',{className:'rk'+(r.id===SY.user.uid?' me':'')});const md=['🥇','🥈','🥉'][i]||String(i+1);
+      row.append(el('span',{className:'n',textContent:md}));if(r.photo){const im=el('img',{alt:'',src:r.photo,referrerPolicy:'no-referrer'});row.append(im)}else row.append(el('span',{className:'av',textContent:(r.name||'?')[0]}));
+      row.append(el('b',{textContent:r.name||'Cantante'}),el('span',{textContent:'🔥'+(r.st||0)}),el('span',{className:'tm',textContent:fmtM(r.ws||0)}));L.append(row)});
+    if(!rows.length)L.append(el('p',{textContent:'Aún nadie practica esta semana. ¡Sé el primero!'}));
+    if(rows.length===1)L.append(el('p',{style:'color:#5d6f76;font-size:13px',textContent:'Invita a tus compañeros de canto para competir 👇'}));B.replaceChildren(L)}
+  catch(e){console.warn(e);B.replaceChildren(el('p',{style:'color:#b81d33',textContent:'⚠ Falta activar el ranking en Firebase (reglas nuevas). Pídeselo a Claude.'}))}}
+$('prog').onclick=()=>{openPop('pProg');progUI();rkLoad()};
+$('pgRankOn').onchange=()=>{ST.rank=$('pgRankOn').checked;stSave();rkLoad()};
+$('pgInv').onclick=async()=>{const url='https://eduardo-yanez-c.github.io/desafios-canto/',txt='¡Practiquemos canto juntos! Entra con tu Google y compite conmigo en el ranking 🎤';
+  try{if(navigator.share){await navigator.share({title:'Canto',text:txt,url});return}}catch(e){return}try{await navigator.clipboard.writeText(txt+' '+url);toast('Enlace copiado ✓ Pégalo en WhatsApp')}catch(e){toast(url)}};
+try{const t=localStorage.getItem('canto.remind');if(t)$('pgTime').value=t}catch(e){}
+$('pgCal').onclick=()=>{const tm=$('pgTime').value||'19:00';try{localStorage.setItem('canto.remind',tm)}catch(e){}const [h,m]=tm.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<new Date())d.setDate(d.getDate()+1);
+  const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00',e=new Date(d.getTime()+ST.goal*60000);
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+  const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🎤 Practicar canto ('+ST.goal+' min)')+'&details='+encodeURIComponent('Abre tu app: https://eduardo-yanez-c.github.io/desafios-canto/\nCuida tu racha 🔥')+'&dates='+f(d)+'/'+f(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+(tz?'&ctz='+encodeURIComponent(tz):'');
+  open(u,'_blank','noopener')};
+progUI();setTimeout(()=>{const k=dkey();if(daySecs(k)<60&&streak()>0)toast('🔥 Llevas '+streak()+' días seguidos. ¡Practica hoy para mantener tu racha!')},4000);
+
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 
 }

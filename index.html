@@ -632,7 +632,7 @@ button.xc{aspect-ratio:1/1;min-width:0;display:inline-flex!important;align-items
 .bdgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.bdg{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08);font-size:11px;font-weight:700;color:#20313a;line-height:1.25}.bdg i{display:block;font-size:30px;font-style:normal;margin-bottom:4px;filter:grayscale(1);opacity:.35}.bdg.on i{filter:none;opacity:1;animation:bdgPop .5s}.bdg.on{background:linear-gradient(180deg,#fff8e1,#fff)}.bdg small{display:block;color:#5d6f76;font-weight:600;font-size:10px}@keyframes bdgPop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
 body.phon .w .vo{color:#d9480f;font-weight:800}body.phon .w .vc{color:#1d5fbf;font-weight:800}body.phon .w .cd{text-decoration:underline wavy #8e5bd6;text-underline-offset:4px}
 #walk{position:fixed;inset:0;z-index:70;background:#07181e;color:#fff;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 16px 16px}#walk[hidden]{display:none}#walk .wkTop{display:flex;justify-content:space-between;align-items:center;gap:10px}#walk .wkTop b{font:800 18px Sora,sans-serif;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#walk .wkX{width:52px;height:52px;min-height:52px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;padding:0;flex:none}#walk .wkMid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:0}#walk .wkNow{font:800 clamp(26px,6vw,46px)/1.25 Sora,sans-serif;color:#ffd98a}#walk .wkNext{font-size:clamp(16px,3.4vw,24px);opacity:.55}#walk .wkBtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}#walk .wkBtns button{min-height:86px;border-radius:22px;font:800 20px Sora,sans-serif;background:rgba(255,255,255,.12);color:#fff}#walk .wkBtns .pp{background:#ff5a4e;grid-column:1/-1;min-height:110px;font-size:30px}#walk .wkTime{opacity:.7;font-weight:700}#walk .wkMic{font-size:14px;opacity:.75}
-#tour{position:fixed;inset:0;z-index:150;pointer-events:none}#tour .spot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 0 4px #ffd23f;transition:all .45s cubic-bezier(.4,0,.2,1);pointer-events:none}#tour .bub{position:absolute;max-width:min(380px,calc(100vw - 24px));background:#fff;color:#14232a;border-radius:18px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4);pointer-events:auto;transition:all .45s cubic-bezier(.4,0,.2,1)}#tour .bub h4{margin:0 0 4px;font:800 18px Sora,sans-serif}#tour .bub p{margin:0 0 10px;font-size:14px;line-height:1.4}#tour .bub .r{display:flex;gap:8px;justify-content:flex-end;align-items:center}#tour .bub .r small{margin-right:auto;color:#5d6f76;font-weight:700}#tour .bub button{width:auto;min-height:38px;padding:0 14px}#tour .bub .go{background:#14232a;color:#fff;font-weight:800}
+#tour{position:fixed;inset:0;z-index:150;pointer-events:none}#tour .spot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 0 4px #ffd23f;transition:all .45s cubic-bezier(.4,0,.2,1);pointer-events:none}#tour .bub{position:absolute;max-width:min(380px,calc(100vw - 24px));background:#fff;color:#14232a;border-radius:18px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.4);pointer-events:auto;transition:all .45s cubic-bezier(.4,0,.2,1)}#tour .bub h4{margin:0 0 4px;font:800 18px Sora,sans-serif}#tour .bub p{margin:0 0 10px;font-size:14px;line-height:1.4}#tour .bub .r{display:flex;gap:8px;justify-content:flex-end;align-items:center}#tour .bub .r small{margin-right:auto;color:#5d6f76;font-weight:700}#tour .bub .r button:not(.go){background:#eef3f5;color:#20313a;font-weight:700}#tour .bub button{width:auto;min-height:38px;padding:0 14px}#tour .bub .go{background:#14232a;color:#fff;font-weight:800}
 .holdBox{background:#f4f7f8;border-radius:14px;padding:12px;margin-top:14px}.holdBox .big{font:800 44px Sora,sans-serif;color:#2fa8e0;text-align:center}.holdBox .bar{height:10px;border-radius:5px;background:#e4ebee;overflow:hidden}.holdBox .bar i{display:block;height:100%;background:linear-gradient(90deg,#1db97a,#2fa8e0);width:0}
 .prRow{display:flex;align-items:center;gap:10px;margin:6px 0}.prRow .l{width:70px;font-weight:800;color:#5d6f76}.prRow .bar{flex:1;height:22px;background:#eef3f5;border-radius:8px;position:relative;overflow:hidden}.prRow .bar i{position:absolute;top:0;bottom:0;border-radius:8px}.prRow .bar .mid{left:50%;width:2px;background:#14232a;opacity:.3}.prRow .v{width:120px;font-weight:800;font-size:13px}
 #pProf>div{max-width:640px;background:#fffaf0}#pProf button{width:auto;margin-top:0;justify-content:center}#pProf .phead button{background:#14232a}
@@ -924,11 +924,39 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
 @keyframes secTagA{0%{opacity:0;transform:translateY(6px) scale(.9)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
 #songMap span.secHit{animation:secHit .5s ease-out}@keyframes secHit{40%{transform:scale(1.12);filter:brightness(1.2)}}
 @media (prefers-reduced-motion:reduce){#lines .secFl{animation-duration:3s}}
+/* v91 · ajustes */
+#bkPgPill .pdfN{font-size:11px;opacity:.7;font-weight:700}#bkPgPill .pgFix{min-height:0;width:28px;height:28px;padding:0;margin-left:6px;justify-content:center;border-radius:50%;background:#14232a;color:#fff;font-size:14px}
+#bkPins .pin.pinHit{animation:pinHit 1.1s ease-out 3;z-index:5}@keyframes pinHit{0%{box-shadow:0 0 0 0 rgba(255,90,78,.8);transform:scale(1)}40%{transform:scale(1.5)}100%{box-shadow:0 0 0 26px rgba(255,90,78,0);transform:scale(1)}}
+.bkQLinks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.bkQLinks button{min-height:34px;font-size:13px;font-weight:700;border-radius:999px;background:#e8f3fb;color:#14526e;white-space:normal;text-align:left}
+#bkAch{position:fixed;left:50%;top:42%;z-index:160;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;background:linear-gradient(135deg,#fff,#fff7e0);color:#14232a;border-radius:26px;padding:22px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);min-width:260px;max-width:90vw}
+#bkAch.on{animation:achIn 4.2s cubic-bezier(.2,1.4,.4,1) forwards}@keyframes achIn{0%{opacity:0;transform:translate(-50%,-40%) scale(.5)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}20%{transform:translate(-50%,-50%) scale(1)}85%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.9)}}
+#bkAch .achM{width:86px;height:86px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe680,#ffb347);box-shadow:0 0 0 6px rgba(255,179,71,.3),0 10px 24px rgba(255,159,28,.5);animation:achSpin 1.2s ease-out}
+#bkAch .achM i{font-style:normal;font-size:44px}@keyframes achSpin{from{transform:rotateY(540deg) scale(.4)}to{transform:none}}
+#bkAch b{display:block;font:800 22px Sora,sans-serif}#bkAch small{display:block;margin-top:4px;color:#5d6f76;font-size:14px}
+.hmTkSum{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin:6px 0}.hmTkSum>div:first-child{flex:none}.hmTkSum small{display:block;opacity:.75;font-size:12px}.hmTkSum .hmTkBar{flex:1}
+.hmTkBar{height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.hmTkBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1db97a,#8be0b5);border-radius:4px;transition:width .7s}
+.hmTkP{grid-column:2/-1;flex-basis:100%;display:flex;align-items:center;gap:8px}.hmTkP .hmTkBar{flex:1}.hmTkP small{opacity:.75;font-size:12px;white-space:nowrap}.hmTask{flex-wrap:wrap}
+body.docked main{padding-bottom:calc(var(--dockH,210px) + 24px)}body.docked.opts main{padding-bottom:calc(var(--dockH,520px) + 24px)}html{scroll-padding-bottom:calc(var(--dockH,0px) + 20px)}
+body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #counter{bottom:calc(var(--dockH,440px) + 10px)}
+.plNav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.plNav b{font:800 20px Sora,sans-serif}.pop .bx .plNav button{width:44px;margin:0;justify-content:center;background:#eef3f5;color:#20313a}
+.plCard{border:2px solid #e3ecee;border-radius:16px;padding:12px 14px;margin-bottom:10px}.plCard h4{margin:0 0 8px;font:800 17px Sora,sans-serif}
+.plSlots{display:flex;gap:8px;flex-wrap:wrap}.plSlot{flex:1 1 70px;border-radius:14px;border:2px dashed #cfdde1;padding:8px;text-align:center}.plSlot i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:#eef3f5;font-style:normal;font-weight:800}.plSlot small{font-size:12px;color:#5d6f76}
+.plSlot.on{border:2px solid #1db97a;background:#e8f9f0}.plSlot.on i{background:#1db97a;color:#fff}.plSlot.extra{border-color:#8e5bd6}
+.plNote{margin:8px 0 0;font-size:14px;color:#20313a}
+.plPay{border-radius:12px;padding:10px 12px;margin-bottom:8px}.plPay b{display:block;font-size:17px}.plPay small{color:#5d6f76}.plPay.ok{background:#e8f9f0}.plPay.part{background:#fff6e0}.plPay.no{background:#ffecea}
+.plRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #eef3f5}.pop .bx .plRow .plDel{width:auto;margin:0;min-height:34px;background:#ffecea;color:#c0392b}
+.plForm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.plForm input,.plCfg input{min-height:42px;border-radius:10px;border:1px solid #ccd;padding:0 10px;font:inherit}.plForm input[type=number]{width:120px}.plForm input[type=text]{flex:1 1 160px}
+.pop .bx .plForm .plAdd{width:auto;margin:0;background:#1db97a;color:#fff;font-weight:800;flex:1 1 100%;justify-content:center}
+.plCfg label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;margin:6px 0}.plCfg input{width:140px}
+#nbTabs .plBtn{background:#8e5bd6;color:#fff}
+/* v91 · teclado del rango legible en celular, pestañas de Entrenar en una fila */
+.rgKbW{overflow-x:auto;scrollbar-width:thin;margin:12px 0;-webkit-overflow-scrolling:touch}.rgKbW .rgKb{margin:0}
+@media (max-width:600px){.rgKbW .rgKb{width:640px;height:110px}#vBreath .trNav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#vBreath .trNav::-webkit-scrollbar{display:none}#vBreath .trNav button{flex:none}}
 </style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v90 <small>202612201824</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v91 <small>202612210932</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1311,6 +1339,11 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <div class="rmGrid"><button data-cmd="anterior" type="button">⏮ Verso anterior</button><button data-cmd="siguiente" type="button">⏭ Verso siguiente</button><button data-cmd="repetir" type="button">🔁 Repetir verso</button><button data-cmd="desde el principio" type="button">⏪ Desde el inicio</button><button data-cmd="mas lento" type="button">🐢 Más lento</button><button data-cmd="normal" type="button">▶ Velocidad normal</button><button data-cmd="escenario" type="button">🎭 Letra grande sí/no</button></div>
   <b style="display:block;margin:12px 0 6px">🎵 Elegir canción</b><div id="rmSongs" class="rmSongs"></div>
 </div></div>
+<div class="pop" id="pPlan"><div class="bx" style="max-width:600px">
+  <div class="phead"><h3>📅 Clases y pagos</h3><button class="xbig" data-close>✕ Cerrar</button></div>
+  <p style="margin:0 0 8px;color:#5d6f76">Las clases se cuentan solas con las hojas de tu cuaderno (por su fecha). Los pagos solo los ves tú.</p>
+  <div id="plBody"></div>
+</div></div>
 <div class="pop" id="pMore"><div style="max-width:660px">
   <div class="phead"><h3>Más opciones</h3><button class="xbig" data-close>✕ Cerrar</button></div>
   <h4 class="mgH">🎵 Esta canción</h4><div class="mgrid">
@@ -1325,6 +1358,7 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <button id="bCamM">📷 Cámara espejo (postura)</button>
   <button id="bExam">📝 Examen del libro</button>
   <button id="bPort">📁 Mi portafolio y covers</button>
+  <button id="bPlan">📅 Clases y pagos</button>
   <button id="bTv">📺 Karaoke en la TV</button>
   </div><h4 class="mgH">⚙ La app</h4><div class="mgrid">
   <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
@@ -1335,7 +1369,7 @@ body.th-light .sgC,body.th-light .sgNote{color:inherit}
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 90 · 20 dic 18:24</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 91 · 21 dic 09:32</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -3315,7 +3349,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=90;
+const APP_V=91;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3502,7 +3536,7 @@ $('sgGo').onclick=()=>SG.on?sgStop():sgStart(0);$('sgNext').onclick=()=>{if(SG.o
 const RDK='canto.book.goal';let RD={pg:64,due:'2027-01-07'};try{Object.assign(RD,JSON.parse(localStorage.getItem(RDK)||'{}'))}catch(e){}
 function rdSave(){try{localStorage.setItem(RDK,JSON.stringify(RD))}catch(e){}rdUI();try{homeUI()}catch(e){}}
 function rdDoubts(){let n=0;for(const p in BKN)(BKN[p].m||[]).forEach(m=>{if(m.k==='q')n++});return n}
-function rdInfo(){const rib=bkRibGet(),left=Math.max(0,RD.pg-rib),due=new Date(RD.due+'T23:59:00'),days=Math.max(0,Math.ceil((due-Date.now())/864e5)),perDay=left?Math.ceil(left/Math.max(1,days)):0;return{rib,left,days,perDay,done:rib>=RD.pg,dueTxt:due.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})}}
+function rdInfo(){const rib=bkRibBook(),left=Math.max(0,RD.pg-rib),due=new Date(RD.due+'T23:59:00'),days=Math.max(0,Math.ceil((due-Date.now())/864e5)),perDay=left?Math.ceil(left/Math.max(1,days)):0;return{rib,left,days,perDay,done:rib>=RD.pg,dueTxt:due.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})}}
 function rdUI(){const C=$('rdCard');if(!C)return;const i=rdInfo(),q=rdDoubts();C.replaceChildren(el('b',{textContent:'📖 Mi lectura: '+(i.rib?'pág. '+i.rib:'sin cinta')+' de '+RD.pg}),el('div',{className:'bar'},el('i',{style:'width:'+Math.round(Math.min(1,i.rib/RD.pg)*100)+'%'})),
     el('div',{textContent:i.done?'🎉 Meta del profe cumplida. Sigue anotando dudas.':(i.left+' páginas para la meta · '+(i.days?i.days+' días (hasta el '+i.dueTxt+') → '+i.perDay+' pág. por día':'¡la fecha ya llegó! Lee '+i.left+' págs. cuanto antes'))+' · ❓ '+q+' duda'+(q===1?'':'s')+' anotada'+(q===1?'':'s')}));
   const R=el('div',{className:'rb'});const b1=el('button',{type:'button',textContent:'🔖 Ir a mi cinta'});b1.onclick=()=>{if(i.rib)bkShow(i.rib);else toast('Pon la cinta 🔖 en la página donde vas')};const b2=el('button',{type:'button',textContent:'❓ Ver mis dudas'});b2.onclick=()=>{show('class')};const b3=el('button',{type:'button',textContent:'✎ Cambiar meta'});b3.onclick=()=>{const p=prompt('¿Hasta qué página pidió el profe?',RD.pg);if(p==null)return;const d=prompt('¿Para qué fecha? (AAAA-MM-DD)',RD.due);if(d==null)return;RD.pg=Math.max(1,+p||RD.pg);if(/^\d{4}-\d{2}-\d{2}$/.test(d))RD.due=d;rdSave();toast('Meta: pág. '+RD.pg+' para el '+RD.due)};R.append(b1,b2,b3);C.append(R)}
@@ -3666,7 +3700,7 @@ function wkUI(){const W=$('wkBars');if(!W)return;W.replaceChildren();const ws0=w
 function profMails(){let m='';try{m=localStorage.getItem('canto.prof.mails')||''}catch(e){}return m}
 $('pfMailSet').onclick=()=>{const v=prompt('Correos del profe (separados por coma). Quedan guardados solo en este equipo.',profMails());if(v==null)return;try{localStorage.setItem('canto.prof.mails',v.trim())}catch(e){}toast(v.trim()?'✓ Correos guardados':'Correos borrados')};
 $('pfMail').onclick=()=>{let to=profMails();if(!to){const v=prompt('Correos del profe (separados por coma):','');if(!v)return;to=v.trim();try{localStorage.setItem('canto.prof.mails',to)}catch(e){}}
-  const D=profData(),nc=nextClass(),body='Hola profe,\n\nEstas son mis dudas para la clase del '+nc.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})+':\n'+(D.qs.map(q=>'• '+q).join('\n')||'• (sin dudas)')+(D.bq.length?'\n\nDel libro:\n'+D.bq.map(q=>'• (pág. '+q.pg+') '+q.t).join('\n'):'')+(D.recs.length?'\n\nGrabaciones que quiero mostrarle: '+D.recs.map(r=>r.title+' ('+new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})+')').join(', ')+'\n(las adjunto a este correo)':'')+'\n\nMi semana:\n'+weekSummary()+'\n\nGracias,\n'+((SY.user&&SY.user.displayName)||'');
+  const D=profData(),nc=nextClass(),body='Hola profe,\n\nEstas son mis dudas para la clase del '+nc.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})+':\n'+(D.qs.map(q=>'• '+q).join('\n')||'• (sin dudas)')+(D.bq.length?'\n\nDel libro:\n'+D.bq.map(q=>'• (pág. '+(q.bp||q.pg)+') '+q.t).join('\n'):'')+(D.recs.length?'\n\nGrabaciones que quiero mostrarle: '+D.recs.map(r=>r.title+' ('+new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})+')').join(', ')+'\n(las adjunto a este correo)':'')+'\n\nMi semana:\n'+weekSummary()+'\n\nGracias,\n'+((SY.user&&SY.user.displayName)||'');
   location.href='mailto:'+encodeURIComponent(to).replace(/%2C/g,',')+'?subject='+encodeURIComponent('Dudas para mi clase de canto')+'&body='+encodeURIComponent(body);toast('✉ Se abre tu correo con las dudas. Adjunta los audios con ⤓ si quieres')};
 /* ===== 🗺 mapa de la canción (intro, versos, coro, puente) ===== */
 const SECC={intro:'#5d7480',verso:'#2fa8e0',coro:'#ff5a4e',puente:'#8e5bd6',final:'#14a38b'};
@@ -3736,7 +3770,7 @@ const BADGES=[
  {id:'st7',ic:'🏆',n:'Semana completa',h:'7 días seguidos',f:()=>Math.max(streak(),bestStreak())>=7},
  {id:'st30',ic:'💎',n:'Un mes de racha',h:'30 días seguidos',f:()=>Math.max(streak(),bestStreak())>=30},
  {id:'dom',ic:'👑',n:'Canción dominada',h:'Marca una canción como Dominada',f:()=>Object.values(songs).some(x=>x.st==='dominada')},
- {id:'book',ic:'📖',n:'Lectura cumplida',h:'Llega a la pág. '+(typeof RD!=='undefined'?RD.pg:64)+' del libro',f:()=>bkRibGet()>=RD.pg},
+ {id:'book',ic:'📖',n:'Lectura cumplida',h:'Llega a la pág. '+(typeof RD!=='undefined'?RD.pg:64)+' del libro',f:()=>bkRibBook()>=RD.pg},
  {id:'rng',ic:'📏',n:'Rango medido',h:'Mide tu rango vocal',f:()=>RG.length>=1},
  {id:'rng5',ic:'📈',n:'Rango creciente',h:'Mide tu rango 5 veces',f:()=>RG.length>=5},
  {id:'warm5',ic:'🔥',n:'Calentador',h:'Calienta la voz 5 días',f:()=>Object.keys(ST.wu||{}).length>=5},
@@ -3784,6 +3818,7 @@ $('bWalk').onclick=()=>{back();setTimeout(walkOn,200)};$('wkX').onclick=()=>back
 const TOUR=[{s:'#nHome',t:'Hoy',p:'Aquí ves tu racha, lo que te toca hoy, tu repertorio y los pendientes de la clase.'},{s:'#nSong',t:'Canciones',p:'La letra de cada canción: marca con \' dónde respiras, escribe con el lápiz y practica con la música.'},{s:'#song',t:'Tus canciones',p:'Cambia de canción aquí. Con ＋ agregas una nueva (pega la letra o tráela de Spotify).'},{s:'#nClass',t:'Mis clases',p:'Tu cuaderno: una hoja por clase con resumen, dudas, tareas y los audios del profe.'},{s:'#nBreath',t:'Entrenar',p:'Respirar, calentar la voz, los modos CVT, tu rango y el glosario del método.'},{s:'#nBook',t:'Libro',p:'Tu libro con los audios clicables, la cinta de lectura y el lápiz para dudas.'},{s:'#prog',t:'Tu progreso',p:'Minutos, estrellas, racha, calendario, puntaje semanal y logros.'},{s:'#bMore',t:'Más',p:'Exportar, apariencia, modo caminata, lista para el profe y tu cuenta.'}];
 let tourI=-1,tourEl=null;function tourStop(){if(tourEl){tourEl.remove();tourEl=null}tourI=-1;try{localStorage.setItem('canto.tour','1')}catch(e){}}
 function tourShow(i){const st=TOUR[i];if(!st){tourStop();toast('🎉 ¡Listo! Ya conoces la app');return}tourI=i;let t=document.querySelector(st.s);if(!t||t.offsetParent===null&&st.s!=='#song'){tourShow(i+1);return}if(st.s==='#song'&&!document.body.classList.contains('v-song'))show('song');
+  {const tc=document.getElementById('tipCard');if(tc)tc.hidden=true}if(t.closest('header')||t.closest('#tools'))window.scrollTo({top:0,behavior:'instant'});try{t.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})}catch(e){}
   if(!tourEl){tourEl=el('div',{id:'tour'},el('div',{className:'spot'}),el('div',{className:'bub'}));document.body.append(tourEl)}const r=t.getBoundingClientRect(),sp=tourEl.firstChild,bb=tourEl.lastChild;sp.style.cssText='left:'+(r.left-6)+'px;top:'+(r.top-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px';
   bb.replaceChildren(el('h4',{textContent:st.t}),el('p',{textContent:st.p}),el('div',{className:'r'},el('small',{textContent:(i+1)+' de '+TOUR.length}),el('button',{type:'button',textContent:'Salir',onclick:tourStop}),el('button',{type:'button',className:'go',textContent:i===TOUR.length-1?'Terminar':'Siguiente →',onclick:()=>tourShow(i+1)})));
   const below=r.bottom+14,top=below+230<innerHeight?below:Math.max(10,r.top-230);bb.style.cssText='top:'+top+'px;left:'+Math.max(12,Math.min(innerWidth-392,r.left+r.width/2-190))+'px'}
@@ -4083,7 +4118,7 @@ function homeUI(){const h=new Date().getHours(),name=(SY.user&&SY.user.displayNa
   const wd=(ST.wu||{})[k];card('#ff9f1c','🔥','Calentar','Calentamiento guiado de 5 a 10 minutos antes de cantar.','Calentar ahora',()=>{show('breath');const b=document.querySelector('#vBreath .trNav button[data-tr="warm"]');b&&b.click()},!!wd);
   const ids=Object.keys(songs);let pick=cur&&songs[cur]?cur:ids[0];const sg=songs[pick];
   card('#ff5a4e','🎤',sg?('Cantar «'+(sg.title||'canción')+'»'):'Agregar una canción',sg?(SST[songSt(sg)][0]+' '+SST[songSt(sg)][1]+(sg.pos?' · sigues en '+fmtT(sg.pos):'')+((sg.hard||[]).length?' · '+(sg.hard||[]).length+' parte(s) difícil(es)':'')):'Pega la letra o tráela de Spotify.',sg?'Practicar':'Agregar',()=>{show('song');if(sg){cur=pick;render();loadAudio();setTimeout(()=>setDock(true),200)}else openEdit(true)},false);
-  const rib=bkRibGet(),goal=RD.pg,ri=rdInfo();card('#2fa8e0','📖','Leer el libro',rib?('Vas en la pág. '+rib+' de '+goal+'. '+(rib>=goal?'¡Meta cumplida!':'Faltan '+(goal-rib)+' páginas'+(ri.days?' · '+ri.days+' días → '+ri.perDay+' pág. por día':' · ¡la fecha ya llegó!')+'.')):'Meta del profe: hasta la pág. '+goal+' antes del '+ri.dueTxt+'. Pon la cinta 🔖 donde vas.',rib>=goal?'Abrir el libro':'Seguir leyendo',()=>{show('book');if(rib)setTimeout(()=>{try{bkShow(rib)}catch(e){}},600)},rib>=goal,Math.min(1,rib/goal));
+  const rib=bkRibBook(),goal=RD.pg,ri=rdInfo();card('#2fa8e0','📖','Leer el libro',rib?('Vas en la pág. '+rib+' de '+goal+'. '+(rib>=goal?'¡Meta cumplida!':'Faltan '+(goal-rib)+' páginas'+(ri.days?' · '+ri.days+' días → '+ri.perDay+' pág. por día':' · ¡la fecha ya llegó!')+'.')):'Meta del profe: hasta la pág. '+goal+' antes del '+ri.dueTxt+'. Pon la cinta 🔖 donde vas.',rib>=goal?'Abrir el libro':'Seguir leyendo',()=>{show('book');if(rib)setTimeout(()=>{try{bkShow(rib)}catch(e){}},600)},rib>=goal,Math.min(1,rib/goal));
   let nh=0;for(const id in songs)nh+=(songs[id].hard||[]).length;card('#d4a106','⭐','Partes difíciles',nh?nh+' parte(s) guardada(s) para practicar.':'Selecciona un trozo y toca ⭐ Difícil para guardarlo.',nh?'Practicar una':'Ver cómo',()=>{if(nh){hardRender();openPop('pHard')}else tipShow('hard',true)},false);
   const Rp=$('hmRep');Rp.replaceChildren();if(!ids.length)Rp.append(el('p',{style:'opacity:.8',textContent:'Aún no tienes canciones.'}));
   ids.sort((a,b)=>Object.keys(SST).indexOf(songSt(songs[a]))-Object.keys(SST).indexOf(songSt(songs[b]))||songs[b].updated-songs[a].updated).forEach(id=>{const x=songs[id],row=el('div',{className:'repRow'},el('b',{textContent:KINDS[kindOf(x)][0]+' '+SST[songSt(x)][0]+' '+(x.title||'Sin título')}));row.style.borderLeft='6px solid '+KINDS[kindOf(x)][1];const stb=el('div',{className:'st'});
@@ -4121,10 +4156,10 @@ function profOpen(){const D=profData(),nc=nextClass(),days=Math.round((nc-new Da
   const Rr=$('pfR');Rr.replaceChildren();if(!D.recs.length)Rr.append(el('p',{style:'color:#5d6f76',textContent:'Marca grabaciones con ☆ Para el profe en 🎙 Grabaciones.'}));
   D.recs.forEach(r=>{const b=el('button',{type:'button',textContent:'▶ Escuchar'});b.onclick=()=>recPlay(r,false);Rr.append(el('div',{className:'pfItem'},el('span',{textContent:'🎙 '+r.title+' · '+new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})+' · '+fmtT(r.dur)}),b))});
   const B=$('pfB');B.replaceChildren();if(!D.bq.length)B.append(el('p',{style:'color:#5d6f76',textContent:'Sin preguntas en el libro.'}));
-  D.bq.forEach(q=>{const b=el('button',{type:'button',textContent:'📖 Ver pág. '+q.pg});b.onclick=async()=>{back();show('book');try{await bkInit()}catch(e){}setTimeout(()=>bkShow(q.pg),400)};B.append(el('div',{className:'pfItem'},el('span',{textContent:'❓ '+q.t}),b))});
+  D.bq.forEach(q=>{const b=el('button',{type:'button',textContent:'📖 Ver pág. '+(q.bp||q.pg)});b.onclick=()=>{back();const f=bkQFind(bkQLine({pg:q.pg,t:q.t}));f?bkGoQ(f.pg,f.i):bkGoQ(q.pg,-1)};B.append(el('div',{className:'pfItem'},el('span',{textContent:'❓ '+q.t}),b))});
   try{$('wkSum').textContent=weekSummary()}catch(e){}openPop('pProf')}
 $('bProf').onclick=()=>profOpen();
-$('pfShare').onclick=async()=>{const D=profData(),t='🎒 Para mi clase de canto\n\n❓ Dudas:\n'+(D.qs.map(q=>'• '+q).join('\n')||'—')+(D.bq.length?'\n\n📖 Del libro:\n'+D.bq.map(q=>'• (pág. '+q.pg+') '+q.t).join('\n'):'')+(D.recs.length?'\n\n🎙 Grabaciones: '+D.recs.map(r=>r.title).join(', '):'')+'\n\n📝 Mi semana:\n'+weekSummary();
+$('pfShare').onclick=async()=>{const D=profData(),t='🎒 Para mi clase de canto\n\n❓ Dudas:\n'+(D.qs.map(q=>'• '+q).join('\n')||'—')+(D.bq.length?'\n\n📖 Del libro:\n'+D.bq.map(q=>'• (pág. '+(q.bp||q.pg)+') '+q.t).join('\n'):'')+(D.recs.length?'\n\n🎙 Grabaciones: '+D.recs.map(r=>r.title).join(', '):'')+'\n\n📝 Mi semana:\n'+weekSummary();
   try{if(navigator.share){await navigator.share({title:'Para el profe',text:t});return}}catch(e){return}try{await navigator.clipboard.writeText(t);toast('Lista copiada ✓ Pégala donde quieras')}catch(e){toast('No pude copiar')}};
 
 /* ===== 🏆 Progreso: tiempo de práctica, estrellas, racha, meta, ranking, recordatorio y ánimo ===== */
@@ -4967,6 +5002,84 @@ $('scDl').onclick=()=>{const sv=$('scOut').querySelector('svg');if(!sv)return;co
   if(t!=='games'&&GM.on)gmStop();if(t!=='score'&&SC.rec)scRecStop();if(t==='games')gamesUI();if(t==='twin')twinUI();if(t==='score')scUI()}));
   try{const s=localStorage.getItem('canto.tr');if(mine[s]){const b=nav.querySelector('button[data-tr="'+s+'"]');b&&b.click()}}catch(e){}}
 {const _sh=show;show=function(v){if(v!=='breath'){if(GM.on)gmStop();if(SC.rec)scRecStop()}return _sh.apply(this,arguments)}}
+
+/* ===== v91 ===== */
+/* ===== v91 · ajustes de Eduardo: libro (páginas del libro, subrayado, dudas con enlace, lectura automática), pendientes, dock, clases y pagos ===== */
+let BOFF=null;try{BOFF=JSON.parse(localStorage.getItem('canto.book.off')||'null')}catch(e){}
+SY_KEYS.push('canto.book.off','canto.plan','canto.book.ach');
+const bkOff=()=>(BOFF&&+BOFF.o)||0,bkPP=n=>n?Math.max(1,n-bkOff()):n,bkPDF=p=>Math.max(1,p+bkOff());
+function bkRibBook(){const r=bkRibGet();return r?bkPP(r):0}
+bkQLine=function(m){return '❓ (pág. '+bkPP(m.pg)+') '+m.t};
+function bkOffSet(o,manual){const qs=[];try{for(const p in BKN)(BKN[p].m||[]).forEach(m=>{if(m.k==='q')qs.push([m,bkQLine(m)])})}catch(e){}BOFF={o,m:!!manual};try{localStorage.setItem('canto.book.off',JSON.stringify(BOFF))}catch(e){}
+  qs.forEach(([m,old])=>{if(bkQLine(m)!==old)try{bkQSync(m,false,old)}catch(e){}});try{bkFPg()}catch(e){}try{rdUI()}catch(e){}}
+async function bkOffDetect(){if(BOFF&&BOFF.m)return;const votes={};let tot=0;for(const n of [...BK.done].slice(-150)){let d;try{d=await bkIdx(n)}catch(e){continue}if(!d||!d.w)continue;d.w.forEach(w=>{const t=String(w[0]).replace(/[^\d]/g,'');if(!t||t.length>3||String(w[0]).length>4)return;const yc=(w[2]+w[4])/2;if(yc>.09&&yc<.91)return;const o=n-(+t);if(o<0||o>60)return;votes[o]=(votes[o]||0)+1;tot++})}
+  let best=null,bv=0;for(const o in votes)if(votes[o]>bv){bv=votes[o];best=+o}if(best!=null&&bv>=3&&bv>=tot*.5&&bkOff()!==best){bkOffSet(best,false);toast('📄 Ya sé qué número de página tiene cada hoja del libro')}}
+setInterval(()=>{if(BK.doc&&document.body.classList.contains('v-book')&&document.visibilityState==='visible')bkOffDetect()},20000);
+bkFPg=function(){bkRibRender();const has=!!BK.doc,pp=has?bkPP(BK.page):0,o=bkOff();$('bkFPg').textContent=has?('Pág. '+pp+(o?' · PDF '+BK.page:'')):'';const P=$('bkPgPill');if(P&&!P.classList.contains('edit')){P.replaceChildren();if(has){P.append(document.createTextNode('pág. '+pp));if(o)P.append(el('small',{className:'pdfN',textContent:' · PDF '+BK.page+'/'+BK.doc.numPages}));else P.append(document.createTextNode(' / '+BK.doc.numPages))}}
+  const F=$('bkFsBtn');if(F){const f=document.body.classList.contains('bk-full');F.textContent=f?'✕':'⛶';F.setAttribute('aria-label',f?'Salir de pantalla completa':'Pantalla completa')}};
+$('bkPgPill').onclick=e=>{e.stopPropagation();const P=$('bkPgPill');if(P.classList.contains('edit')||!BK.doc)return;P.classList.add('edit');const i=el('input',{type:'number',inputMode:'numeric',min:1,value:bkPP(BK.page)});
+  let fin=false;const done=go=>{if(fin)return;fin=true;P.classList.remove('edit');if(go&&+i.value)bkShow(bkPDF(+i.value));bkFPg()};i.onkeydown=ev=>{if(ev.key==='Enter')done(true);if(ev.key==='Escape')done(false)};i.onblur=()=>setTimeout(()=>done(true),180);
+  const fix=el('button',{type:'button',className:'pgFix',textContent:'⚙',title:'Corregir el número de página'});fix.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation()};fix.onclick=ev=>{ev.stopPropagation();fin=true;P.classList.remove('edit');bkFPg();
+    const v=prompt('¿Qué número de página está IMPRESO en esta hoja del libro?\n(La app la muestra como pág. '+bkPP(BK.page)+'; en el PDF es la '+BK.page+')',String(bkPP(BK.page)));if(v==null||!(+v>0))return;bkOffSet(BK.page-(+v),true);toast('✓ Listo: esta hoja es la pág. '+(+v)+' del libro')};
+  P.replaceChildren(document.createTextNode('pág. '),i,fix);setTimeout(()=>{i.focus();i.select()},30)};
+{const _r=bkRibRender;bkRibRender=function(){const x=_r.apply(this,arguments);try{const r=bkRibGet(),B=$('bkRibBtn');if(B&&r)B.querySelector('b').textContent=bkPP(r)}catch(e){}return x}}
+/* 🖍 subrayar: se ajusta a las palabras del libro */
+{const _sa=bkStrokeAdd;bkStrokeAdd=function(k,pts){if((k==='ul'||k==='hl')&&pts.length>=2){const n=BK.page;bkIdx(n).then(d=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    if(!d||!d.w||x1-x0<.02||BK.page!==n){_sa.call(this,k,pts);return}
+    const hit=d.w.filter(w=>{const h=w[4]-w[2],cy=(w[2]+w[4])/2,cx=(w[1]+w[3])/2;return cx>=x0-.005&&cx<=x1+.005&&(y1-y0<.02?(y0>=w[2]-h*.4&&y0<=w[4]+h*1.1):(cy>=y0-h*.3&&cy<=y1+h*.3))});
+    if(!hit.length){_sa.call(this,k,pts);return}hit.sort((a,b)=>a[2]-b[2]);const rows=[];hit.forEach(w=>{const h=w[4]-w[2],r=rows.find(r=>Math.abs(r.cy-(w[2]+w[4])/2)<h*.6);if(r){r.a=Math.min(r.a,w[1]);r.b=Math.max(r.b,w[3]);r.y0=Math.min(r.y0,w[2]);r.y1=Math.max(r.y1,w[4])}else rows.push({cy:(w[2]+w[4])/2,a:w[1],b:w[3],y0:w[2],y1:w[4]})});
+    const pg=bknPage(n);rows.forEach(r=>{const y=k==='ul'?r.y1+.004:(r.y0+r.y1)/2;pg.s.push({k,p:[[+r.a.toFixed(4),+y.toFixed(4)],[+r.b.toFixed(4),+y.toFixed(4)]]});BK.undo.push({n,k:'s'})});bknSave();bkInkRender()}).catch(()=>_sa.call(this,k,pts));return}return _sa.apply(this,arguments)}}
+/* ❓ ir a la duda exacta del libro */
+async function bkGoQ(pg,i){show('book');try{await bkInit()}catch(e){}let tries=0;const go=()=>{if(!BK.doc){if(++tries<30)return setTimeout(go,300);toast('Primero carga tu libro en 📖 Libro');return}bkShow(pg);setTimeout(()=>{const pin=$('bkPins').children[i];if(pin){pin.classList.remove('pinHit');void pin.offsetWidth;pin.classList.add('pinHit');pin.scrollIntoView({block:'center',behavior:'smooth'})}},900)};go()}
+function bkQFind(line){for(const p in BKN){const L=BKN[p].m||[];for(let i=0;i<L.length;i++){const m=L[i];if(m.k==='q'&&bkQLine(m)===line)return{pg:+p,i,m}}}return null}
+{const _rc=renderClasses;renderClasses=function(){const x=_rc.apply(this,arguments);try{const h=[...document.querySelectorAll('#nbPage h4')].find(e=>/Mis dudas/.test(e.textContent));const head=h&&(h.closest('.nbHead')||h);const ta=head&&head.nextElementSibling;
+  if(ta&&ta.tagName==='TEXTAREA'){const box=el('div',{className:'bkQLinks'});const upd=()=>{box.replaceChildren();String(ta.value).split('\n').forEach(l=>{const f=bkQFind(l.trim());if(!f)return;const b=el('button',{type:'button',textContent:'📖 Pág. '+bkPP(f.pg)+' · '+f.m.t.slice(0,60)});b.title='Ir a esta duda en el libro';b.onclick=()=>bkGoQ(f.pg,f.i);box.append(b)});box.hidden=!box.children.length};upd();ta.addEventListener('input',upd);ta.after(box)}
+  const T=$('nbTabs');if(T&&!T.querySelector('.plBtn')){const b=el('button',{className:'add plBtn',type:'button',textContent:'📅 Clases y pagos'});b.onclick=plOpen;T.append(b)}}catch(e){console.warn('nbq',e)}return x}}
+/* el ❓ del libro en Para el profe también lleva al punto */
+{const _pd=profData;profData=function(){const D=_pd.apply(this,arguments);try{D.bq=D.bq.map(q=>Object.assign({},q,{bp:bkPP(q.pg)}))}catch(e){}return D}}
+/* 📖 lectura que avanza sola + logros animados sobre el libro */
+const RDW={pg:0,t:0};
+setInterval(()=>{if(!BK.doc||!document.body.classList.contains('v-book')||document.visibilityState!=='visible')return;const p=BK.page,r=bkRibGet();if(p!==RDW.pg){RDW.pg=p;RDW.t=0;return}RDW.t+=3;if(RDW.t>=20&&p>r&&(r===0||p<=r+3)){bkRibSet(p);toast('🔖 Cinta en la pág. '+bkPP(p)+' · vas leyendo')}},3000);
+let BKACH=[];try{BKACH=JSON.parse(localStorage.getItem('canto.book.ach')||'[]')}catch(e){}
+function bkAchShow(ic,t,sub){let A=$('bkAch');if(!A){A=el('div',{id:'bkAch'});document.body.append(A)}A.replaceChildren(el('div',{className:'achM'},el('i',{textContent:ic})),el('b',{textContent:t}),el('small',{textContent:sub||''}));A.classList.remove('on');void A.offsetWidth;A.classList.add('on');try{confetti()}catch(e){}try{synth(72,.12);setTimeout(()=>synth(76,.12),130);setTimeout(()=>synth(79,.25),260)}catch(e){}clearTimeout(A._t);A._t=setTimeout(()=>A.classList.remove('on'),4200)}
+const RTASK=/\b(le[eé]r?|lectura|libro|leyendo)\b[^\n]*?p[aá]g(?:ina|s|\.)?\s*(\d{1,3})/i;
+function rdAuto(){const bp=bkRibBook();if(!bp)return;let fresh=null;const goal=RD.pg||64;
+  [10,20,30,40,50,60,70,80,90,100,120,140,160,180,200,250].forEach(m=>{if(bp>=m&&!BKACH.includes(m)&&m<goal){BKACH.push(m);fresh={ic:'📖',t:'¡Llegaste a la pág. '+m+'!',s:'Faltan '+Math.max(0,goal-bp)+' para tu meta'}}});
+  if(bp>=goal&&!BKACH.includes('g'+goal)){BKACH.push('g'+goal);fresh={ic:'🏆',t:'¡Meta de lectura cumplida!',s:'Llegaste a la pág. '+goal+' del libro'}}
+  let done=[];try{loadClasses();cls.list.forEach(c=>(c.tasks||[]).forEach(t=>{if(t.done)return;const m=String(t.text||'').match(RTASK);if(m&&bp>=+m[2]){t.done=true;t.auto=1;done.push(t.text)}}));if(done.length)saveClasses()}catch(e){}
+  if(fresh||done.length){try{localStorage.setItem('canto.book.ach',JSON.stringify(BKACH))}catch(e){}const f=fresh||{ic:'✅',t:'¡Tarea de lectura lista!',s:''};bkAchShow(f.ic,f.t,done.length?'✓ Tarea cumplida: '+done[0].slice(0,70):f.s);try{homeUI()}catch(e){}}}
+{const _rs=bkRibSet;bkRibSet=function(n){const x=_rs.apply(this,arguments);try{rdAuto()}catch(e){console.warn('rdAuto',e)}return x}}
+/* rdInfo / logro / Hoy usan la página del libro */
+/* 📒 pendientes con barra de progreso */
+{const _h=homeUI;homeUI=function(){const r=_h.apply(this,arguments);try{const Tk=$('hmTasks');let tot=0,dn=0;loadClasses();const L=sortedCls(),last=L[L.length-1];(last?[last]:[]).forEach(c=>(c.tasks||[]).forEach(t=>{tot++;if(t.done)dn++}));
+  if(tot){const s=el('div',{className:'hmTkSum'});const b=el('i');s.append(el('div',{},el('b',{textContent:dn+' de '+tot+' tareas listas'}),el('small',{textContent:'para la próxima clase ('+(last.title||'')+')'})),el('div',{className:'hmTkBar'},b));Tk.prepend(s);requestAnimationFrame(()=>b.style.width=Math.round(dn/tot*100)+'%')}
+  Tk.querySelectorAll('.hmTask').forEach(row=>{const txt=(row.querySelector('span')||{}).textContent||'',m=txt.match(RTASK);let p=null,lab='';if(m){const g=+m[2],bp=bkRibBook();p=Math.min(1,bp/g);lab='pág. '+bp+' de '+g}else{const pm=txt.match(/(\d+)\s*(?:canciones|temas)/i);if(pm){const g=+pm[1],n=Object.keys(songs).length;p=Math.min(1,n/g);lab=n+' de '+g+' canciones'}}
+    if(p==null)return;const w=el('div',{className:'hmTkP'},el('div',{className:'hmTkBar'},el('i')),el('small',{textContent:lab}));row.append(w);requestAnimationFrame(()=>w.querySelector('i').style.width=Math.round(p*100)+'%')})}catch(e){console.warn('tk',e)}return r}}
+/* 🎤 el panel de práctica ya no tapa la letra: se mide su alto real */
+{const D=$('dock');const upd=()=>{const h=D.hidden?0:D.offsetHeight;document.documentElement.style.setProperty('--dockH',h+'px')};try{new ResizeObserver(upd).observe(D)}catch(e){}new MutationObserver(upd).observe(D,{attributes:true,attributeFilter:['hidden','class']});addEventListener('resize',upd);upd()}
+/* 📅 clases del mes y pagos */
+let PL={per:4,price:0,pays:[]};try{Object.assign(PL,JSON.parse(localStorage.getItem('canto.plan')||'{}'))}catch(e){}
+const plSave=()=>{try{localStorage.setItem('canto.plan',JSON.stringify(PL))}catch(e){}};
+let PLM=dkey().slice(0,7);
+const money=v=>'$'+Math.round(+v||0).toLocaleString('es-CL');
+function plUI(){const B=$('plBody');B.replaceChildren();const [y,mo]=PLM.split('-').map(Number),d0=new Date(y,mo-1,1),name=d0.toLocaleDateString('es',{month:'long',year:'numeric'});
+  const nav=el('div',{className:'plNav'});const pv=el('button',{type:'button',textContent:'◀'}),nx=el('button',{type:'button',textContent:'▶'});pv.onclick=()=>{const d=new Date(y,mo-2,1);PLM=dkey(d).slice(0,7);plUI()};nx.onclick=()=>{const d=new Date(y,mo,1);PLM=dkey(d).slice(0,7);plUI()};nav.append(pv,el('b',{textContent:name[0].toUpperCase()+name.slice(1)}),nx);B.append(nav);
+  loadClasses();const cl=cls.list.filter(c=>String(c.date||'').slice(0,7)===PLM).sort((a,b)=>String(a.date).localeCompare(b.date));const per=+PL.per||4;
+  const slots=el('div',{className:'plSlots'});for(let i=0;i<Math.max(per,cl.length);i++){const c=cl[i];const s=el('div',{className:'plSlot'+(c?' on':'')+(i>=per?' extra':'')});s.append(el('i',{textContent:c?'✓':(i+1)}),el('small',{textContent:c?new Date(c.date+'T12:00').toLocaleDateString('es',{weekday:'short',day:'numeric'}):'pendiente'}));slots.append(s)}
+  const left=per-cl.length,today=new Date();today.setHours(0,0,0,0);const th=[];for(let d=new Date(y,mo-1,1);d.getMonth()===mo-1;d.setDate(d.getDate()+1))if(d.getDay()===4&&d>=today)th.push(new Date(d));
+  B.append(el('div',{className:'plCard'},el('h4',{textContent:'🎤 Clases: '+cl.length+' de '+per+(cl.length>per?' (+'+(cl.length-per)+' extra)':'')}),slots,el('p',{className:'plNote',textContent:left>0?('Te '+(left===1?'queda 1 clase':'quedan '+left+' clases')+' este mes.'+(th.length?' Jueves que quedan: '+th.map(d=>d.getDate()).join(', ')+'.':'')+(left>th.length?' ⚠ Quedan menos jueves que clases: conversa con tu profe para recuperarlas.':'')):left===0?'✓ Completaste las clases acordadas del mes.':'Tuviste más clases de las acordadas.'})));
+  const pays=PL.pays.filter(p=>p.m===PLM),paid=pays.reduce((a,p)=>a+(+p.a||0),0),price=+PL.price||0;
+  const card=el('div',{className:'plCard'},el('h4',{textContent:'💳 Pagos del mes'}));const st=el('div',{className:'plPay '+(price&&paid>=price?'ok':paid?'part':'no')},el('b',{textContent:price?(paid>=price?'✓ Pagado':paid?'Pago parcial':'Sin pagar'):(paid?'Pagaste '+money(paid):'Sin pagos registrados')}),el('small',{textContent:price?money(paid)+' de '+money(price):'Escribe abajo cuánto pagas al mes'}));card.append(st);
+  pays.forEach(p=>{const del=el('button',{type:'button',className:'plDel',textContent:'🗑'});del.onclick=()=>{PL.pays=PL.pays.filter(x=>x!==p);plSave();plUI()};card.append(el('div',{className:'plRow'},el('span',{textContent:new Date(p.d+'T12:00').toLocaleDateString('es',{day:'numeric',month:'short'})+' · '+money(p.a)+(p.n?' · '+p.n:'')}),del))});
+  const fa=el('input',{type:'number',inputMode:'numeric',placeholder:'Monto',value:price&&paid<price?price-paid:''}),fd=el('input',{type:'date',value:dkey()}),fn=el('input',{type:'text',placeholder:'Nota (transferencia, efectivo…)'}),add=el('button',{type:'button',className:'plAdd',textContent:'＋ Registrar pago'});
+  add.onclick=()=>{if(!(+fa.value>0)){toast('Escribe el monto');return}PL.pays.push({id:Date.now().toString(36),m:PLM,a:+fa.value,d:fd.value||dkey(),n:fn.value.trim()});plSave();toast('💳 Pago registrado');plUI()};card.append(el('div',{className:'plForm'},fa,fd,fn,add));B.append(card);
+  const yr=PL.pays.filter(p=>p.m.slice(0,4)===String(y)).reduce((a,p)=>a+(+p.a||0),0),ycl=cls.list.filter(c=>String(c.date||'').slice(0,4)===String(y)).length;
+  const cfg=el('div',{className:'plCard plCfg'},el('h4',{textContent:'⚙ Tu acuerdo'}));const ip=el('input',{type:'number',min:1,max:12,value:per}),iv=el('input',{type:'number',inputMode:'numeric',placeholder:'Ej: 80000',value:price||''});ip.onchange=()=>{PL.per=Math.max(1,+ip.value||4);plSave();plUI()};iv.onchange=()=>{PL.price=Math.max(0,+iv.value||0);plSave();plUI()};
+  cfg.append(el('label',{},document.createTextNode('Clases al mes '),ip),el('label',{},document.createTextNode('Valor mensual '),iv),el('p',{className:'plNote',textContent:'En '+y+': '+ycl+' clases · '+money(yr)+' pagados.'}));B.append(cfg)}
+function plOpen(){plUI();openPop('pPlan')}
+$('bPlan').onclick=()=>{back();setTimeout(plOpen,60)};
+{const _ru=rangeUI;rangeUI=function(){const x=_ru.apply(this,arguments);try{const k=$('rgKb');if(k&&!k.parentNode.classList.contains('rgKbW')){const w=el('div',{className:'rgKbW'});k.before(w);w.append(k)}const W=k&&k.parentNode;if(W&&W.scrollWidth>W.clientWidth){const r=k.querySelector('rect[fill="#ff5a4e"],rect.on,rect[fill*="ff5a4e"]');const R=r?r.getBoundingClientRect():null,P=W.getBoundingClientRect();if(R)W.scrollLeft+=R.left-P.left-P.width/2+R.width/2;else W.scrollLeft=(W.scrollWidth-W.clientWidth)/2}}catch(e){}return x}}
+
 
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 

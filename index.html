@@ -952,11 +952,15 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
 /* v91 · teclado del rango legible en celular, pestañas de Entrenar en una fila */
 .rgKbW{overflow-x:auto;scrollbar-width:thin;margin:12px 0;-webkit-overflow-scrolling:touch}.rgKbW .rgKb{margin:0}
 @media (max-width:600px){.rgKbW .rgKb{width:640px;height:110px}#vBreath .trNav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#vBreath .trNav::-webkit-scrollbar{display:none}#vBreath .trNav button{flex:none}}
+/* v92 */.repRow .st button i.si{font-style:normal}
+/* v92 · Mi repertorio en celular: sin botones encimados */
+@media (max-width:600px){.repRow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 12px}.repRow b{grid-column:1;grid-row:1;align-self:center;white-space:normal;line-height:1.25}.repRow .go{grid-column:2;grid-row:1;width:44px;min-height:44px;padding:0;justify-content:center}
+  .repRow .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.repRow .st button i.si{font-style:normal;font-size:16px}.repRow .st button{flex-direction:column;gap:1px;min-height:50px;padding:4px 2px;white-space:normal;text-align:center;line-height:1.1;font-size:11px;justify-content:center;border-radius:14px}}
 </style>
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v91 <small>202612210932</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v92 <small>202612211756</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1369,7 +1373,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 91 · 21 dic 09:32</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 92 · 21 dic 17:56</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -3349,7 +3353,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=91;
+const APP_V=92;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -4122,7 +4126,7 @@ function homeUI(){const h=new Date().getHours(),name=(SY.user&&SY.user.displayNa
   let nh=0;for(const id in songs)nh+=(songs[id].hard||[]).length;card('#d4a106','⭐','Partes difíciles',nh?nh+' parte(s) guardada(s) para practicar.':'Selecciona un trozo y toca ⭐ Difícil para guardarlo.',nh?'Practicar una':'Ver cómo',()=>{if(nh){hardRender();openPop('pHard')}else tipShow('hard',true)},false);
   const Rp=$('hmRep');Rp.replaceChildren();if(!ids.length)Rp.append(el('p',{style:'opacity:.8',textContent:'Aún no tienes canciones.'}));
   ids.sort((a,b)=>Object.keys(SST).indexOf(songSt(songs[a]))-Object.keys(SST).indexOf(songSt(songs[b]))||songs[b].updated-songs[a].updated).forEach(id=>{const x=songs[id],row=el('div',{className:'repRow'},el('b',{textContent:KINDS[kindOf(x)][0]+' '+SST[songSt(x)][0]+' '+(x.title||'Sin título')}));row.style.borderLeft='6px solid '+KINDS[kindOf(x)][1];const stb=el('div',{className:'st'});
-    Object.entries(SST).forEach(([key,[ic,n]])=>{const b=el('button',{type:'button',className:songSt(x)===key?'on':'',textContent:ic+' '+n,title:n});b.onclick=()=>{x.st=key;touch(id);homeUI();if(key==='dominada'){confetti();toast('🏆 ¡Canción dominada!')}else toast(ic+' '+n)};stb.append(b)});
+    Object.entries(SST).forEach(([key,[ic,n]])=>{const b=el('button',{type:'button',className:songSt(x)===key?'on':'',title:n},el('i',{className:'si',textContent:ic}),el('span',{textContent:' '+n}));b.onclick=()=>{x.st=key;touch(id);homeUI();if(key==='dominada'){confetti();toast('🏆 ¡Canción dominada!')}else toast(ic+' '+n)};stb.append(b)});
     const go=el('button',{type:'button',className:'go',textContent:'▶'});go.onclick=()=>{cur=id;show('song');render();loadAudio();setTimeout(()=>setDock(true),200)};row.append(stb,go);Rp.append(row)});
   const Tk=$('hmTasks');Tk.replaceChildren();try{loadClasses();const pend=[];sortedCls().forEach(c=>(c.tasks||[]).forEach(t=>{if(!t.done)pend.push({c,t})}));if(!pend.length)Tk.append(el('p',{style:'opacity:.8',textContent:'Sin pendientes 🎉'}));
     pend.forEach(({c,t})=>{const cb=el('input',{type:'checkbox'});cb.onchange=()=>{t.done=true;saveClasses();toast('🎉 ¡Tarea lista!');try{confetti()}catch(e){}setTimeout(homeUI,300)};Tk.append(el('div',{className:'hmTask'},cb,el('span',{textContent:t.text}),el('small',{textContent:(c.title||'')+(t.due?' · hasta '+t.due:'')})))})}catch(e){}}

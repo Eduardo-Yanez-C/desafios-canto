@@ -1,0 +1,4 @@
+Frases habladas del calentamiento y la guía de respiración.
+Generadas con Kokoro-82M (pesos bajo licencia Apache 2.0, https://github.com/hexgrad/kokoro),
+voces em_alex (alex/) y ef_dora (dora/), mediante kokoro-onnx (MIT).
+Texto propio de la app. Nombre de archivo = FNV-1a de la frase normalizada (ver vozKey/vozH en index.html).

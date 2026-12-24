@@ -597,6 +597,23 @@ button.xc{aspect-ratio:1/1;min-width:0;display:inline-flex!important;align-items
 .wNow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.wIc{font-size:64px;width:110px;height:110px;border-radius:50%;background:#fff1c2;display:flex;align-items:center;justify-content:center;flex:none}
 .wNow h3{margin:0 0 6px;font:800 26px Sora,sans-serif}.wNow p{margin:0;line-height:1.45}.wTxt{flex:1;min-width:240px}
 .wCvt{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff7e6;color:#7a4b00;font-weight:700;font-size:14px}.wCvt[hidden]{display:none}.wVRow{margin-top:8px;flex-wrap:wrap;gap:8px}.wVRow label{display:flex;align-items:center;gap:6px;font-weight:700;color:#5d6f76;font-size:14px}.wVRow select{max-width:260px}.wVRow label[hidden]{display:none}html[data-theme=concert] .wCvt{background:#2a1f08;color:#ffd98a}
+.wCfgB{background:transparent;color:#0f7c99;font-weight:800;font-size:14px;min-height:36px;padding:0 4px;border:0;text-decoration:underline;text-underline-offset:3px}
+#pMore .cfgMain{grid-column:1/-1;background:#14232a;color:#fff;font-weight:800}
+#pCfg>div{max-width:720px}.cfNav{display:flex;gap:6px;overflow-x:auto;margin:4px 0 10px;scrollbar-width:none}.cfNav::-webkit-scrollbar{display:none}.cfNav button{flex:none;border-radius:999px;min-height:40px;padding:0 14px;font-weight:800;background:#eef3f5;color:#20313a;border:0}.cfNav button.on{background:#14232a;color:#fff}
+.cfSec{scroll-margin-top:60px}.cfSec h4{margin:16px 0 8px;font:800 18px Sora,sans-serif;color:#14232a;display:flex;align-items:center;gap:8px}
+.cfRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#f3f7f8;margin-bottom:8px;flex-wrap:wrap}.cfRow>span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 200px}.cfRow b{font-size:15px;color:#14232a}.cfRow small{color:#5d6f76;font-size:13px;font-weight:600}
+.cfRow select{min-height:42px;border-radius:12px;border:1px solid #cfdadd;padding:0 10px;font:inherit;font-weight:700;background:#fff;color:#20313a;max-width:100%}
+.cfRow input[type=range]{flex:1 1 220px;accent-color:#ff5a4e}
+.cfSw{position:relative;width:54px;height:32px;flex:none;border-radius:999px;background:#c9d6da;border:0;min-height:0;padding:0;transition:background .2s}.cfSw::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}.cfSw.on{background:#1fa36a}.cfSw.on::after{transform:translateX(22px)}
+.cfSeg{display:flex;gap:6px;flex-wrap:wrap}.cfSeg button{min-height:40px;border-radius:12px;padding:0 12px;font-weight:800;background:#fff;color:#20313a;border:2px solid #dbe5e8}.cfSeg button.on{border-color:#ff5a4e;background:#fff1ef}
+.cfPrev{width:100%;padding:10px 14px;border-radius:12px;background:#fff;color:#14232a;font:700 calc(22px*var(--fs,1))/1.3 Sora,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cfLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cfLinks button{min-height:48px;border-radius:14px;background:#f3f7f8;color:#14232a;font-weight:800;text-align:left;padding:0 14px;border:0}
+.cfVer{margin:14px 0 0;text-align:center;color:#5d6f76;font-size:13px}
+html[data-theme=dark] .cfRow,html[data-theme=dark] .cfLinks button,html[data-theme=concert] .cfRow,html[data-theme=concert] .cfLinks button{background:#1c2a30;color:#e8f0f2}html[data-theme=dark] .cfRow b,html[data-theme=concert] .cfRow b,html[data-theme=dark] .cfSec h4,html[data-theme=concert] .cfSec h4{color:#e8f0f2}
+#pCfg .cfNav button,#pCfg .cfSeg button,#pCfg .cfRow>button,#pCfg .cfSw{width:auto;display:inline-flex;align-items:center;justify-content:center;margin:0}#pCfg .cfSw{width:54px!important;min-width:54px!important;height:32px;display:block;flex:0 0 54px!important}#pCfg .cfLinks button{width:100%;margin:0;display:flex;align-items:center}
+body.lowfx *,body.lowfx *::before,body.lowfx *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media (max-width:600px){.cfLinks{grid-template-columns:1fr}.cfRow{padding:10px 12px}}
+
 .wNotes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.wNotes i{font-style:normal;padding:8px 10px;border-radius:10px;background:#eef3f5;font-weight:800;min-width:44px;text-align:center;transition:.15s}.wNotes i.hit{background:#ff5a4e;color:#fff;transform:translateY(-4px)}
 .wBar{height:10px;border-radius:6px;background:#eef3f5;overflow:hidden;margin:8px 0}.wBar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#ff5a4e);width:0}
 .wCtl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wCtl button{font-weight:800;background:#eef3f5;color:#20313a}.wCtl .go{background:#1db97a;color:#fff}.wCtl select{min-height:44px}
@@ -1003,7 +1020,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v95 <small>202612241013</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v96 <small>202612241647</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1409,7 +1426,8 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
   <button id="bPlan">📅 Clases y pagos</button>
   <button id="bTv">📺 Karaoke en la TV</button>
   </div><h4 class="mgH">⚙ La app</h4><div class="mgrid">
-  <button id="bLook">🎨 Apariencia: tema y tamaño de letra</button>
+  <button id="bCfg" class="cfgMain">⚙ Configuración: voz, letra, tema, pantalla…</button>
+  <button id="bLook" hidden>🎨 Apariencia: tema y tamaño de letra</button>
   <button id="bWalk">🚶 Modo caminata (solo audio y botones grandes)</button>
   <button id="bTour">🧭 Paseo por la app (1 min)</button>
   <button id="bWidget">📱 Acceso directo y widget</button>
@@ -1417,7 +1435,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 95 · 24 dic 10:13</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 96 · 24 dic 16:47</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2507,10 +2525,10 @@ $('bVoice').onclick=()=>setVoice(!voiceOn);
 
 /* ---------- capas: botón Atrás de Android, Escape y tocar fuera ---------- */
 const layers=[];
-function openLayer(close){layers.push(close);try{history.pushState({canto:layers.length},'')}catch(e){}}
+let LAYER_REUSE=false;function openLayer(close){layers.push(close);if(LAYER_REUSE){LAYER_REUSE=false;return}try{history.pushState({canto:layers.length},'')}catch(e){}}
 function closeTop(){const c=layers.pop();if(c)c()}
 function back(){if(layers.length&&history.state&&history.state.canto){history.back()}else closeTop()}
-addEventListener('popstate',()=>{if(layers.length)closeTop()});
+addEventListener('popstate',e=>{if(layers.length){closeTop();return}try{navBack()}catch(x){}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&layers.length){e.preventDefault();back()}});
 function openPop(id){const p=$(id);if(p.classList.contains('open'))return;if(p.parentNode===document.body&&document.querySelector('.pop.open'))document.body.append(p);/* la ventana nueva queda siempre encima */p.classList.add('open');{const tc=document.getElementById('tipCard');if(tc)tc.hidden=true}openLayer(()=>p.classList.remove('open'))}
 document.querySelectorAll('.pop').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-close]'))back()})});
@@ -3404,7 +3422,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=95;
+const APP_V=96;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3558,12 +3576,12 @@ function guideNote(m,d,kind,g2){if(WGUIDE==='piano'||!kind){synth(m,d,g2);return
     out.connect(A.destination);o.start(t);vib.start(t);o.stop(t+d+.05);vib.stop(t+d+.05)}catch(e){synth(m,d,g2)}}
 function wuKind(st,k){if(st.snd!=='syl')return st.snd;const sy=(st.syl||'').split(' ');const w=sy[k%sy.length]||'a',mm=w.match(/[aeiou](?=[^aeiou]*$)/i);return mm?mm[0].toLowerCase():'a'}
 function sayStop(){SAYQ.q=[];SAYQ.busy=false;SAYQ.id++;if(SAYQ.au){SAYQ.au.onended=null;SAYQ.au.onerror=null;try{SAYQ.au.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}}
-function wVoicesUI(){const S=$('wVName');if(!S)return;const vs=esVoices().sort((a,b)=>vScore(b)-vScore(a));S.replaceChildren(el('option',{value:'alex',textContent:'🎙 Alex · voz natural'}),el('option',{value:'dora',textContent:'🎙 Dora · voz natural'}),el('option',{value:'dev:',textContent:'📱 Voz del equipo ('+(vs[0]?vs[0].name.replace(/^(Microsoft|Google)\s*/,'').slice(0,24):'automática')+')'}),...vs.map(v=>el('option',{value:'dev:'+v.name,textContent:'📱 '+v.name.replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,36)+' · '+v.lang})));S.value=VOZV?VOZV:('dev:'+(VNAME&&vs.some(v=>v.name===VNAME)?VNAME:''));$('wVL').hidden=false;$('wVTry').hidden=false}
+function wVoicesUI(){const S=$('cfVName');if(!S)return;const vs=esVoices().sort((a,b)=>vScore(b)-vScore(a));S.replaceChildren(el('option',{value:'alex',textContent:'🎙 Alex · voz natural'}),el('option',{value:'dora',textContent:'🎙 Dora · voz natural'}),el('option',{value:'dev:',textContent:'📱 Voz del equipo ('+(vs[0]?vs[0].name.replace(/^(Microsoft|Google)\s*/,'').slice(0,24):'automática')+')'}),...vs.map(v=>el('option',{value:'dev:'+v.name,textContent:'📱 '+v.name.replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,36)+' · '+v.lang})));S.value=VOZV?VOZV:('dev:'+(VNAME&&vs.some(v=>v.name===VNAME)?VNAME:''))}
 function wVTry(){const on=TALK.on;TALK.on=true;say('Hola. Soy tu voz guía. Vamos a calentar juntos, suave y sin apuro.');TALK.on=on}
 try{speechSynthesis.addEventListener('voiceschanged',()=>wVoicesUI())}catch(e){}
 function talkUI(){const b=$('wTalk');if(!b)return;b.classList.toggle('on',TALK.on);b.setAttribute('aria-pressed',TALK.on);b.textContent=TALK.on?'🗣 Voz guía ✓':'🗣 Voz guía'}
-function warmUI(){const P=$('trWarm');if(!P.firstChild){P.innerHTML='<div class="wCard"><div class="wCtl" style="justify-content:space-between"><h2 style="margin:0;font:800 26px Sora,sans-serif">🔥 Calentamiento guiado</h2><select id="wLen" aria-label="Duración"><option value="1">5 min</option><option value="2">10 min</option><option value="3">15 min</option></select><button id="wTalk" type="button" aria-pressed="true" style="width:auto">🗣 Voz guía</button><select id="wVoice" aria-label="Tu tipo de voz"><option value="45">Voz grave (hombre)</option><option value="48">Voz media (hombre)</option><option value="52">Voz aguda (hombre)</option><option value="55">Voz grave (mujer)</option><option value="57">Voz media (mujer)</option><option value="60">Voz aguda (mujer)</option></select></div><div class="wCtl wVRow"><label>Te guía <select id="wGuide" aria-label="Sonido de las notas"><option value="voz">🗣 el sonido del ejercicio</option><option value="piano">🎹 el piano</option></select></label><label id="wVL">Voz que habla <select id="wVName" aria-label="Voz que habla"></select></label><button id="wVTry" type="button">▶ Probar voz</button></div><p style="margin:6px 0 0;color:#5d6f76">Elige 5, 10 o 15 minutos. Escuchas el sonido de cada ejercicio (zumbido, labios, vocales), la voz guía te explica el paso y tú cantas junto con él; cada vuelta sube medio tono.</p><div class="wSteps" id="wSteps"></div><div class="wNow"><div class="wIc" id="wIc"></div><div class="wTxt"><h3 id="wName"></h3><p id="wTxt"></p><p id="wCvt" class="wCvt"></p></div></div><div class="wNotes" id="wNotes"></div><div class="wBar"><i id="wBarI"></i></div><div class="wCtl"><button class="go" id="wGo" type="button">▶ Empezar rutina</button><button id="wPrev" type="button">⏮</button><button id="wNext" type="button">⏭ Siguiente</button><span id="wLeft" style="font-weight:800;color:#5d6f76"></span></div></div>';
-    $('wVoice').value=String(VBASE);$('wVoice').onchange=()=>{VBASE=+$('wVoice').value;try{localStorage.setItem('canto.vbase',VBASE)}catch(e){}};$('wLen').value=String(WU.mul);$('wLen').onchange=()=>{WU.mul=+$('wLen').value;try{localStorage.setItem('canto.wlen',WU.mul)}catch(e){}};wVoicesUI();$('wGuide').value=WGUIDE;$('wGuide').onchange=()=>{WGUIDE=$('wGuide').value;try{localStorage.setItem('canto.wguide',WGUIDE)}catch(e){}const st=WSTEPS[WU.i];if(st.pat)guideNote(VBASE+st.pat[0],.8,wuKind(st,0));else if(st.glide)guideNote(VBASE,1.6,st.snd,VBASE+7)};$('wVName').onchange=()=>{const v=$('wVName').value;if(v.startsWith('dev:')){VOZV='';VNAME=v.slice(4)}else VOZV=v;try{localStorage.setItem('canto.wvoz',VOZV);localStorage.setItem('canto.wvname',VNAME)}catch(e){}wVTry()};$('wVTry').onclick=wVTry;$('wTalk').onclick=()=>{TALK.on=!TALK.on;try{localStorage.setItem('canto.wvoice',TALK.on?'1':'0')}catch(e){}talkUI();if(!TALK.on)sayStop();else say('Voz guía encendida')};talkUI();
+function warmUI(){const P=$('trWarm');if(!P.firstChild){P.innerHTML='<div class="wCard"><div class="wCtl" style="justify-content:space-between"><h2 style="margin:0;font:800 26px Sora,sans-serif">🔥 Calentamiento guiado</h2><select id="wLen" aria-label="Duración"><option value="1">5 min</option><option value="2">10 min</option><option value="3">15 min</option></select><button id="wTalk" type="button" aria-pressed="true" style="width:auto">🗣 Voz guía</button><select id="wVoice" aria-label="Tu tipo de voz"><option value="45">Voz grave (hombre)</option><option value="48">Voz media (hombre)</option><option value="52">Voz aguda (hombre)</option><option value="55">Voz grave (mujer)</option><option value="57">Voz media (mujer)</option><option value="60">Voz aguda (mujer)</option></select></div><div class="wCtl wVRow"><button id="wCfg" type="button" class="wCfgB">⚙ Voz que habla y sonido guía: en Configuración</button></div><p style="margin:6px 0 0;color:#5d6f76">Elige 5, 10 o 15 minutos. Escuchas el sonido de cada ejercicio (zumbido, labios, vocales), la voz guía te explica el paso y tú cantas junto con él; cada vuelta sube medio tono.</p><div class="wSteps" id="wSteps"></div><div class="wNow"><div class="wIc" id="wIc"></div><div class="wTxt"><h3 id="wName"></h3><p id="wTxt"></p><p id="wCvt" class="wCvt"></p></div></div><div class="wNotes" id="wNotes"></div><div class="wBar"><i id="wBarI"></i></div><div class="wCtl"><button class="go" id="wGo" type="button">▶ Empezar rutina</button><button id="wPrev" type="button">⏮</button><button id="wNext" type="button">⏭ Siguiente</button><span id="wLeft" style="font-weight:800;color:#5d6f76"></span></div></div>';
+    $('wVoice').value=String(VBASE);$('wVoice').onchange=()=>{VBASE=+$('wVoice').value;try{localStorage.setItem('canto.vbase',VBASE)}catch(e){}};$('wLen').value=String(WU.mul);$('wLen').onchange=()=>{WU.mul=+$('wLen').value;try{localStorage.setItem('canto.wlen',WU.mul)}catch(e){}};$('wCfg').onclick=()=>cfgOpen('voz');$('wTalk').onclick=()=>{TALK.on=!TALK.on;try{localStorage.setItem('canto.wvoice',TALK.on?'1':'0')}catch(e){}talkUI();if(!TALK.on)sayStop();else say('Voz guía encendida')};talkUI();
     $('wGo').onclick=()=>{if(!WU.on){ST.wu=ST.wu||{};ST.wu[dkey()]=1;try{stSave&&stSave()}catch(e){}}WU.on?warmStop():warmStart(WU.i)};$('wNext').onclick=()=>warmGo(Math.min(WSTEPS.length-1,WU.i+1));$('wPrev').onclick=()=>warmGo(Math.max(0,WU.i-1))}
   const st=WSTEPS[WU.i];$('wSteps').replaceChildren(...WSTEPS.map((x,k)=>el('span',{className:k===WU.i?'on':k<WU.i?'done':'',textContent:x.ic+' '+x.n})));
   $('wIc').textContent=st.ic;$('wName').textContent=(WU.i+1)+'. '+st.n;$('wTxt').textContent=st.txt;$('wCvt').textContent=st.cvt?'💡 Clave CVT: '+st.cvt:'';$('wCvt').hidden=!st.cvt;$('wGo').textContent=WU.on?'❚❚ Pausa':'▶ '+(WU.i?'Seguir':'Empezar rutina');
@@ -5256,6 +5274,55 @@ function plOpen(){plUI();openPop('pPlan')}
 $('bPlan').onclick=()=>{back();setTimeout(plOpen,60)};
 {const _ru=rangeUI;rangeUI=function(){const x=_ru.apply(this,arguments);try{const k=$('rgKb');if(k&&!k.parentNode.classList.contains('rgKbW')){const w=el('div',{className:'rgKbW'});k.before(w);w.append(k)}const W=k&&k.parentNode;if(W&&W.scrollWidth>W.clientWidth){const r=k.querySelector('rect[fill="#ff5a4e"],rect.on,rect[fill*="ff5a4e"]');const R=r?r.getBoundingClientRect():null,P=W.getBoundingClientRect();if(R)W.scrollLeft+=R.left-P.left-P.width/2+R.width/2;else W.scrollLeft=(W.scrollWidth-W.clientWidth)/2}}catch(e){}return x}}
 
+
+/* ===== ⚙ Configuración (todo en un lugar) ===== */
+{const P=el('div',{className:'pop',id:'pCfg'});P.innerHTML='<div><div class="phead"><h3>⚙ Configuración</h3><button class="xbig" data-close>✕ Cerrar</button></div><div class="cfNav" id="cfNav"></div><div id="cfBody"></div><p class="cfVer" id="cfVer"></p></div>';document.body.append(P);
+  P.addEventListener('click',e=>{if(e.target===P||e.target.closest('[data-close]'))back()})}
+let LOWFX=false;try{LOWFX=localStorage.getItem('canto.lowfx')==='1'}catch(e){}document.body.classList.toggle('lowfx',LOWFX);
+function cfSw(on,fn){const b=el('button',{type:'button',className:'cfSw'+(on?' on':''),role:'switch'});b.setAttribute('aria-checked',on);b.onclick=()=>{const v=!b.classList.contains('on');b.classList.toggle('on',v);b.setAttribute('aria-checked',v);fn(v)};return b}
+function cfRow(t,sub,ctl){const r=el('div',{className:'cfRow'},el('span',{},el('b',{textContent:t}),sub?el('small',{textContent:sub}):''));if(ctl)r.append(ctl);return r}
+function cfSeg(opts,val,fn){const W=el('div',{className:'cfSeg'});opts.forEach(([v,t])=>{const b=el('button',{type:'button',className:String(v)===String(val)?'on':'',textContent:t});b.onclick=()=>{W.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(v)};W.append(b)});return W}
+function cfgUI(){const B=$('cfBody');B.replaceChildren();const secs=[];const sec=(id,t)=>{const S=el('div',{className:'cfSec',id:'cf-'+id},el('h4',{textContent:t}));secs.push([id,t]);B.append(S);return S};
+  /* apariencia */
+  let S=sec('look','🎨 Apariencia');
+  S.append(cfRow('Tema','Concierto: negro con letra ámbar, ideal con poca luz',cfSeg([['light','☀️ Claro'],['dark','🌙 Oscuro'],['concert','🎤 Concierto']],LOOK.th,v=>{LOOK.th=v;lookSave()})));
+  const pv=el('div',{className:'cfPrev',textContent:'Ya me enteré que te vas…'}),rg=el('input',{type:'range',min:'0.7',max:'1.8',step:'0.05',value:String(LOOK.fs),ariaLabel:'Tamaño de la letra'});rg.oninput=()=>{LOOK.fs=+rg.value;document.documentElement.style.setProperty('--fs',LOOK.fs)};rg.onchange=()=>lookSave();
+  const fr=cfRow('Tamaño de la letra de las canciones','Se aplica a la letra que cantas y al modo escenario',rg);fr.append(pv);S.append(fr);
+  S.append(cfRow('Animaciones','Redúcelas si la tablet se siente lenta',cfSeg([['0','✨ Normales'],['1','🐢 Reducidas']],LOWFX?'1':'0',v=>{LOWFX=v==='1';document.body.classList.toggle('lowfx',LOWFX);try{localStorage.setItem('canto.lowfx',LOWFX?'1':'0')}catch(e){}})));
+  /* voz guía */
+  S=sec('voz','🗣 Voz guía');
+  S.append(cfRow('Voz guía','Te explica cada ejercicio en voz alta',cfSw(TALK.on,v=>{TALK.on=v;try{localStorage.setItem('canto.wvoice',v?'1':'0')}catch(e){}try{talkUI()}catch(e){}if(v)say('Voz guía encendida');else sayStop()})));
+  const vs=el('select',{id:'cfVName',ariaLabel:'Voz que habla'});vs.onchange=()=>{const v=vs.value;if(v.startsWith('dev:')){VOZV='';VNAME=v.slice(4)}else VOZV=v;try{localStorage.setItem('canto.wvoz',VOZV);localStorage.setItem('canto.wvname',VNAME)}catch(e){}wVTry()};
+  const vr=cfRow('Voz que habla','Alex y Dora son voces naturales grabadas; las del equipo suenan más robóticas',vs);const tr=el('button',{type:'button',className:'pgBtn alt',textContent:'▶ Probar',style:'width:auto;min-height:42px;margin:0'});tr.onclick=wVTry;vr.append(tr);S.append(vr);
+  S.append(cfRow('En los ejercicios te guía','Escuchar el sonido del ejercicio (zumbido, labios, vocales) o el piano',cfSeg([['voz','🗣 El sonido'],['piano','🎹 El piano']],WGUIDE,v=>{WGUIDE=v;try{localStorage.setItem('canto.wguide',v)}catch(e){}guideNote(VBASE+4,.9,'hum')})));
+  S.append(cfRow('Mi tipo de voz','Las notas de los ejercicios parten aquí',(()=>{const x=el('select',{ariaLabel:'Tipo de voz'});[[45,'Grave (hombre)'],[48,'Media (hombre)'],[52,'Aguda (hombre)'],[55,'Grave (mujer)'],[57,'Media (mujer)'],[60,'Aguda (mujer)']].forEach(([v,t])=>x.append(el('option',{value:String(v),textContent:t})));x.value=String(VBASE);x.onchange=()=>{VBASE=+x.value;try{localStorage.setItem('canto.vbase',VBASE)}catch(e){}const w=$('wVoice');if(w)w.value=x.value};return x})()));
+  S.append(cfRow('Duración del calentamiento','',cfSeg([[1,'5 min'],[2,'10 min'],[3,'15 min']],WU.mul,v=>{WU.mul=+v;try{localStorage.setItem('canto.wlen',WU.mul)}catch(e){}const w=$('wLen');if(w)w.value=String(v)})));
+  wVoicesUI();
+  /* pantalla y práctica */
+  S=sec('pant','📱 Pantalla y práctica');
+  S.append(cfRow('Mantener la pantalla encendida','Mientras usas la app no se apaga sola',cfSw(awakeOn,v=>{if(v!==awakeOn)$('awake').click()})));
+  const pg=el('button',{type:'button',className:'pgBtn alt',textContent:'🎯 Meta diaria y aviso',style:'width:auto;min-height:42px;margin:0'});pg.onclick=()=>popSwap('pCfg',()=>{try{$('prog').click()}catch(e){}});
+  S.append(cfRow('Meta de práctica y recordatorio','Hoy: '+ST.goal+' min al día',pg));
+  /* cuenta y más */
+  S=sec('mas','☁ Cuenta, música y más');const L=el('div',{className:'cfLinks'});
+  [['bAcct','☁ Mi cuenta (sincronizar)'],['bSpot','🎧 Spotify'],['bExport','💾 Copia de seguridad'],['bWidget','📱 Acceso directo y widget'],['bTour','🧭 Paseo por la app'],['bTips','💡 Ver los consejos otra vez']].forEach(([id,t])=>{const o=$(id);if(!o||(id==='bAcct'&&!SY_OK)||(id==='bSpot'&&getComputedStyle(o).display==='none'))return;const b=el('button',{type:'button',textContent:t});b.onclick=()=>popSwap('pCfg',()=>o.click());L.append(b)});S.append(L);
+  const N=$('cfNav');N.replaceChildren(...secs.map(([id,t])=>{const b=el('button',{type:'button',textContent:t});b.onclick=()=>{N.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('cf-'+id).scrollIntoView({behavior:'smooth',block:'start'})};return b}));
+  $('cfVer').textContent=$('pMore').querySelector('p:last-child')?.textContent||''}
+function popSwap(id,fn){const p=$(id);if(p&&p.classList.contains('open')&&layers.length){layers.pop();p.classList.remove('open');LAYER_REUSE=true}try{fn()}finally{LAYER_REUSE=false}}
+function cfgOpen(sec){const fromMore=$('pMore').classList.contains('open');popSwap('pMore',()=>{cfgUI();openPop('pCfg')});setTimeout(()=>{if(sec){const b=[...$('cfNav').children].find(x=>x.textContent.includes(sec==='voz'?'Voz':sec==='look'?'Apariencia':''));setTimeout(()=>{const t=$('cf-'+sec);if(t)t.scrollIntoView({block:'start'});if(b)b.classList.add('on')},60)}},0)}
+$('bCfg').onclick=()=>cfgOpen();
+/* ===== ← Atrás del celular: vuelve a la pantalla anterior ===== */
+const NAV={st:[],silent:false,ready:false,tShow:0,root:false};
+function navCur(){const v=['home','song','class','breath','spot','book'].find(x=>document.body.classList.contains('v-'+x))||'home';if(v!=='breath')return v;const b=document.querySelector('#vBreath .trNav button.on');return b?'breath>'+b.dataset.tr:'breath'}
+function navPush(k,repl){if(!NAV.ready||NAV.silent)return;const top=NAV.st[NAV.st.length-1];if(k===top)return;if(repl&&NAV.st.length){NAV.st[NAV.st.length-1]=k;return}NAV.st.push(k);NAV.root=false;try{history.pushState({nav:NAV.st.length},'')}catch(e){}}
+function navGo(k){NAV.silent=true;try{const [v,sub]=k.split('>');show(v);if(sub){const b=document.querySelector('#vBreath .trNav button[data-tr="'+sub+'"]');if(b&&!b.classList.contains('on'))b.click()}}finally{NAV.silent=false}}
+function navBack(){if(NAV.st.length>1){NAV.st.pop();navGo(NAV.st[NAV.st.length-1]);return}
+  if(NAV.st[0]!=='home'){NAV.st=['home'];navGo('home');try{history.pushState({nav:1},'')}catch(x){}return}
+  NAV.root=true;toast('Presiona Atrás otra vez para salir')}
+{const _show=show;show=function(v){_show(v);if(!NAV.silent){navPush(navCur());NAV.tShow=Date.now()}}}
+document.querySelector('#vBreath .trNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tr]');if(b&&!NAV.silent){const quick=Date.now()-NAV.tShow<400;setTimeout(()=>navPush('breath>'+b.dataset.tr,quick),0)}});
+addEventListener('pointerdown',()=>{if(NAV.root){NAV.root=false;try{history.pushState({nav:1},'')}catch(e){}}},true);
+NAV.st=[navCur()];try{history.replaceState({nav:0},'');history.pushState({nav:1},'')}catch(e){}NAV.ready=true;
 
 syUI();if(SY_OK)syLoad().catch(e=>{console.warn(e);SY.err='no cargó';syUI()});
 

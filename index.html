@@ -596,6 +596,7 @@ button.xc{aspect-ratio:1/1;min-width:0;display:inline-flex!important;align-items
 .wSteps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}.wSteps span{padding:6px 10px;border-radius:999px;background:#eef3f5;font-weight:700;font-size:13px}.wSteps span.on{background:#ff5a4e;color:#fff}.wSteps span.done{background:#c6f2d4}
 .wNow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.wIc{font-size:64px;width:110px;height:110px;border-radius:50%;background:#fff1c2;display:flex;align-items:center;justify-content:center;flex:none}
 .wNow h3{margin:0 0 6px;font:800 26px Sora,sans-serif}.wNow p{margin:0;line-height:1.45}.wTxt{flex:1;min-width:240px}
+.wCvt{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#fff7e6;color:#7a4b00;font-weight:700;font-size:14px}.wCvt[hidden]{display:none}.wVRow{margin-top:8px;flex-wrap:wrap;gap:8px}.wVRow label{display:flex;align-items:center;gap:6px;font-weight:700;color:#5d6f76;font-size:14px}.wVRow select{max-width:260px}.wVRow label[hidden]{display:none}html[data-theme=concert] .wCvt{background:#2a1f08;color:#ffd98a}
 .wNotes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.wNotes i{font-style:normal;padding:8px 10px;border-radius:10px;background:#eef3f5;font-weight:800;min-width:44px;text-align:center;transition:.15s}.wNotes i.hit{background:#ff5a4e;color:#fff;transform:translateY(-4px)}
 .wBar{height:10px;border-radius:6px;background:#eef3f5;overflow:hidden;margin:8px 0}.wBar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#ff5a4e);width:0}
 .wCtl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wCtl button{font-weight:800;background:#eef3f5;color:#20313a}.wCtl .go{background:#1db97a;color:#fff}.wCtl select{min-height:44px}
@@ -1002,7 +1003,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
 </head>
 <body class="v-song">
 <header>
-  <h1>Canto <b>'</b><span id="appVer">v93 <small>202612211807</small></span></h1>
+  <h1>Canto <b>'</b><span id="appVer">v94 <small>202612240935</small></span></h1>
   <nav id="nav"><button id="nHome">🏠 Hoy</button><button id="nSong" class="on">Canciones</button><button id="nClass">Mis clases</button><button id="nBreath">💪 Entrenar</button><button id="nBook">📖 Libro</button><button id="nSpot" class="spOnly">🎧 Spotify</button></nav>
   <select id="song" aria-label="Desafío"></select><button id="bAddSong" class="addsong" type="button" title="Agregar canción" aria-label="Agregar canción">＋</button><button id="bDelSong" class="delsong" type="button" title="Quitar esta canción" aria-label="Quitar esta canción">🗑</button>
   <div id="status">Cargando…</div><button id="prog" type="button" aria-label="Mi progreso" title="Mi progreso">🔥0 ⭐0</button><button id="acct" type="button" hidden aria-label="Mi cuenta">☁ Entrar</button><button id="awake" type="button" aria-pressed="true" title="Evita que la pantalla se apague mientras practicas">☀ Pantalla encendida</button>
@@ -1133,6 +1134,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
       <div id="bkStat"></div>
       <div id="bkProg" hidden></div>
       <button id="bkRep" type="button" class="ghost" hidden>📋 Copiar informe para Claude</button>
+      <button id="bkTxt" type="button" class="ghost" hidden>📤 Pasarle el libro a Claude</button>
       <h4>🔍 Buscar en el libro</h4><input id="bkFind" placeholder="Ej.: overdrive, apoyo, curbing…" autocomplete="off"><div id="bkFindR"></div>
       <div id="bkPlayer" hidden><button id="bkPP" class="ic" aria-label="Pausa">❚❚</button><span id="bkNow"></span></div>
       <h4>Audios de esta página</h4><div id="bkOnPage"><small style="opacity:.7">—</small></div>
@@ -1415,7 +1417,7 @@ body.docked #counter{bottom:calc(var(--dockH,210px) + 10px)}body.docked.opts #co
   <button id="bAcct" hidden>☁ Mi cuenta (tablet, celular y PC)</button>
   <button id="bSpot" class="spOnly">🎧 Conectar Spotify</button>
   <button id="bHelp" aria-pressed="false">? Mostrar ayuda</button>
-  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 93 · 21 dic 18:07</p>
+  </div><p style="margin:14px 0 0;font-size:13px;color:#5d6f76;text-align:center">Versión 94 · 24 dic 09:35</p>
 </div></div>
 <div id="syncBar" hidden><div><b id="syncInfo">Verso 1</b><small>Toca el botón grande justo cuando EMPIEZAS a cantar cada verso</small></div><button id="syncTap">Siguiente verso ⏎</button><button id="syncUndo" class="ic" aria-label="Volver un verso">↶</button><button id="syncEnd" class="xbig">Terminar</button></div>
 <div id="dock" hidden>
@@ -2910,7 +2912,7 @@ async function bkScan(n){
     BK.ocrBusy=false;bkStat('');bkProg()}
   if(n===BK.page)bkHot(d);
   if(d.v<3&&n===BK.page){try{const d2=await bkOcrPage(n,true);if(n===BK.page)bkHot(d2)}catch(e){}}}
-function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}$('bkRep').hidden=false;const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
+function bkProg(){const P=$('bkProg');if(!BK.doc){P.hidden=true;return}$('bkRep').hidden=false;$('bkTxt').hidden=false;const N=BK.doc.numPages,k=Math.min(N,BK.done.size);P.hidden=false;
   P.replaceChildren(document.createTextNode(k>=N?'✓ Libro preparado: leí sus '+N+' páginas.':'⚙ Preparando el libro: '+k+' de '+N+' páginas. Puedes usarlo igual; deja la app abierta.'));
   if(k<N){const i=el('i');const b=el('b');b.style.width=(100*k/N)+'%';i.append(b);P.append(i)}}
 async function bkBg(){if(BK.bg||!BK.doc)return;BK.bg=true;
@@ -3177,6 +3179,13 @@ async function bkReport(){const L=[];const N=BK.doc?BK.doc.numPages:0;
   const txt=L.join('\n');try{await navigator.clipboard.writeText(txt);toast('Informe copiado ✓ Pégalo en el chat con Claude')}
   catch(e){const ta=el('textarea',{value:txt,style:'width:100%;height:160px;font-size:12px'});$('bkFindR').replaceChildren(ta);ta.select();toast('Mantén presionado el texto → Copiar')}}
 $('bkRep').onclick=bkReport;
+async function bkExportTxt(){if(!BK.doc){toast('Primero abre el libro');return}const N=BK.doc.numPages,L=['TEXTO DEL LIBRO (lectura automática de la app, puede tener errores)','Páginas del PDF: '+N,''];let ok=0;
+  for(let n=1;n<=N;n++){let d=null;try{d=await bkIdx(n)}catch(e){}let bp='';try{const b=bkPP(n);if(b&&b!==n)bp=' · pág. del libro '+b}catch(e){}L.push('=== PDF '+n+bp+' ===');if(d&&d.text){ok++;L.push(String(d.text).replace(/[ \t]+/g,' ').trim())}else L.push('(sin leer todavía)');L.push('')}
+  const f=new File([L.join('\n')],'libro-cvt-texto.txt',{type:'text/plain'});
+  const msg=ok<N?'Ojo: la app ha leído '+ok+' de '+N+' páginas; el resto aún se está leyendo.':'Listo: '+N+' páginas.';
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Libro CVT (texto)'});toast('📤 '+msg+' Guárdalo en tu Drive, carpeta Canto, y avísale a Claude');return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=el('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(a);a.click();a.remove();toast('⤓ '+msg+' Súbelo a tu Drive, carpeta Canto, y avísale a Claude')}
+$('bkTxt').onclick=bkExportTxt;
 /* ---- pantalla completa + burbuja de sonidos ---- */
 function bkFullSet(on){document.body.classList.toggle('bk-full',on);setTimeout(bkFPg,0);
   try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
@@ -3241,7 +3250,7 @@ function bkHsSync(){const playing=!BK.aud.paused&&!BK.aud.ended;clearTimeout(bkH
 ['play','pause','ended'].forEach(ev=>BK.aud.addEventListener(ev,bkHsSync));
 /* tocar fuera del panel de sonidos lo cierra */
 document.addEventListener('pointerdown',e=>{const sh=$('bkSheet');if(sh.hidden)return;if(e.target.closest('#bkSheet,#bkFab'))return;back()},true);
-(function(){const F=$('bkShFind');F.append(el('div',{id:'rdCard'}),el('h5',{textContent:'Buscar una palabra en el libro',style:'margin:2px'}),$('bkFind'),$('bkFindR'),$('bkProg'),$('bkRep'));document.body.append($('bkStat'));
+(function(){const F=$('bkShFind');F.append(el('div',{id:'rdCard'}),el('h5',{textContent:'Buscar una palabra en el libro',style:'margin:2px'}),$('bkFind'),$('bkFindR'),$('bkProg'),$('bkRep'),$('bkTxt'));document.body.append($('bkStat'));
   document.querySelectorAll('.shTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.shTabs button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.t==='find';$('bkShFind').hidden=!f;$('bkShSnd').hidden=f;if(f)setTimeout(()=>$('bkFind').focus(),50)})})();
 let bkNcT=0;
 function bkNcShow(t){const c=$('bkNowCard');clearTimeout(bkNcT);c.classList.remove('fade');c.hidden=false;$('bkNcN').textContent=t.num!=null?'Audio '+t.num:'Audio';
@@ -3395,7 +3404,7 @@ try{setHelp(localStorage.getItem(LS+'.help')==='1')}catch(e){setHelp(false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{render()});
 addEventListener('pagehide',()=>{for(const id of dirty)push(id)});
 connect();
-const APP_V=93;
+const APP_V=94;
 (function(){if(!ON_PAGES)return;let shown=false;const bar=el('div',{id:'updBar',hidden:true});bar.append(el('span',{textContent:'✨ Hay una versión nueva de la app'}),el('button',{type:'button',textContent:'Actualizar ahora',onclick:async()=>{try{saveLocal()}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}}));document.body.append(bar);
   const chk=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v>APP_V&&!shown){shown=true;bar.hidden=false}}).catch(()=>{});
   setTimeout(chk,3000);setInterval(chk,10*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
@@ -3493,35 +3502,76 @@ function synth(midi,dur,glideTo){try{actx=actx||new (window.AudioContext||window
   if(glideTo!=null){o.frequency.linearRampToValueAtTime(f(glideTo),t+dur/2);o.frequency.linearRampToValueAtTime(f(midi),t+dur);o2.frequency.linearRampToValueAtTime(f(glideTo)*2,t+dur/2);o2.frequency.linearRampToValueAtTime(f(midi)*2,t+dur)}
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.03);g.gain.setValueAtTime(.28,t+Math.max(.05,dur-.08));g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);o2.connect(g);g.connect(actx.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}catch(e){}}
 const WSTEPS=[
- {ic:'🫁',n:'Respiración',d:40,txt:'Inhala por la nariz en 4 tiempos llenando la parte baja (costillas y abdomen), sin subir los hombros. Exhala lento en 6 tiempos con una "sss" suave.',breath:true},
- {ic:'💋',n:'Vibración de labios',d:60,txt:'Haz vibrar los labios ("brrr") siguiendo las notas del piano. Si cuesta, pon los dedos en las mejillas.',pat:[0,2,4,5,7,5,4,2,0],sp:.32,syl:'brrr'},
- {ic:'🐝',n:'Zumbido "mmm"',d:45,txt:'Boca cerrada y relajada, siente cosquillas en la cara. Sigue las notas con "mmm".',pat:[0,4,7,4,0],sp:.45,syl:'mmm'},
- {ic:'🚀',n:'Sirena "ng"',d:40,txt:'Con el sonido "ng" (como al final de "ping") sube y baja como una sirena, suave y sin apretar.',glide:12,sp:3.2},
- {ic:'🗣',n:'Vocales',d:60,txt:'Canta "mi-me-ma-mo-mu" en las notas. Boca abierta en la "a", sin empujar.',pat:[0,2,4,5,7,5,4,2,0],sp:.38,syl:'mi me ma mo mu ma mo me mi'},
- {ic:'🎵',n:'Arpegio "ah"',d:45,txt:'Canta "ah" saltando por las notas del acorde. Mantén el aire parejo.',pat:[0,4,7,12,7,4,0],sp:.42,syl:'ah'}];
+ {ic:'🫁',n:'Respiración',d:40,txt:'Inhala por la nariz en 4 tiempos llenando la parte baja (costillas y abdomen), sin subir los hombros. Exhala lento en 6 tiempos con una "sss" suave.',breath:true,
+  say:'Respiración. Inhala por la nariz en cuatro tiempos, llenando la parte baja, costillas y abdomen, sin subir los hombros. Luego suelta el aire lento, en seis tiempos, con una ese larga y suave.',
+  cvt:'Apoyo: mientras sueltas el aire, deja las costillas abiertas y la cintura firme, como frenando el aire. Esa es la base del apoyo.'},
+ {ic:'💋',n:'Vibración de labios',d:60,txt:'Haz vibrar los labios ("brrr") siguiendo las notas. Si cuesta, pon los dedos en las mejillas.',pat:[0,2,4,5,7,5,4,2,0],sp:.32,syl:'brrr',snd:'trill',
+  say:'Vibración de labios. Deja los labios sueltos y sopla para que vibren, como un motorcito. Sigue las notas que vas a escuchar. Si cuesta, empuja un poco las mejillas con los dedos.',
+  cvt:'Que el aire salga parejo de principio a fin. Si la vibración se corta, falta apoyo, no fuerza.'},
+ {ic:'🐝',n:'Zumbido "mmm"',d:45,txt:'Boca cerrada, dientes separados y mandíbula suelta. Haz un zumbido suave por la nariz y siente cosquillas en los labios. Sigue las notas.',pat:[0,4,7,4,0],sp:.45,syl:'mmm',snd:'hum',
+  say:'Zumbido. Cierra la boca, con los dientes separados y la mandíbula suelta. Haz un sonido suave por la nariz, como cuando algo te gusta, y siente cosquillas en los labios y en la cara. Sigue las notas.',
+  cvt:'Mandíbula suelta y labios sin apretar: apretar los labios o adelantar la mandíbula le quita libertad a la voz.'},
+ {ic:'🚀',n:'Sirena "ng"',d:40,txt:'Con el sonido "ng" (como la n de "tengo", con la lengua atrás) sube y baja como una sirena, suave y sin apretar.',glide:12,sp:3.2,snd:'ng',
+  say:'Sirena. Abre un poco la boca y apoya la parte de atrás de la lengua en el paladar, como en la ene de la palabra tengo. Desde ahí sube y baja como una sirena, suave y sin apretar.',
+  cvt:'Sube sin levantar el mentón ni empujar el cuello. Si se pone difícil arriba, baja el volumen, no lo subas.'},
+ {ic:'🗣',n:'Vocales',d:60,txt:'Canta "mi-me-ma-mo-mu" en las notas. Boca abierta en la "a", sin empujar.',pat:[0,2,4,5,7,5,4,2,0],sp:.38,syl:'mi me ma mo mu ma mo me mi',snd:'syl',
+  say:'Vocales. Canta mi, me, ma, mo, mu, una sílaba en cada nota. Abre bien la boca en la a y no empujes.',
+  cvt:'Busca un sonido claro y brillante, no apagado. Ese brillo, el twang necesario, hace que la voz salga con menos esfuerzo.'},
+ {ic:'🎵',n:'Arpegio "ah"',d:45,txt:'Canta "ah" saltando por las notas del acorde. Mantén el aire parejo.',pat:[0,4,7,12,7,4,0],sp:.42,syl:'ah',snd:'a',
+  say:'Arpegio. Canta la vocal a, saltando por las notas del acorde. Mantén el aire parejo.',
+  cvt:'Empieza en Neutral: suave, limpio y sin metal. Sube el volumen poco a poco, solo si se siente fácil.'},
+ {ic:'🎚',n:'De Neutral a Curbing',d:45,txt:'Canta "ui" en 5 notas: primero suave y limpio (Neutral); en la vuelta siguiente, como un leve quejido contenido (Curbing), a volumen medio. Sin gritar.',pat:[0,2,4,2,0],sp:.48,syl:'ui',snd:'u',
+  say:'De neutral a curbing. Canta u, i, en cinco notas. Primero suave y limpio. En la vuelta siguiente, hazlo como un leve quejido, a volumen medio, sin gritar.',
+  cvt:'Curbing es contenido: volumen medio y un pequeño quejido. Si sientes que empujas o gritas, vuelve a Neutral.'}];
 const WU={on:false,i:0,t0:0,raf:0,tm:0,rep:0,dir:1,mul:1};try{WU.mul=+localStorage.getItem('canto.wlen')||1}catch(e){}const wd=st=>st.d*WU.mul;
 /* 🗣 voz guía (síntesis de voz del dispositivo) */
 const TALK={on:true,ok:'speechSynthesis' in window};try{TALK.on=localStorage.getItem('canto.wvoice')!=='0'}catch(e){}
-function say(t,opt){if(!TALK.ok||!TALK.on||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';u.rate=(opt&&opt.rate)||.98;u.pitch=1;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));const v=vs.find(v=>/CL|419|MX|US/.test(v.lang))||vs[0];if(v)u.voice=v;if(!(opt&&opt.keep))speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let VNAME='';try{VNAME=localStorage.getItem('canto.wvname')||''}catch(e){}
+function esVoices(){try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}catch(e){return[]}}
+function vScore(v){let s=0;const n=v.name||'';if(/natural|neural|online|wavenet|studio/i.test(n))s+=50;if(/google/i.test(n))s+=30;if(/premium|enhanced|mejorad|siri|paulina|m[oó]nica/i.test(n))s+=25;if(/espeak/i.test(n))s-=40;if(/US|MX|419|CL|AR|CO|PE/i.test(v.lang))s+=12;else if(/ES/i.test(v.lang))s+=4;if(v.localService===false)s+=8;return s}
+function bestVoice(){const vs=esVoices();if(!vs.length)return null;return vs.find(v=>v.name===VNAME)||vs.slice().sort((a,b)=>vScore(b)-vScore(a))[0]}
+function sayClean(t){return String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'')
+  .replace(/\b(Do|Re|Mi|Fa|Sol|La|Si)(#|♯)?\d\b/g,(m,n,sh)=>n+(sh?' sostenido':''))
+  .replace(/["“”]?\bm{2,}\b["“”]?/gi,'un zumbido con la boca cerrada').replace(/["“”]?\bb?r{3,}\b["“”]?/gi,'una vibración de labios')
+  .replace(/["“”]ng["“”]/gi,'el sonido de la ene en tengo').replace(/(\buna?\s+)?["“”]?\bs{3,}\b["“”]?/gi,'una ese larga').replace(/["“”]ah["“”]/gi,'a')
+  .replace(/\b([a-záéíóú]{1,3})-(?=[a-záéíóú]{1,3}\b)/gi,'$1, ').replace(/["“”«»]/g,'').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/,\s*([.,])/g,'$1').replace(/\s+/g,' ').trim()}
+function say(t,opt){if(!TALK.ok||!TALK.on||!t)return;try{if(!(opt&&opt.keep))speechSynthesis.cancel();const v=bestVoice(),ps=sayClean(t).match(/[^.!?;:]+[.!?;:]*/g)||[];ps.forEach(p=>{p=p.trim();if(!p)return;const u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:'es-CL';if(v)u.voice=v;u.rate=(opt&&opt.rate)||.94;u.pitch=1;speechSynthesis.speak(u)})}catch(e){}}
+let WGUIDE='voz';try{WGUIDE=localStorage.getItem('canto.wguide')||'voz'}catch(e){}
+function guideNote(m,d,kind,g2){if(WGUIDE==='piano'||!kind){synth(m,d,g2);return}try{const A=ac2(),t=A.currentTime+.01,f=x=>440*2**((x-69)/12),o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f(m),t);
+    if(g2!=null){o.frequency.exponentialRampToValueAtTime(f(g2),t+d/2);o.frequency.exponentialRampToValueAtTime(f(m),t+d)}
+    const vib=A.createOscillator(),vg=A.createGain();vib.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(d>.5&&kind!=='trill'?f(m)*.01:0,t+Math.min(.4,d*.6));vib.connect(vg);vg.connect(o.frequency);
+    const out=A.createGain(),pk=kind==='hum'||kind==='ng'?.34:.24;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(pk,t+.06);out.gain.setValueAtTime(pk,t+Math.max(.08,d-.09));out.gain.linearRampToValueAtTime(0,t+d);
+    let dst=out;if(kind==='trill'){const tg=A.createGain(),am=A.createOscillator(),ag=A.createGain();tg.gain.value=.55;am.frequency.value=26;ag.gain.value=.45;am.connect(ag);ag.connect(tg.gain);tg.connect(out);dst=tg;am.start(t);am.stop(t+d+.05);VG.nodes.push(am)}
+    if(kind==='hum'||kind==='ng'){const lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='hum'?520:850;const pe=A.createBiquadFilter();pe.type='peaking';pe.frequency.value=260;pe.gain.value=9;pe.Q.value=1.5;o.connect(pe);pe.connect(lp);lp.connect(dst);
+      if(kind==='ng'){const bp=A.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2300;bp.Q.value=7;const gg=A.createGain();gg.gain.value=1.6;o.connect(bp);bp.connect(gg);gg.connect(dst)}}
+    else{const F=VOWF[kind==='trill'?'u':kind]||VOWF.a,lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;[[F[0],1,7],[F[1],.55,9],[F[2],.25,12]].forEach(([fr,amp,q])=>{const bp=A.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fr;bp.Q.value=q;const ga=A.createGain();ga.gain.value=amp*5;o.connect(bp);bp.connect(ga);ga.connect(lp)});lp.connect(dst)}
+    out.connect(A.destination);o.start(t);vib.start(t);o.stop(t+d+.05);vib.stop(t+d+.05)}catch(e){synth(m,d,g2)}}
+function wuKind(st,k){if(st.snd!=='syl')return st.snd;const sy=(st.syl||'').split(' ');const w=sy[k%sy.length]||'a',mm=w.match(/[aeiou](?=[^aeiou]*$)/i);return mm?mm[0].toLowerCase():'a'}
 function sayStop(){try{speechSynthesis.cancel()}catch(e){}}
+function wVoicesUI(){const S=$('wVName');if(!S)return;const vs=esVoices().sort((a,b)=>vScore(b)-vScore(a));S.replaceChildren(el('option',{value:'',textContent:'✨ La más natural ('+(vs[0]?vs[0].name.replace(/^(Microsoft|Google)\s*/,'').slice(0,28):'automática')+')'}),...vs.map(v=>el('option',{value:v.name,textContent:v.name.replace(/\s*\(.*?\)\s*/g,' ').trim().slice(0,40)+' · '+v.lang})));S.value=VNAME&&vs.some(v=>v.name===VNAME)?VNAME:'';$('wVL').hidden=vs.length<2;$('wVTry').hidden=!TALK.ok}
+function wVTry(){const on=TALK.on;TALK.on=true;say('Hola. Soy tu voz guía. Vamos a calentar juntos, suave y sin apuro.');TALK.on=on}
+try{speechSynthesis.addEventListener('voiceschanged',()=>wVoicesUI())}catch(e){}
 function talkUI(){const b=$('wTalk');if(!b)return;if(!TALK.ok){b.hidden=true;return}b.classList.toggle('on',TALK.on);b.setAttribute('aria-pressed',TALK.on);b.textContent=TALK.on?'🗣 Voz guía ✓':'🗣 Voz guía'}
-function warmUI(){const P=$('trWarm');if(!P.firstChild){P.innerHTML='<div class="wCard"><div class="wCtl" style="justify-content:space-between"><h2 style="margin:0;font:800 26px Sora,sans-serif">🔥 Calentamiento guiado</h2><select id="wLen" aria-label="Duración"><option value="1">5 min</option><option value="2">10 min</option><option value="3">15 min</option></select><button id="wTalk" type="button" aria-pressed="true" style="width:auto">🗣 Voz guía</button><select id="wVoice" aria-label="Tu tipo de voz"><option value="45">Voz grave (hombre)</option><option value="48">Voz media (hombre)</option><option value="52">Voz aguda (hombre)</option><option value="55">Voz grave (mujer)</option><option value="57">Voz media (mujer)</option><option value="60">Voz aguda (mujer)</option></select></div><p style="margin:6px 0 0;color:#5d6f76">Elige 5, 10 o 15 minutos. El piano toca, la voz guía te explica cada paso y tú cantas junto con él; cada vuelta sube medio tono.</p><div class="wSteps" id="wSteps"></div><div class="wNow"><div class="wIc" id="wIc"></div><div class="wTxt"><h3 id="wName"></h3><p id="wTxt"></p></div></div><div class="wNotes" id="wNotes"></div><div class="wBar"><i id="wBarI"></i></div><div class="wCtl"><button class="go" id="wGo" type="button">▶ Empezar rutina</button><button id="wPrev" type="button">⏮</button><button id="wNext" type="button">⏭ Siguiente</button><span id="wLeft" style="font-weight:800;color:#5d6f76"></span></div></div>';
-    $('wVoice').value=String(VBASE);$('wVoice').onchange=()=>{VBASE=+$('wVoice').value;try{localStorage.setItem('canto.vbase',VBASE)}catch(e){}};$('wLen').value=String(WU.mul);$('wLen').onchange=()=>{WU.mul=+$('wLen').value;try{localStorage.setItem('canto.wlen',WU.mul)}catch(e){}};$('wTalk').onclick=()=>{TALK.on=!TALK.on;try{localStorage.setItem('canto.wvoice',TALK.on?'1':'0')}catch(e){}talkUI();if(!TALK.on)sayStop();else say('Voz guía encendida')};talkUI();
+function warmUI(){const P=$('trWarm');if(!P.firstChild){P.innerHTML='<div class="wCard"><div class="wCtl" style="justify-content:space-between"><h2 style="margin:0;font:800 26px Sora,sans-serif">🔥 Calentamiento guiado</h2><select id="wLen" aria-label="Duración"><option value="1">5 min</option><option value="2">10 min</option><option value="3">15 min</option></select><button id="wTalk" type="button" aria-pressed="true" style="width:auto">🗣 Voz guía</button><select id="wVoice" aria-label="Tu tipo de voz"><option value="45">Voz grave (hombre)</option><option value="48">Voz media (hombre)</option><option value="52">Voz aguda (hombre)</option><option value="55">Voz grave (mujer)</option><option value="57">Voz media (mujer)</option><option value="60">Voz aguda (mujer)</option></select></div><div class="wCtl wVRow"><label>Te guía <select id="wGuide" aria-label="Sonido de las notas"><option value="voz">🗣 el sonido del ejercicio</option><option value="piano">🎹 el piano</option></select></label><label id="wVL">Voz que habla <select id="wVName" aria-label="Voz que habla"></select></label><button id="wVTry" type="button">▶ Probar voz</button></div><p style="margin:6px 0 0;color:#5d6f76">Elige 5, 10 o 15 minutos. Escuchas el sonido de cada ejercicio (zumbido, labios, vocales), la voz guía te explica el paso y tú cantas junto con él; cada vuelta sube medio tono.</p><div class="wSteps" id="wSteps"></div><div class="wNow"><div class="wIc" id="wIc"></div><div class="wTxt"><h3 id="wName"></h3><p id="wTxt"></p><p id="wCvt" class="wCvt"></p></div></div><div class="wNotes" id="wNotes"></div><div class="wBar"><i id="wBarI"></i></div><div class="wCtl"><button class="go" id="wGo" type="button">▶ Empezar rutina</button><button id="wPrev" type="button">⏮</button><button id="wNext" type="button">⏭ Siguiente</button><span id="wLeft" style="font-weight:800;color:#5d6f76"></span></div></div>';
+    $('wVoice').value=String(VBASE);$('wVoice').onchange=()=>{VBASE=+$('wVoice').value;try{localStorage.setItem('canto.vbase',VBASE)}catch(e){}};$('wLen').value=String(WU.mul);$('wLen').onchange=()=>{WU.mul=+$('wLen').value;try{localStorage.setItem('canto.wlen',WU.mul)}catch(e){}};wVoicesUI();$('wGuide').value=WGUIDE;$('wGuide').onchange=()=>{WGUIDE=$('wGuide').value;try{localStorage.setItem('canto.wguide',WGUIDE)}catch(e){}const st=WSTEPS[WU.i];if(st.pat)guideNote(VBASE+st.pat[0],.8,wuKind(st,0));else if(st.glide)guideNote(VBASE,1.6,st.snd,VBASE+7)};$('wVName').onchange=()=>{VNAME=$('wVName').value;try{localStorage.setItem('canto.wvname',VNAME)}catch(e){}wVTry()};$('wVTry').onclick=wVTry;$('wTalk').onclick=()=>{TALK.on=!TALK.on;try{localStorage.setItem('canto.wvoice',TALK.on?'1':'0')}catch(e){}talkUI();if(!TALK.on)sayStop();else say('Voz guía encendida')};talkUI();
     $('wGo').onclick=()=>{if(!WU.on){ST.wu=ST.wu||{};ST.wu[dkey()]=1;try{stSave&&stSave()}catch(e){}}WU.on?warmStop():warmStart(WU.i)};$('wNext').onclick=()=>warmGo(Math.min(WSTEPS.length-1,WU.i+1));$('wPrev').onclick=()=>warmGo(Math.max(0,WU.i-1))}
   const st=WSTEPS[WU.i];$('wSteps').replaceChildren(...WSTEPS.map((x,k)=>el('span',{className:k===WU.i?'on':k<WU.i?'done':'',textContent:x.ic+' '+x.n})));
-  $('wIc').textContent=st.ic;$('wName').textContent=(WU.i+1)+'. '+st.n;$('wTxt').textContent=st.txt;$('wGo').textContent=WU.on?'❚❚ Pausa':'▶ '+(WU.i?'Seguir':'Empezar rutina');
+  $('wIc').textContent=st.ic;$('wName').textContent=(WU.i+1)+'. '+st.n;$('wTxt').textContent=st.txt;$('wCvt').textContent=st.cvt?'💡 Clave CVT: '+st.cvt:'';$('wCvt').hidden=!st.cvt;$('wGo').textContent=WU.on?'❚❚ Pausa':'▶ '+(WU.i?'Seguir':'Empezar rutina');
   const N=$('wNotes');N.replaceChildren();if(st.pat){const sy=(st.syl||'').split(' ');st.pat.forEach((d,k)=>N.append(el('i',{textContent:(sy.length>1?sy[k%sy.length]+' · ':'')+nm(VBASE+WU.rep+d).replace(/\d+$/,'')})))}else if(st.glide)N.append(el('i',{textContent:'↗ '+nm(VBASE+WU.rep)+' → '+nm(VBASE+WU.rep+st.glide)+' ↘'}));else N.append(el('i',{id:'wBr',textContent:'Inhala…'}))}
-function warmGo(i){const was=WU.on;warmStop(true);WU.i=i;WU.rep=0;WU.dir=1;warmUI();if(was)warmStart(i)}
-function warmSay(){const st=WSTEPS[WU.i];WU.ph=-1;say(st.n+'. '+st.txt)}
+function warmGo(i){const was=WU.on;warmStop(true);WU.i=i;WU.el=0;WU.rep=0;WU.dir=1;warmUI();if(was)warmStart(i)}
+function warmSay(){const st=WSTEPS[WU.i];WU.ph=-1;say(st.say||(st.n+'. '+st.txt))}
 function warmStart(i){WU.on=true;WU.i=i;WU.t0=performance.now()-(WU.el||0);keepAwake();warmUI();if(!WU.el)warmSay();warmPhrase();const tick=()=>{if(!WU.on)return;const st=WSTEPS[WU.i],el2=(performance.now()-WU.t0)/1000;WU.el=el2*1000;$('wBarI').style.width=Math.min(100,el2/wd(st)*100)+'%';$('wLeft').textContent=Math.max(0,Math.ceil(wd(st)-el2))+' s';
-    if(st.breath){const c=el2%12,b=$('wBr'),ph=c<4?0:c<6?1:2;if(b)b.textContent=ph===0?'Inhala… '+Math.ceil(4-c):ph===1?'Sostén… '+Math.ceil(6-c):'Exhala "sss"… '+Math.ceil(12-c);if(ph!==WU.ph){WU.ph=ph;say(['Inhala','Sostén','Exhala con sss'][ph])}}
+    if(st.breath){const c=el2%12,b=$('wBr'),ph=c<4?0:c<6?1:2;if(b)b.textContent=ph===0?'Inhala… '+Math.ceil(4-c):ph===1?'Sostén… '+Math.ceil(6-c):'Exhala "sss"… '+Math.ceil(12-c);if(ph!==WU.ph){WU.ph=ph;say(['Inhala','Sostén','Suelta el aire lento'][ph])}}
     if(el2>=wd(st)){WU.el=0;if(WU.i<WSTEPS.length-1){WU.i++;WU.rep=0;WU.dir=1;WU.t0=performance.now();warmUI();toast(WSTEPS[WU.i].ic+' '+WSTEPS[WU.i].n);clearTimeout(WU.tm);warmSay();warmPhrase()}else{warmStop();say('Calentamiento listo. Tu voz está preparada.');toast('🎉 ¡Calentamiento listo! Tu voz está preparada');try{confetti()}catch(e){}WU.i=0;warmUI()}}
     WU.raf=requestAnimationFrame(tick)};tick()}
 function warmStop(keep){WU.on=false;cancelAnimationFrame(WU.raf);clearTimeout(WU.tm);sayStop();if(!keep){$('wGo')&&warmUI()}}
 function warmPhrase(){if(!WU.on)return;const st=WSTEPS[WU.i];if(st.breath)return;const base=VBASE+WU.rep;
-  if(st.glide){synth(base,st.sp,base+st.glide);WU.tm=setTimeout(nextRep,st.sp*1000+900);return}
-  let k=0;const play=()=>{if(!WU.on||WSTEPS[WU.i]!==st)return;const notes=$('wNotes').children;[...notes].forEach((x,j)=>x.classList.toggle('hit',j===k));synth(base+st.pat[k],st.sp*.95);k++;if(k<st.pat.length)WU.tm=setTimeout(play,st.sp*1000);else WU.tm=setTimeout(nextRep,st.sp*1000+900)};
-  const wait=WU.rep===0&&TALK.on&&TALK.ok?Math.min(9000,1400+st.txt.length*55):700;WU.tm=setTimeout(()=>{if(!WU.on)return;synth(base,.25);synth(base+4,.25);synth(base+7,.25);WU.tm=setTimeout(play,700)},wait-700)}
+  const go=()=>{if(!WU.on||WSTEPS[WU.i]!==st)return;synth(base,.25);synth(base+4,.25);synth(base+7,.25);WU.tm=setTimeout(st.glide?glide:play,750)};
+  const glide=()=>{if(!WU.on||WSTEPS[WU.i]!==st)return;guideNote(base,st.sp,st.snd,base+st.glide);WU.tm=setTimeout(nextRep,st.sp*1000+900)};
+  let k=0;const play=()=>{if(!WU.on||WSTEPS[WU.i]!==st)return;const notes=$('wNotes').children;[...notes].forEach((x,j)=>x.classList.toggle('hit',j===k));guideNote(base+st.pat[k],st.sp*.95,wuKind(st,k));k++;if(k<st.pat.length)WU.tm=setTimeout(play,st.sp*1000);else WU.tm=setTimeout(nextRep,st.sp*1000+900)};
+  if(st.glide&&WU.rep>0){glide();return}
+  if(WU.rep===0&&TALK.on&&TALK.ok){const t0=performance.now();const wait=()=>{if(!WU.on||WSTEPS[WU.i]!==st)return;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(sp&&performance.now()-t0<16000){WU.tm=setTimeout(wait,200);return}WU.tm=setTimeout(go,350)};WU.tm=setTimeout(wait,600)}
+  else WU.tm=setTimeout(go,200)}
 function nextRep(){if(!WU.on)return;WU.rep+=WU.dir;if(WU.rep>=5)WU.dir=-1;if(WU.rep<=0)WU.dir=1;warmUI();warmPhrase()}
 /* modos CVT (resumen propio; los detalles están en tu libro) */
 const CVT=[{n:'Neutral',c:'#2fa8e0',m:'Sin "metal"',t:'Sonido suave, limpio y relajado, a veces con aire. Ideal para baladas y pasajes tiernos.',e:'Canta "no-no-no" suave en 5 notas, a volumen bajo y sin apretar.',k:'neutral'},
@@ -4576,12 +4626,12 @@ function smartPlan(id){const s=songs[id];if(!s)return null;const L=parse(s.text)
   const modes=new Set(Object.values(s.cvt||{}).filter(k=>CVTC[k]));const hard=(s.hard||[]);
   steps.push({...WDEF[0],d:longL||deep?60:40,txt:WDEF[0].txt+(longL||deep?' Hoy alarga la exhalación a 8 tiempos: la canción tiene frases largas.':'')});if(longL||deep)why.push('frases largas → respiración más larga');
   steps.push(WDEF[1],WDEF[2]);
-  if(hi!=null){const top=Math.max(7,Math.min(16,Math.round(hi-VBASE)+2));steps.push({ic:'🚀',n:'Sirena hasta tu nota alta',d:45,txt:'Con "ng" sube como sirena hasta un poco más arriba de la nota más alta de la canción ('+nm(hi)+') y vuelve, sin apretar.',glide:top,sp:3.4});why.push('nota más alta '+nm(hi))}else steps.push(WDEF[3]);
+  if(hi!=null){const top=Math.max(7,Math.min(16,Math.round(hi-VBASE)+2));steps.push({ic:'🚀',n:'Sirena hasta tu nota alta',d:45,txt:'Con "ng" sube como sirena hasta un poco más arriba de la nota más alta de la canción ('+nm(hi)+') y vuelve, sin apretar.',glide:top,sp:3.4,snd:'ng'});why.push('nota más alta '+nm(hi))}else steps.push(WDEF[3]);
   steps.push(WDEF[4]);
   modes.forEach(k=>{const c=CVT.find(x=>x.k===k);if(!c)return;steps.push({ic:'🎯',n:'Modo '+c.n,d:45,txt:'La canción usa '+c.n+'. '+c.e,pat:k==='neutral'?[0,2,4,2,0]:[0,2,4,5,4,2,0],sp:.45,syl:k==='edge'?'ii':k==='overdrive'?'hey':k==='curbing'?'ui':'no'});why.push('modo '+c.n)});
   if(modes.has('overdrive')||modes.has('edge'))steps.push({ic:'🦆',n:'Twang suave',d:35,txt:'Haz un sonido de "ñee" como un pato o un niño molestando, suave y sin apretar el cuello. Ayuda a que la voz suene clara con menos esfuerzo.',pat:[0,2,4,2,0],sp:.4,syl:'ñee'});
   if(hard.length){const h=hard[0],t=(h.l||[]).map(l=>L[l]?L[l].words.join(' '):'').filter(Boolean).join(' / ');if(t){const m=(h.l||[]).map(l=>(s.ref||{})[l]??(s.refA||{})[l]).find(x=>x!=null);steps.push({ic:'⭐',n:'Tu parte difícil',d:50,txt:'Canta «'+(t.length>70?t.slice(0,68)+'…':t)+'» primero solo con "ng", luego con "ah" y al final con la letra, a media voz.',pat:m!=null?[0,0,0]:[0,2,4],sp:.6,syl:'ng ah letra',abs:m});why.push('tu parte difícil')}}
-  steps.push(WDEF[5]);return{steps,why,title:s.title||'tu canción'}}
+  steps.push(WDEF[5],WDEF[6]);return{steps,why,title:s.title||'tu canción'}}
 function smartSet(on){if(on){const id=cur&&songs[cur]?cur:Object.keys(songs)[0];const P=smartPlan(id);if(!P){toast('Primero agrega una canción');return}WSMART=P;WSTEPS.splice(0,WSTEPS.length,...P.steps)}else{WSMART=null;WSTEPS.splice(0,WSTEPS.length,...WDEF)}
   try{warmStop(true)}catch(e){}WU.i=0;WU.rep=0;WU.dir=1;WU.el=0;warmUI();if(on)toast('✨ Calentamiento para «'+WSMART.title+'»')}
 {const _w=warmUI;warmUI=function(){_w();try{smartUI()}catch(e){}}}
